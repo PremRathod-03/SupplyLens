@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+dist/
+__pycache__/
+.*_cache/
+*.tsbuildinfo
+.DS_Store
+data/generated/
+data/volumes/
+models/cache/
+*.pem
+*.key
+*.dump
+*.log

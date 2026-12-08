@@ -1,0 +1,33 @@
+from pathlib import Path
+
+from pydantic import Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy import URL
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=Path(__file__).resolve().parents[2] / ".env", extra="ignore"
+    )
+    app_env: str = "development"
+    postgres_user: str = "supplylens"
+    postgres_password: SecretStr
+    postgres_db: str = "supplylens"
+    postgres_host: str = "127.0.0.1"
+    postgres_port: int = Field(default=5432, ge=1, le=65535)
+    neo4j_password: SecretStr
+    neo4j_port: int = Field(default=7687, ge=1, le=65535)
+    neo4j_host: str = "127.0.0.1"
+    request_timeout: int = Field(default=4, ge=2, le=60)
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+    @property
+    def database_url(self) -> URL:
+        return URL.create(
+            "postgresql+psycopg",
+            username=self.postgres_user,
+            password=self.postgres_password.get_secret_value(),
+            host=self.postgres_host,
+            port=self.postgres_port,
+            database=self.postgres_db,
+        )

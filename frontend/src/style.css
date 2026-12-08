@@ -1,0 +1,102 @@
+@import "tailwindcss";
+:root {
+  font-family: "Inter Variable", sans-serif;
+  color: #14283a;
+  background: #f3f6f7;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  min-height: 100vh;
+}
+aside {
+  background: #14283a;
+  color: white;
+  padding: 2rem 1rem;
+}
+.brand {
+  font-size: 1.45rem;
+  letter-spacing: -0.05em;
+  padding: 0.75rem;
+}
+nav {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 2rem;
+}
+nav a {
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.4rem;
+}
+nav a.active {
+  background: #22505a;
+  box-shadow: inset 3px 0 #45c8b9;
+}
+a:focus-visible {
+  outline: 3px solid #74e7d4;
+}
+main {
+  padding: clamp(1rem, 4vw, 4rem);
+  max-width: 72rem;
+  width: 100%;
+}
+header {
+  font-size: 0.87rem;
+  color: #455c68;
+  border-bottom: 1px solid #cedbdd;
+  padding-bottom: 1rem;
+}
+h1 {
+  font-size: 2.4rem;
+  font-weight: 650;
+  letter-spacing: -0.05em;
+  margin: 2.3rem 0 1.3rem;
+}
+section {
+  padding: 1.6rem;
+  background: white;
+  border: 1px solid #d5dfe1;
+  border-radius: 0.7rem;
+  margin: 1rem 0;
+}
+small {
+  display: inline-block;
+  color: #066c63;
+  border-left: 3px solid #0d9488;
+  padding-left: 0.55rem;
+}
+h2 {
+  font-size: 1.15rem;
+  font-weight: 650;
+  margin: 0.55rem 0;
+}
+p,
+.health span {
+  color: #50636e;
+}
+.health {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid #dde6e7;
+  padding: 0.85rem 0;
+}
+@media (max-width: 700px) {
+  .layout {
+    display: block;
+  }
+  aside {
+    padding: 1rem;
+  }
+  nav {
+    display: flex;
+    overflow-x: auto;
+    margin-top: 0.5rem;
+  }
+  nav a {
+    white-space: nowrap;
+  }
+  .health {
+    flex-wrap: wrap;
+  }
+}

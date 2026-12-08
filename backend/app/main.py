@@ -1,0 +1,92 @@
+import json
+import logging
+from contextlib import asynccontextmanager
+from uuid import uuid4
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException
+
+from app.config import Settings
+from app.db.connections import Connections
+
+logger = logging.getLogger("uvicorn.error")
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    config = settings or Settings()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        app.state.db = Connections(config)
+        try:
+            yield
+        finally:
+            app.state.db.close()
+
+    app = FastAPI(title="SupplyLens AI", version="0.1.0", lifespan=lifespan)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=config.cors_origins,
+        allow_methods=["GET"],
+        allow_headers=["*"],
+        expose_headers=["X-Trace-ID"],
+    )
+
+    def error(request: Request, status: int, message: str) -> JSONResponse:
+        return JSONResponse(
+            {"error": {"message": message, "trace_id": request.state.trace_id}}, status
+        )
+
+    @app.middleware("http")
+    async def trace(request: Request, call_next):
+        request.state.trace_id = uuid4().hex
+        try:
+            response = await call_next(request)
+        except Exception:
+            response = error(request, 500, "Internal server error")
+        response.headers["X-Trace-ID"] = request.state.trace_id
+        logger.info(
+            json.dumps(
+                {
+                    "event": "request",
+                    "trace_id": request.state.trace_id,
+                    "path": request.url.path,
+                    "status": response.status_code,
+                }
+            )
+        )
+        return response
+
+    @app.exception_handler(HTTPException)
+    async def http_error(request: Request, exc: HTTPException):
+        return error(request, exc.status_code, str(exc.detail))
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(request: Request, exc: RequestValidationError):
+        return error(request, 422, "Invalid request")
+
+    @app.get("/api/v1/health/live")
+    def live():
+        return {"status": "live"}
+
+    @app.get("/api/v1/health/ready")
+    def ready(request: Request):
+        dependencies = request.app.state.db.readiness()
+        if all(dependencies.values()):
+            return {"status": "ready", "dependencies": dependencies}
+        return JSONResponse(
+            {
+                "status": "unavailable",
+                "dependencies": dependencies,
+                "error": {
+                    "message": "Database unavailable",
+                    "trace_id": request.state.trace_id,
+                },
+            },
+            503,
+        )
+
+    return app
