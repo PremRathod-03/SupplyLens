@@ -38,6 +38,9 @@ def upgrade():
     """)
 
 def downgrade():
-    op.drop_index("sparse_index_current"); op.drop_table("sparse_index_runs")
-    op.drop_index("chunk_embeddings_lookup"); op.drop_table("chunk_embeddings")
-    op.drop_index("embedding_runs_current"); op.drop_table("embedding_runs")
+    op.drop_index("sparse_index_current")
+    op.drop_table("sparse_index_runs")
+    op.drop_index("chunk_embeddings_lookup")
+    op.drop_table("chunk_embeddings")
+    op.drop_index("embedding_runs_current")
+    op.drop_table("embedding_runs")

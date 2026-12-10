@@ -187,3 +187,27 @@ th {font-size:.8rem} td {font-variant-numeric:tabular-nums}
 .document-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: .85rem 1rem; }
 .document-fields dt { font-size: .8rem; color: #375561; }
 .document-fields dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
+.retrieval-lab label {
+  display: grid;
+  gap: .35rem;
+  margin: .8rem 0;
+  max-width: 32rem;
+}
+.retrieval-lab textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 7rem;
+  resize: vertical;
+}
+.retrieval-lab input,
+.retrieval-lab select {
+  box-sizing: border-box;
+  width: min(100%, 24rem);
+}
+.retrieval-lab pre {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.retrieval-lab ol { padding-left: 1.5rem; }
+.retrieval-lab li { margin: .9rem 0; overflow-wrap: anywhere; }

@@ -12,6 +12,11 @@ class EmbeddingMetadata:
     max_tokens: int
     device: str
     normalization: str = "l2"
+    pooling: str = "cls"
+    query_instruction: str = ""
+    document_context_version: str = ""
+    embedding_config: str = ""
+    configuration_digest: str = ""
 
 @dataclass(frozen=True)
 class EmbeddingResult:

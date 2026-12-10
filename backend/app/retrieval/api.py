@@ -4,8 +4,15 @@ from time import perf_counter
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
+from sqlalchemy import text
 
-from app.providers.local.bge import BGEEmbeddingProvider
+from app.providers.local.bge import (
+    EMBEDDING_CONFIG,
+    MODEL_NAME,
+    MODEL_REVISION,
+    BGEEmbeddingProvider,
+)
+from app.retrieval.context import FINANCIAL_HEADING_EXCLUSION_SQL
 from app.retrieval.service import dense_search, sparse_search
 
 router = APIRouter(prefix="/api/v1/retrieval", tags=["retrieval"])
@@ -22,7 +29,45 @@ def _scope(request: Request) -> str: return "LOCAL_DEMO"
 
 @router.get("/config")
 def config(request: Request):
-    return {"dense": {"model":"BAAI/bge-small-en-v1.5","dimensions":384,"status":"AVAILABLE"}, "sparse":{"algorithm":"BM25","k1":1.5,"b":0.75,"tokenizer":"enterprise-identifier-v1"},"hybrid":False}
+    with request.app.state.db.sql.connect() as db:
+        eligible = db.execute(text(f"""SELECT count(*) FROM document_chunks c
+          JOIN document_processing_runs p ON p.run_id=c.run_id AND p.is_current
+          JOIN document_versions v ON v.document_id=c.document_id AND v.is_current
+          JOIN documents d ON d.document_id=v.document_id
+          WHERE c.chunk_type='CHILD' AND c.access_scope='LOCAL_DEMO' AND v.access_scope='LOCAL_DEMO'
+            AND {FINANCIAL_HEADING_EXCLUSION_SQL}""")).scalar_one()
+        embedded = db.execute(text(f"""SELECT count(*) FROM chunk_embeddings e
+          JOIN document_chunks c ON c.chunk_id=e.chunk_id AND c.document_id=e.document_id
+          JOIN document_processing_runs p ON p.run_id=c.run_id AND p.is_current
+          JOIN document_versions v ON v.document_id=c.document_id AND v.is_current
+          JOIN documents d ON d.document_id=v.document_id
+          WHERE e.status='EMBEDDED' AND e.access_scope='LOCAL_DEMO' AND v.access_scope='LOCAL_DEMO'
+            AND e.embedding_config=:config AND e.chunk_config='parent-child-1.0'
+            AND {FINANCIAL_HEADING_EXCLUSION_SQL}
+            AND EXISTS (SELECT 1 FROM embedding_runs r WHERE r.embedding_config=e.embedding_config
+              AND r.chunk_config=e.chunk_config AND r.is_current AND r.status='EMBEDDED')"""), {"config": EMBEDDING_CONFIG}).scalar_one()
+    return {
+        "dense": {
+            "model": MODEL_NAME,
+            "model_revision": MODEL_REVISION,
+            "embedding_config": EMBEDDING_CONFIG,
+            "dimensions": 384,
+            "pooling": "cls",
+            "normalization": "l2",
+            "eligible_chunks": eligible,
+            "embedded_chunks": embedded,
+            "status": "READY" if eligible and embedded == eligible else "EMBEDDING_PENDING",
+        },
+        "sparse": {
+            "algorithm": "BM25",
+            "k1": 1.5,
+            "b": 0.75,
+            "tokenizer": "enterprise-identifier-v1",
+            "eligible_chunks": eligible,
+            "status": "READY" if eligible else "EMPTY",
+        },
+        "hybrid": False,
+    }
 
 @router.post("/dense")
 def dense(body: RetrievalQuery, request: Request):
@@ -32,7 +77,10 @@ def dense(body: RetrievalQuery, request: Request):
     try:
         with request.app.state.db.sql.connect() as db:
             result = dense_search(db, _provider, body.query, body.top_k, _scope(request), body.model_dump(exclude_none=True))
-    except RuntimeError as exc: raise HTTPException(503, "Dense index is unavailable") from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except (RuntimeError, OSError) as exc:
+        raise HTTPException(503, "Dense index is unavailable") from exc
     result["latency_ms"] = round((perf_counter()-started)*1000, 2); return result
 
 @router.post("/sparse")

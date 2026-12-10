@@ -32,6 +32,8 @@ pythonpath = ["."]
 markers = [
     "integration: requires local databases",
     "document_integration: requires the processed Phase 4A/4B corpus",
+    "retrieval_integration: requires the processed corpus and active dense embeddings",
+    "model_integration: downloads or loads the pinned local BGE model",
 ]
 [tool.mypy]
 python_version = "3.12"
