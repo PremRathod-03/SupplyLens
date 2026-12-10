@@ -1,0 +1,1657 @@
+{
+  "corpus_version": "1.0",
+  "counts": {
+    "CONTRACT": 10,
+    "INVOICE": 10,
+    "PURCHASE_ORDER": 10
+  },
+  "dataset_checksum": "e1a992d108761c28bd3a9b7494a3a34af012a9dad4f8bfc9e85cc5162b028ee7",
+  "dataset_version": "arbor-1.0",
+  "document_count": 30,
+  "documents": [
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "46234c53-2964-515f-8529-e6611b309010",
+      "document_type": "CONTRACT",
+      "effective_date": "2025-10-01",
+      "entities": [
+        {
+          "entity_id": "CT014",
+          "entity_type": "contract"
+        },
+        {
+          "entity_id": "SKU006",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU014",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU023",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU035",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU043",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU064",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU072",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "S014",
+          "entity_type": "supplier"
+        }
+      ],
+      "expiry_date": "2027-10-01",
+      "filename": "46234c53-2964-515f-8529-e6611b309010.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "CONTRACT-CT014",
+      "page_count": 2,
+      "sha256": "18113bf0fb0218fed386f72b577433e8af1d39236abefd49403ae437de32ab9b",
+      "size_bytes": 3393,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "02c22500e19b4a6a2a7440c031011fb42725faddd37a6a161d5d27cbac595959",
+      "storage_key": "18113bf0fb0218fed386f72b577433e8af1d39236abefd49403ae437de32ab9b",
+      "supplier_id": "S014",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier agreement CT014",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "f590b884-6d87-56b8-beb6-9d356bdf9adb",
+      "document_type": "CONTRACT",
+      "effective_date": "2025-10-01",
+      "entities": [
+        {
+          "entity_id": "CT021",
+          "entity_type": "contract"
+        },
+        {
+          "entity_id": "SKU021",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU023",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU042",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU050",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU071",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU079",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU100",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "S021",
+          "entity_type": "supplier"
+        }
+      ],
+      "expiry_date": "2027-10-01",
+      "filename": "f590b884-6d87-56b8-beb6-9d356bdf9adb.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "CONTRACT-CT021",
+      "page_count": 2,
+      "sha256": "387112b3e60fa470a491ae49e3bf5ab107978f55c112a2f2e2d586f5f33e2e0b",
+      "size_bytes": 3385,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "b6cdd69d69f4b04787000e47db48f0b20a6e97cfa295d07f30dd22c66942c3a1",
+      "storage_key": "387112b3e60fa470a491ae49e3bf5ab107978f55c112a2f2e2d586f5f33e2e0b",
+      "supplier_id": "S021",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier agreement CT021",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "7e8fd246-a533-5763-a414-89ca1809b3df",
+      "document_type": "CONTRACT",
+      "effective_date": "2025-10-01",
+      "entities": [
+        {
+          "entity_id": "CT001",
+          "entity_type": "contract"
+        },
+        {
+          "entity_id": "SKU001",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU022",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU030",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU051",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU059",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU080",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU088",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "S001",
+          "entity_type": "supplier"
+        }
+      ],
+      "expiry_date": "2027-10-01",
+      "filename": "7e8fd246-a533-5763-a414-89ca1809b3df.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "CONTRACT-CT001",
+      "page_count": 2,
+      "sha256": "3f6789bd602172c6bc7ca2567984fde8f19d6733166eab030ef3717351f1e6c2",
+      "size_bytes": 3387,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "230d15cf3587b5738ced8432bf44674c072fb65e2357159ed3ba65d29a4399df",
+      "storage_key": "3f6789bd602172c6bc7ca2567984fde8f19d6733166eab030ef3717351f1e6c2",
+      "supplier_id": "S001",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier agreement CT001",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "4418f7c1-2089-5485-8314-84ff2f512a0a",
+      "document_type": "CONTRACT",
+      "effective_date": "2025-10-01",
+      "entities": [
+        {
+          "entity_id": "CT002",
+          "entity_type": "contract"
+        },
+        {
+          "entity_id": "SKU002",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU031",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU052",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU060",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU089",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "S002",
+          "entity_type": "supplier"
+        }
+      ],
+      "expiry_date": "2027-10-01",
+      "filename": "4418f7c1-2089-5485-8314-84ff2f512a0a.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "CONTRACT-CT002",
+      "page_count": 2,
+      "sha256": "df62efdfce82f2dbd0fc9e2cc8046b8d57fa3077e48f7dca2c94488c7f04c710",
+      "size_bytes": 3375,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "f4eb7f777da7c7cdc5ca8a647d413ffeea654ae7dacb465a8f1cb8c3ecf34bee",
+      "storage_key": "df62efdfce82f2dbd0fc9e2cc8046b8d57fa3077e48f7dca2c94488c7f04c710",
+      "supplier_id": "S002",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier agreement CT002",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "09fad056-3260-54f9-a26a-b4f5c56b1990",
+      "document_type": "CONTRACT",
+      "effective_date": "2025-10-01",
+      "entities": [
+        {
+          "entity_id": "CT003",
+          "entity_type": "contract"
+        },
+        {
+          "entity_id": "SKU003",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU024",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU032",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU061",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU082",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU090",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "S003",
+          "entity_type": "supplier"
+        }
+      ],
+      "expiry_date": "2027-10-01",
+      "filename": "09fad056-3260-54f9-a26a-b4f5c56b1990.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "CONTRACT-CT003",
+      "page_count": 2,
+      "sha256": "777601c0f3a15c17ae84eb859e962ac505307b5f1f8332c0ad3abee9c5c32f31",
+      "size_bytes": 3385,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "d893466cfc32e18f1214f841e4aeb669668b4c24184d516026a3d9eb01203d8c",
+      "storage_key": "777601c0f3a15c17ae84eb859e962ac505307b5f1f8332c0ad3abee9c5c32f31",
+      "supplier_id": "S003",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier agreement CT003",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "49c185e2-684c-5cff-a585-038158614a5b",
+      "document_type": "CONTRACT",
+      "effective_date": "2025-10-01",
+      "entities": [
+        {
+          "entity_id": "CT004",
+          "entity_type": "contract"
+        },
+        {
+          "entity_id": "SKU004",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU033",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU054",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU062",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU083",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU091",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "S004",
+          "entity_type": "supplier"
+        }
+      ],
+      "expiry_date": "2027-10-01",
+      "filename": "49c185e2-684c-5cff-a585-038158614a5b.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "CONTRACT-CT004",
+      "page_count": 2,
+      "sha256": "35c94a9906a67952dd8543b26ac4a1a467b152d4182f7655f6e3f67d75a8474a",
+      "size_bytes": 3379,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "97144274f0ce477a49fcf51f41588840b36d263db7ad6a5492fee3dafa0617f6",
+      "storage_key": "35c94a9906a67952dd8543b26ac4a1a467b152d4182f7655f6e3f67d75a8474a",
+      "supplier_id": "S004",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier agreement CT004",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "3e6fcc1c-5809-5b8c-b430-c19a997f8815",
+      "document_type": "CONTRACT",
+      "effective_date": "2025-10-01",
+      "entities": [
+        {
+          "entity_id": "CT005",
+          "entity_type": "contract"
+        },
+        {
+          "entity_id": "SKU005",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU026",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU034",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU055",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU063",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU084",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU092",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "S005",
+          "entity_type": "supplier"
+        }
+      ],
+      "expiry_date": "2027-10-01",
+      "filename": "3e6fcc1c-5809-5b8c-b430-c19a997f8815.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "CONTRACT-CT005",
+      "page_count": 2,
+      "sha256": "f73bec40c216c5937d0364851a123d5a688c6ec13adb4e7b41819a1c4f499b1f",
+      "size_bytes": 3392,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "13cd90524f397994656bac287ed23d0a949ef4fb5af94682fe3cbde2d9e03542",
+      "storage_key": "f73bec40c216c5937d0364851a123d5a688c6ec13adb4e7b41819a1c4f499b1f",
+      "supplier_id": "S005",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier agreement CT005",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "43cfc62f-7baf-5ba4-918c-ed30b7f99447",
+      "document_type": "CONTRACT",
+      "effective_date": "2025-10-01",
+      "entities": [
+        {
+          "entity_id": "CT006",
+          "entity_type": "contract"
+        },
+        {
+          "entity_id": "SKU006",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU027",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU035",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU056",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU064",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU093",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "S006",
+          "entity_type": "supplier"
+        }
+      ],
+      "expiry_date": "2027-10-01",
+      "filename": "43cfc62f-7baf-5ba4-918c-ed30b7f99447.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "CONTRACT-CT006",
+      "page_count": 2,
+      "sha256": "c8ec5e83ba63ff64edecfaff881fc610d9e8c3df802d6b4caf6647b66ab272f2",
+      "size_bytes": 3380,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "e251a400041151365468c6245bae92f78179178c26b5c17f3f671ebe822b0436",
+      "storage_key": "c8ec5e83ba63ff64edecfaff881fc610d9e8c3df802d6b4caf6647b66ab272f2",
+      "supplier_id": "S006",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier agreement CT006",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "26181324-0c67-5e49-b15d-f6bcd0c92a12",
+      "document_type": "CONTRACT",
+      "effective_date": "2025-10-01",
+      "entities": [
+        {
+          "entity_id": "CT007",
+          "entity_type": "contract"
+        },
+        {
+          "entity_id": "SKU007",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU028",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU036",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU065",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU086",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU094",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "S007",
+          "entity_type": "supplier"
+        }
+      ],
+      "expiry_date": "2027-10-01",
+      "filename": "26181324-0c67-5e49-b15d-f6bcd0c92a12.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "CONTRACT-CT007",
+      "page_count": 2,
+      "sha256": "039f049557cd1021372d428b45b716ce84c307f34707811cd1ef77869420be8a",
+      "size_bytes": 3383,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "96073d57c2759074c9031f939a67f62e883e741b873ff5d7103bc34db95b9418",
+      "storage_key": "039f049557cd1021372d428b45b716ce84c307f34707811cd1ef77869420be8a",
+      "supplier_id": "S007",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier agreement CT007",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "2d159347-e2e2-5335-89a5-6ee929df0f37",
+      "document_type": "CONTRACT",
+      "effective_date": "2025-10-01",
+      "entities": [
+        {
+          "entity_id": "CT008",
+          "entity_type": "contract"
+        },
+        {
+          "entity_id": "SKU008",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU037",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU058",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU066",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU087",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU095",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "S008",
+          "entity_type": "supplier"
+        }
+      ],
+      "expiry_date": "2027-10-01",
+      "filename": "2d159347-e2e2-5335-89a5-6ee929df0f37.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "CONTRACT-CT008",
+      "page_count": 2,
+      "sha256": "cd02c7ee5ab1b1a3cc114fd409a8a0f6f53b1f593f82dcd17b909b31fec4ec6d",
+      "size_bytes": 3384,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "aaf534b20e196680fd793d214b1fd7e64e97b99d547b3cc67da8537a32bf67c0",
+      "storage_key": "cd02c7ee5ab1b1a3cc114fd409a8a0f6f53b1f593f82dcd17b909b31fec4ec6d",
+      "supplier_id": "S008",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier agreement CT008",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "5de2e3d8-319e-5c74-89fe-cf91c0567c93",
+      "document_type": "PURCHASE_ORDER",
+      "effective_date": "2026-09-27",
+      "entities": [
+        {
+          "entity_id": "SKU023",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU064",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0001",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S014",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH001",
+          "entity_type": "warehouse"
+        },
+        {
+          "entity_id": "WH002",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "5de2e3d8-319e-5c74-89fe-cf91c0567c93.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "PURCHASE_ORDER-PO0001",
+      "page_count": 1,
+      "sha256": "344a28fb186a1a7ba7f1e871cb8bf862764acf1547d44198b6bb61ab0aad34f4",
+      "size_bytes": 2164,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "8190589e20631cf9e5513f63d658dcc92cfbe0bd66b8300186a5bc9f586c5950",
+      "storage_key": "344a28fb186a1a7ba7f1e871cb8bf862764acf1547d44198b6bb61ab0aad34f4",
+      "supplier_id": "S014",
+      "template_version": "arbor-letter-1.0",
+      "title": "Purchase order PO0001",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "54c09cb0-f917-5470-bcea-fefa06420404",
+      "document_type": "PURCHASE_ORDER",
+      "effective_date": "2026-08-31",
+      "entities": [
+        {
+          "entity_id": "SKU001",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU022",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU080",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0002",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S001",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "54c09cb0-f917-5470-bcea-fefa06420404.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "PURCHASE_ORDER-PO0002",
+      "page_count": 1,
+      "sha256": "ccf798ccb94f1b4c9ea05158e0b9a5d51a181af2b1fadf30b0d909b35988801f",
+      "size_bytes": 2220,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "08909c6209659b09d64965c93968a4a5f44ef1ffa6bfe905a023d08e146cae1b",
+      "storage_key": "ccf798ccb94f1b4c9ea05158e0b9a5d51a181af2b1fadf30b0d909b35988801f",
+      "supplier_id": "S001",
+      "template_version": "arbor-letter-1.0",
+      "title": "Purchase order PO0002",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "b7713e4d-869c-516a-b3f1-6bb9bde68120",
+      "document_type": "PURCHASE_ORDER",
+      "effective_date": "2026-09-24",
+      "entities": [
+        {
+          "entity_id": "SKU002",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU031",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0003",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S002",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH001",
+          "entity_type": "warehouse"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "b7713e4d-869c-516a-b3f1-6bb9bde68120.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "PURCHASE_ORDER-PO0003",
+      "page_count": 1,
+      "sha256": "839a2e16ee8dc2728120e4b5af0aedfa347b69bb399e5c35172286113b5d9cdb",
+      "size_bytes": 2182,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "b186a039ef22c4fa25737b067b84cebd145c4fe824ebbc0ce1148de694956f00",
+      "storage_key": "839a2e16ee8dc2728120e4b5af0aedfa347b69bb399e5c35172286113b5d9cdb",
+      "supplier_id": "S002",
+      "template_version": "arbor-letter-1.0",
+      "title": "Purchase order PO0003",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "533d224a-11c3-5923-af67-2d0cbb17a5ee",
+      "document_type": "PURCHASE_ORDER",
+      "effective_date": "2026-07-07",
+      "entities": [
+        {
+          "entity_id": "SKU024",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU032",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU090",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0004",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S003",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH001",
+          "entity_type": "warehouse"
+        },
+        {
+          "entity_id": "WH002",
+          "entity_type": "warehouse"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "533d224a-11c3-5923-af67-2d0cbb17a5ee.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "PURCHASE_ORDER-PO0004",
+      "page_count": 1,
+      "sha256": "85626b3a007d7ac51dd77b659b5177b3359005f1ab48e595331cf186b926b527",
+      "size_bytes": 2214,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "8cc3be6f1dfbb860228634c6293c5683275bff9483af51dae765f2e3f8bc7e66",
+      "storage_key": "85626b3a007d7ac51dd77b659b5177b3359005f1ab48e595331cf186b926b527",
+      "supplier_id": "S003",
+      "template_version": "arbor-letter-1.0",
+      "title": "Purchase order PO0004",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "2635383e-0e8a-5514-8830-2d508f6f06df",
+      "document_type": "PURCHASE_ORDER",
+      "effective_date": "2026-08-05",
+      "entities": [
+        {
+          "entity_id": "SKU004",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU033",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU054",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0005",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S004",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH002",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "2635383e-0e8a-5514-8830-2d508f6f06df.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "PURCHASE_ORDER-PO0005",
+      "page_count": 1,
+      "sha256": "20db5590ed5fea922d140e7d1df4cd60bfd6aec666b5c8d501003fb6759ed360",
+      "size_bytes": 2209,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "e0256db14bf313e0b02abfe81b63f2105ccac5c294965b137c6fb7ce867398f8",
+      "storage_key": "20db5590ed5fea922d140e7d1df4cd60bfd6aec666b5c8d501003fb6759ed360",
+      "supplier_id": "S004",
+      "template_version": "arbor-letter-1.0",
+      "title": "Purchase order PO0005",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "9a79bb35-3e5e-51fc-93c3-9e7dcd7df5f1",
+      "document_type": "PURCHASE_ORDER",
+      "effective_date": "2026-08-14",
+      "entities": [
+        {
+          "entity_id": "SKU034",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU063",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU092",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0006",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S005",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH001",
+          "entity_type": "warehouse"
+        },
+        {
+          "entity_id": "WH002",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "9a79bb35-3e5e-51fc-93c3-9e7dcd7df5f1.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "PURCHASE_ORDER-PO0006",
+      "page_count": 1,
+      "sha256": "ef5b3fd16317656456864452e0ad4cea9e1921184d4ac424ed1a6aae5019408f",
+      "size_bytes": 2220,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "7b3e5cc038ce11987a414afbb070d92773f7606348dc6a8f42718f4396c71a0a",
+      "storage_key": "ef5b3fd16317656456864452e0ad4cea9e1921184d4ac424ed1a6aae5019408f",
+      "supplier_id": "S005",
+      "template_version": "arbor-letter-1.0",
+      "title": "Purchase order PO0006",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "02b88fb9-2850-593c-8250-a985bb16891c",
+      "document_type": "PURCHASE_ORDER",
+      "effective_date": "2026-09-18",
+      "entities": [
+        {
+          "entity_id": "SKU027",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU064",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0007",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S006",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH002",
+          "entity_type": "warehouse"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "02b88fb9-2850-593c-8250-a985bb16891c.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "PURCHASE_ORDER-PO0007",
+      "page_count": 1,
+      "sha256": "6057ab85e699d60740e8726f0099cc8e679c2dcbb8e4fedbc92caa4cc4ddf9c0",
+      "size_bytes": 2186,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "f229aa7d89a1fcd4f836e1ebf6478460c73d2ee7f3f29f066377c0439f7cdda2",
+      "storage_key": "6057ab85e699d60740e8726f0099cc8e679c2dcbb8e4fedbc92caa4cc4ddf9c0",
+      "supplier_id": "S006",
+      "template_version": "arbor-letter-1.0",
+      "title": "Purchase order PO0007",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "8ffd3c8c-d5dc-5442-8843-49176fea1d81",
+      "document_type": "PURCHASE_ORDER",
+      "effective_date": "2026-09-23",
+      "entities": [
+        {
+          "entity_id": "SKU007",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU065",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU094",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0008",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S007",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH001",
+          "entity_type": "warehouse"
+        },
+        {
+          "entity_id": "WH002",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "8ffd3c8c-d5dc-5442-8843-49176fea1d81.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "PURCHASE_ORDER-PO0008",
+      "page_count": 1,
+      "sha256": "2d61a144dd4138614d7332a873933cca3bcf205699de601a8013b7e34c883abe",
+      "size_bytes": 2225,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "792ca2b85def7c5e724fbc1d430513e3e98241e05719698002de7ff17694ea77",
+      "storage_key": "2d61a144dd4138614d7332a873933cca3bcf205699de601a8013b7e34c883abe",
+      "supplier_id": "S007",
+      "template_version": "arbor-letter-1.0",
+      "title": "Purchase order PO0008",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "26369471-30d1-5857-b066-9dae11d73895",
+      "document_type": "PURCHASE_ORDER",
+      "effective_date": "2026-07-09",
+      "entities": [
+        {
+          "entity_id": "SKU058",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU095",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0009",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S008",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH001",
+          "entity_type": "warehouse"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "26369471-30d1-5857-b066-9dae11d73895.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "PURCHASE_ORDER-PO0009",
+      "page_count": 1,
+      "sha256": "95ade4ac62b1902a07656f4c7c7b575696165c00f0160ce198f19b154c90235d",
+      "size_bytes": 2182,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "52560515b1f2d37db38b3de771aaf0ad80d170db60ff95f277fb3bc52dae148b",
+      "storage_key": "95ade4ac62b1902a07656f4c7c7b575696165c00f0160ce198f19b154c90235d",
+      "supplier_id": "S008",
+      "template_version": "arbor-letter-1.0",
+      "title": "Purchase order PO0009",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "fc7d30a5-b4fa-51d9-914e-842c6efd8bae",
+      "document_type": "PURCHASE_ORDER",
+      "effective_date": "2026-09-19",
+      "entities": [
+        {
+          "entity_id": "SKU030",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "SKU067",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0010",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S009",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH002",
+          "entity_type": "warehouse"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "fc7d30a5-b4fa-51d9-914e-842c6efd8bae.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "PURCHASE_ORDER-PO0010",
+      "page_count": 1,
+      "sha256": "2ee50245a3f6938e5fffd562a8cde115a11f4ccf4ca62984e99504dd836acb51",
+      "size_bytes": 2184,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "2d3ac65413a66559b41a2b2baf70df09583b4b2dbbe699b044d74f16e9f8e180",
+      "storage_key": "2ee50245a3f6938e5fffd562a8cde115a11f4ccf4ca62984e99504dd836acb51",
+      "supplier_id": "S009",
+      "template_version": "arbor-letter-1.0",
+      "title": "Purchase order PO0010",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "f603f5e0-19dc-5499-a1d0-7692d74b2b6d",
+      "document_type": "INVOICE",
+      "effective_date": "2026-09-13",
+      "entities": [
+        {
+          "entity_id": "INV0001",
+          "entity_type": "invoice"
+        },
+        {
+          "entity_id": "SKU022",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0002",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S001",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "f603f5e0-19dc-5499-a1d0-7692d74b2b6d.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "INVOICE-INV0001",
+      "page_count": 1,
+      "sha256": "f308853e099fbf1be8df72d154f0249d669f41b0571fb9a2eaae363113460b34",
+      "size_bytes": 2143,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "a5056c9eb16bcc44c1a692bbc49c6252e221e7ae63c164a861aabe46054c71bc",
+      "storage_key": "f308853e099fbf1be8df72d154f0249d669f41b0571fb9a2eaae363113460b34",
+      "supplier_id": "S001",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier invoice INV0001",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "16f08869-9a7c-5794-b202-75167363f0ef",
+      "document_type": "INVOICE",
+      "effective_date": "2026-09-13",
+      "entities": [
+        {
+          "entity_id": "INV0002",
+          "entity_type": "invoice"
+        },
+        {
+          "entity_id": "SKU022",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0002",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S001",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "16f08869-9a7c-5794-b202-75167363f0ef.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "INVOICE-INV0002",
+      "page_count": 1,
+      "sha256": "53bc83107c43db8d0ddaf97a645e36ab369ee825dcaf11ccfff53546bca246ae",
+      "size_bytes": 2140,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "2b71afb561dd5e0c557f7ae400e7c4e5912f83f9c1791ac10d21873d49f68668",
+      "storage_key": "53bc83107c43db8d0ddaf97a645e36ab369ee825dcaf11ccfff53546bca246ae",
+      "supplier_id": "S001",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier invoice INV0002",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "8400f46f-0e5c-5b92-98eb-07ff49811ee6",
+      "document_type": "INVOICE",
+      "effective_date": "2026-09-11",
+      "entities": [
+        {
+          "entity_id": "INV0003",
+          "entity_type": "invoice"
+        },
+        {
+          "entity_id": "SKU080",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0002",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S001",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "8400f46f-0e5c-5b92-98eb-07ff49811ee6.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "INVOICE-INV0003",
+      "page_count": 1,
+      "sha256": "79da75c389cab371339221b917d02c648cf17d853d4032c3362423d8833dc5b9",
+      "size_bytes": 2140,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "ac59583dfbff68eee9244f14fa18fb6349c2fe2b7a76b912a32679aaf8eb6507",
+      "storage_key": "79da75c389cab371339221b917d02c648cf17d853d4032c3362423d8833dc5b9",
+      "supplier_id": "S001",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier invoice INV0003",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "09283822-0450-5ea7-8f81-eccf52dc04db",
+      "document_type": "INVOICE",
+      "effective_date": "2026-09-11",
+      "entities": [
+        {
+          "entity_id": "INV0004",
+          "entity_type": "invoice"
+        },
+        {
+          "entity_id": "SKU080",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0002",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S001",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "09283822-0450-5ea7-8f81-eccf52dc04db.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "INVOICE-INV0004",
+      "page_count": 1,
+      "sha256": "52254602c9450fa8f877553c4270c73c80ed241bd51f2870b2baac5e1a745ee1",
+      "size_bytes": 2143,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "bd4abe6bc17e5dc3208a19e3c4a9a2d022a06bc36ff7c39baddb1eddd1999540",
+      "storage_key": "52254602c9450fa8f877553c4270c73c80ed241bd51f2870b2baac5e1a745ee1",
+      "supplier_id": "S001",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier invoice INV0004",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "01a2ffb3-9891-5681-8197-5cd648c52341",
+      "document_type": "INVOICE",
+      "effective_date": "2026-09-03",
+      "entities": [
+        {
+          "entity_id": "INV0005",
+          "entity_type": "invoice"
+        },
+        {
+          "entity_id": "SKU001",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0002",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S001",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "01a2ffb3-9891-5681-8197-5cd648c52341.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "INVOICE-INV0005",
+      "page_count": 1,
+      "sha256": "e9651db2ef0570e0fd5dd6aa2eb30aabd4ce4bfa044ae04d2f666b66317ebf9c",
+      "size_bytes": 2137,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "d7846f559d473bd35d2d64878010a464e62f99ca9f90a9ed7bd59e806cfad1d5",
+      "storage_key": "e9651db2ef0570e0fd5dd6aa2eb30aabd4ce4bfa044ae04d2f666b66317ebf9c",
+      "supplier_id": "S001",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier invoice INV0005",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "6cbad140-6fb6-52f6-9f2b-1703f50772a7",
+      "document_type": "INVOICE",
+      "effective_date": "2026-09-03",
+      "entities": [
+        {
+          "entity_id": "INV0006",
+          "entity_type": "invoice"
+        },
+        {
+          "entity_id": "SKU001",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0002",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S001",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "6cbad140-6fb6-52f6-9f2b-1703f50772a7.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "INVOICE-INV0006",
+      "page_count": 1,
+      "sha256": "31fb8bc74f209b8ea5ecc356599f51f8325ee0765f96707d1129a5d00e295267",
+      "size_bytes": 2135,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "2d192a0f8a1d8f139ca238e7ee1815862abdc68d51aabd643b3133271d9e2679",
+      "storage_key": "31fb8bc74f209b8ea5ecc356599f51f8325ee0765f96707d1129a5d00e295267",
+      "supplier_id": "S001",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier invoice INV0006",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "54e8e342-4fbf-5dba-aa43-f9348716eb3e",
+      "document_type": "INVOICE",
+      "effective_date": "2026-09-28",
+      "entities": [
+        {
+          "entity_id": "INV0007",
+          "entity_type": "invoice"
+        },
+        {
+          "entity_id": "SKU002",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0003",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S002",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH001",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "54e8e342-4fbf-5dba-aa43-f9348716eb3e.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "INVOICE-INV0007",
+      "page_count": 1,
+      "sha256": "218ffc63707de6e37870925db312a52b212b4a28ca7831ddd305d1d2bf8c156b",
+      "size_bytes": 2139,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "082e4de3b0f0d99a3f30dc62ca0324bd41f69b7a48ec7fe36c67549900e122fd",
+      "storage_key": "218ffc63707de6e37870925db312a52b212b4a28ca7831ddd305d1d2bf8c156b",
+      "supplier_id": "S002",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier invoice INV0007",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "5b003121-4289-5caa-86b3-8c258c88a510",
+      "document_type": "INVOICE",
+      "effective_date": "2026-09-28",
+      "entities": [
+        {
+          "entity_id": "INV0008",
+          "entity_type": "invoice"
+        },
+        {
+          "entity_id": "SKU002",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0003",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S002",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH001",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "5b003121-4289-5caa-86b3-8c258c88a510.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "INVOICE-INV0008",
+      "page_count": 1,
+      "sha256": "f70daaddee53e6bf830fdd026e98a54fded5da0345c33bd0394f42a6e52313a2",
+      "size_bytes": 2140,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "2d6aba19cc142b8c87cae044e9e0ba0219c27378620cd3e028eca61d6e28e55e",
+      "storage_key": "f70daaddee53e6bf830fdd026e98a54fded5da0345c33bd0394f42a6e52313a2",
+      "supplier_id": "S002",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier invoice INV0008",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "43cb4d44-5f25-50d7-83b1-52b3f89fbd1b",
+      "document_type": "INVOICE",
+      "effective_date": "2026-09-28",
+      "entities": [
+        {
+          "entity_id": "INV0009",
+          "entity_type": "invoice"
+        },
+        {
+          "entity_id": "SKU002",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0003",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S002",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "43cb4d44-5f25-50d7-83b1-52b3f89fbd1b.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "INVOICE-INV0009",
+      "page_count": 1,
+      "sha256": "adfc084bd87879cd1dc699cbcd936cd178d1e0054c0fd31f6d05ffce72d8c527",
+      "size_bytes": 2138,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "273a4374a5c76561e72704c988249e18acb73472b599ae6463ac3f684ac51baa",
+      "storage_key": "adfc084bd87879cd1dc699cbcd936cd178d1e0054c0fd31f6d05ffce72d8c527",
+      "supplier_id": "S002",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier invoice INV0009",
+      "version": 1
+    },
+    {
+      "access_scope": "LOCAL_DEMO",
+      "dataset_version": "arbor-1.0",
+      "document_id": "0505ffec-cadc-5c62-8083-488cec1eca80",
+      "document_type": "INVOICE",
+      "effective_date": "2026-09-28",
+      "entities": [
+        {
+          "entity_id": "INV0010",
+          "entity_type": "invoice"
+        },
+        {
+          "entity_id": "SKU002",
+          "entity_type": "product"
+        },
+        {
+          "entity_id": "PO0003",
+          "entity_type": "purchase_order"
+        },
+        {
+          "entity_id": "S002",
+          "entity_type": "supplier"
+        },
+        {
+          "entity_id": "WH003",
+          "entity_type": "warehouse"
+        }
+      ],
+      "expiry_date": null,
+      "filename": "0505ffec-cadc-5c62-8083-488cec1eca80.pdf",
+      "generated_at": "2026-10-01T00:00:00Z",
+      "logical_id": "INVOICE-INV0010",
+      "page_count": 1,
+      "sha256": "bc5eada35a9c20b3c5180692eea65fa93c0bbd78c1d2fdfc373ba5417490f8ac",
+      "size_bytes": 2139,
+      "source_classification": "SYNTHETIC_BASELINE",
+      "source_digest": "f087a522836628cd6ec31096454e32082349b88f677d2fb9dc9df967e67b3ab6",
+      "storage_key": "bc5eada35a9c20b3c5180692eea65fa93c0bbd78c1d2fdfc373ba5417490f8ac",
+      "supplier_id": "S002",
+      "template_version": "arbor-letter-1.0",
+      "title": "Supplier invoice INV0010",
+      "version": 1
+    }
+  ],
+  "evaluation_manifest": "documents-evaluation.json",
+  "generator_version": "1.0",
+  "profile": "dev",
+  "random_seed": 42,
+  "reference_date": "2026-10-01",
+  "signature": {
+    "documents": [
+      {
+        "clauses": [
+          {
+            "clause_id": "CT014/v1/delivery_terms",
+            "page": 1,
+            "text": "Notify Arbor within 24 hours of an expected delivery delay."
+          },
+          {
+            "clause_id": "CT014/v1/penalty_terms",
+            "page": 1,
+            "text": "Late deliveries incur a 1% credit after five days."
+          }
+        ],
+        "contract_id": "CT014",
+        "document_id": "46234c53-2964-515f-8529-e6611b309010",
+        "entities": [
+          {
+            "entity_id": "CT014",
+            "entity_type": "contract"
+          },
+          {
+            "entity_id": "SKU006",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU014",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU023",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU035",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU043",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU064",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU072",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "S014",
+            "entity_type": "supplier"
+          }
+        ],
+        "source_record": "contracts/CT014",
+        "version": 1
+      },
+      {
+        "clauses": [
+          {
+            "clause_id": "CT021/v1/delivery_terms",
+            "page": 1,
+            "text": "Notify Arbor within 24 hours of an expected delivery delay."
+          },
+          {
+            "clause_id": "CT021/v1/penalty_terms",
+            "page": 1,
+            "text": "Late deliveries incur a 1% credit after five days."
+          }
+        ],
+        "contract_id": "CT021",
+        "document_id": "f590b884-6d87-56b8-beb6-9d356bdf9adb",
+        "entities": [
+          {
+            "entity_id": "CT021",
+            "entity_type": "contract"
+          },
+          {
+            "entity_id": "SKU021",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU023",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU042",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU050",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU071",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU079",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU100",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "S021",
+            "entity_type": "supplier"
+          }
+        ],
+        "source_record": "contracts/CT021",
+        "version": 1
+      },
+      {
+        "document_id": "5de2e3d8-319e-5c74-89fe-cf91c0567c93",
+        "entities": [
+          {
+            "entity_id": "SKU023",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "SKU064",
+            "entity_type": "product"
+          },
+          {
+            "entity_id": "PO0001",
+            "entity_type": "purchase_order"
+          },
+          {
+            "entity_id": "S014",
+            "entity_type": "supplier"
+          },
+          {
+            "entity_id": "WH001",
+            "entity_type": "warehouse"
+          },
+          {
+            "entity_id": "WH002",
+            "entity_type": "warehouse"
+          }
+        ],
+        "source_record": "purchase_orders/PO0001",
+        "version": 1
+      }
+    ],
+    "fixture": "arbor-chair-delay",
+    "po_line_id": "PL0001",
+    "shipment_id": "SH0001",
+    "sku_id": "SKU023",
+    "warehouse_id": "WH001"
+  },
+  "source_classification": "SYNTHETIC_BASELINE",
+  "supplemental_clause_catalogue": {
+    "S1 Inspection": "Inspect delivered units against the ordered SKU and record any visible damage on receipt.",
+    "S2 Cancellation": "Record a proposed cancellation or termination in writing against the affected order and agreement.",
+    "S3 Force majeure": "Notify the buyer of a disruption, identify affected lines and provide a revised delivery estimate.",
+    "S4 Amendments": "Identify the agreement and version on amendment requests. Retain earlier versions for reference."
+  },
+  "template_version": "arbor-letter-1.0",
+  "total_bytes": 77223
+}

@@ -1,0 +1,14 @@
+{
+  "model_name": "BAAI/bge-small-en-v1.5",
+  "model_revision": "main",
+  "tokenizer_revision": "main",
+  "dimensions": 384,
+  "max_tokens": 512,
+  "normalization": "l2",
+  "device": "cpu",
+  "batch_size": 8,
+  "corpus": "current LOCAL_DEMO child chunks",
+  "full_run_attempted": 7670,
+  "full_run_embedded": 7662,
+  "full_run_skipped": 8
+}

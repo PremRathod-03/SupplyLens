@@ -9,8 +9,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+from app.api.business import router
+from app.api.documents import router as documents_router
+from app.api.intelligence import router as intelligence_router
 from app.config import Settings
 from app.db.connections import Connections
+from app.domain.business_clock import BusinessClock
+from app.retrieval.api import router as retrieval_router
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -27,10 +32,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             app.state.db.close()
 
     app = FastAPI(title="SupplyLens AI", version="0.1.0", lifespan=lifespan)
+    app.state.settings = config
+    app.include_router(router)
+    app.include_router(documents_router)
+    app.include_router(intelligence_router)
+    app.include_router(retrieval_router)
+    app.state.clock = BusinessClock(config.dataset_reference_date)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=config.cors_origins,
-        allow_methods=["GET"],
+        allow_methods=["GET", "POST"],
         allow_headers=["*"],
         expose_headers=["X-Trace-ID"],
     )

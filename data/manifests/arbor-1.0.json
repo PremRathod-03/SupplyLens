@@ -1,0 +1,56 @@
+{
+  "dataset_version": "arbor-1.0",
+  "generator_version": "1.0",
+  "random_seed": 42,
+  "reference_date": "2026-10-01",
+  "source_type": "SYNTHETIC",
+  "configuration": {
+    "currency": "INR",
+    "timezone": "Asia/Kolkata",
+    "planned_days": 30,
+    "historical_days": 90
+  },
+  "record_counts": {
+    "invoices": 600,
+    "products": 100,
+    "contracts": 30,
+    "documents": 0,
+    "shipments": 1124,
+    "suppliers": 30,
+    "warehouses": 3,
+    "event_outbox": 0,
+    "invoice_lines": 600,
+    "demand_records": 36000,
+    "goods_receipts": 1061,
+    "business_events": 28361,
+    "purchase_orders": 400,
+    "inventory_ledger": 28361,
+    "bill_of_materials": 30,
+    "dataset_manifests": 1,
+    "supplier_products": 175,
+    "inventory_policies": 300,
+    "inventory_snapshots": 300,
+    "purchase_order_lines": 1000,
+    "projection_sync_state": 0,
+    "inventory_reservations": 300
+  },
+  "checksum": "e1a992d108761c28bd3a9b7494a3a34af012a9dad4f8bfc9e85cc5162b028ee7",
+  "validation": {
+    "passed": [
+      "approved sourcing",
+      "shipment quantities",
+      "chronology",
+      "receipt quantities",
+      "receipt ledger",
+      "physical balances",
+      "snapshots",
+      "assembly direction",
+      "invoice matching",
+      "invoiced quantities"
+    ]
+  },
+  "scenarios": {
+    "anomalies": "anomalies.json",
+    "signature": "arbor-chair-delay"
+  }
+}

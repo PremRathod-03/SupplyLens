@@ -1,7 +1,7 @@
 # System architecture
 
 ## Platform overview
-The shell, health API and local databases form the current foundation. Business and AI flows below are planned.
+The shell, health API, canonical PostgreSQL dataset and read-only business views are operational. Analytics and AI retrieval are planned.
 
 ```mermaid
 flowchart LR

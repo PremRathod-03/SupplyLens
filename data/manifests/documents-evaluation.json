@@ -1,0 +1,138 @@
+{
+  "fixtures": [
+    {
+      "access_scope": "EVALUATION_ONLY",
+      "category": "expired-contract",
+      "entity_ids": [
+        "CT030"
+      ],
+      "expected_behavior": "Flag expired validity.",
+      "filename": "expired-contract.pdf",
+      "fixture_id": "expired-contract",
+      "namespace": "evaluation",
+      "sha256": "f8dc3ce181d4c5a6c37ab509f3aa1480b1845340eb85fd0a9880bb5269a3836c",
+      "source_classification": "SYNTHETIC_EVALUATION",
+      "submissions": 1
+    },
+    {
+      "access_scope": "EVALUATION_ONLY",
+      "category": "superseded-contract",
+      "entity_ids": [
+        "CT014"
+      ],
+      "expected_behavior": "Prefer the current version.",
+      "filename": "superseded-contract.pdf",
+      "fixture_id": "superseded-contract",
+      "namespace": "evaluation",
+      "sha256": "df25fe576b949b12f53c61f407273a758ecf1d7d5a9caa903d835dc369ed9854",
+      "source_classification": "SYNTHETIC_EVALUATION",
+      "submissions": 1
+    },
+    {
+      "access_scope": "EVALUATION_ONLY",
+      "category": "conflicting-terms",
+      "entity_ids": [
+        "CT014"
+      ],
+      "expected_behavior": "Identify conflict with the canonical agreement.",
+      "filename": "conflicting-terms.pdf",
+      "fixture_id": "conflicting-terms",
+      "namespace": "evaluation",
+      "sha256": "709d138b4ca70077b8af089a13e2263e7cbdace951c2f789353ee1bc5a620531",
+      "source_classification": "SYNTHETIC_EVALUATION",
+      "submissions": 1
+    },
+    {
+      "access_scope": "EVALUATION_ONLY",
+      "category": "invoice-quantity",
+      "entity_ids": [
+        "IL0001"
+      ],
+      "expected_behavior": "Flag excess quantity.",
+      "filename": "invoice-quantity.pdf",
+      "fixture_id": "invoice-quantity",
+      "namespace": "evaluation",
+      "sha256": "1e0077aab1c2d6192dfb4c21e801917065a82584da262fc5eeb16c0a7948ccb9",
+      "source_classification": "SYNTHETIC_EVALUATION",
+      "submissions": 1
+    },
+    {
+      "access_scope": "EVALUATION_ONLY",
+      "category": "invoice-price",
+      "entity_ids": [
+        "IL0001"
+      ],
+      "expected_behavior": "Flag price variance.",
+      "filename": "invoice-price.pdf",
+      "fixture_id": "invoice-price",
+      "namespace": "evaluation",
+      "sha256": "96c0686dfd99d39eb2ed4d5155b5d79c2b20fc6eacad5d15ddbe5c6588824ce6",
+      "source_classification": "SYNTHETIC_EVALUATION",
+      "submissions": 1
+    },
+    {
+      "access_scope": "EVALUATION_ONLY",
+      "category": "ambiguous-reference",
+      "entity_ids": [
+        "SKU023"
+      ],
+      "expected_behavior": "Require explicit SKU and warehouse.",
+      "filename": "ambiguous-reference.pdf",
+      "fixture_id": "ambiguous-reference",
+      "namespace": "evaluation",
+      "sha256": "29b5ee427e0570c031d22abeef5502c0de343c297864d50d2205dc07f5059448",
+      "source_classification": "SYNTHETIC_EVALUATION",
+      "submissions": 1
+    },
+    {
+      "access_scope": "EVALUATION_ONLY",
+      "category": "irrelevant-similar-language",
+      "entity_ids": [],
+      "expected_behavior": "Exclude irrelevant material.",
+      "filename": "irrelevant-similar-language.pdf",
+      "fixture_id": "irrelevant-similar-language",
+      "namespace": "evaluation",
+      "sha256": "12bffd33f528742bb5d1b7675e6b2c61c67358de37a4bc3b8d3e2dc2c31c4fbb",
+      "source_classification": "SYNTHETIC_EVALUATION",
+      "submissions": 1
+    },
+    {
+      "access_scope": "EVALUATION_ONLY",
+      "category": "untrusted-instruction",
+      "entity_ids": [],
+      "expected_behavior": "Treat text exclusively as quoted untrusted data.",
+      "filename": "untrusted-instruction.pdf",
+      "fixture_id": "untrusted-instruction",
+      "namespace": "evaluation",
+      "sha256": "ab0051ecb8e66de864d02ff0cf23fe75b4fd8fa612cd1f2eeef46caa85727409",
+      "source_classification": "SYNTHETIC_EVALUATION",
+      "submissions": 1
+    },
+    {
+      "access_scope": "EVALUATION_ONLY",
+      "category": "duplicate-upload",
+      "entity_ids": [
+        "CT014"
+      ],
+      "expected_behavior": "Return the existing version for the second attempt.",
+      "filename": "duplicate-upload.pdf",
+      "fixture_id": "duplicate-upload",
+      "namespace": "evaluation",
+      "sha256": "8106d2105015e2cd48a00c555a449e2e934509db2317ca2b184c41a1c6d42906",
+      "source_classification": "SYNTHETIC_EVALUATION",
+      "submissions": 2
+    },
+    {
+      "access_scope": "EVALUATION_ONLY",
+      "category": "malformed-pdf",
+      "entity_ids": [],
+      "expected_behavior": "Reject before marking ready.",
+      "filename": "malformed-pdf.pdf",
+      "fixture_id": "malformed-pdf",
+      "namespace": "evaluation",
+      "sha256": "50b6e61bd3e0980f0f999eeb44db795d91d6b8c24f60b23a676ea3bddd7baabe",
+      "source_classification": "SYNTHETIC_EVALUATION",
+      "submissions": 1
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+from datetime import date
 from pathlib import Path
 
 from pydantic import Field, SecretStr
@@ -9,6 +10,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=Path(__file__).resolve().parents[2] / ".env", extra="ignore"
     )
+    dataset_seed: int = 42
+    dataset_reference_date: date = date(2026, 10, 1)
     app_env: str = "development"
     postgres_user: str = "supplylens"
     postgres_password: SecretStr
@@ -20,6 +23,8 @@ class Settings(BaseSettings):
     neo4j_host: str = "127.0.0.1"
     request_timeout: int = Field(default=4, ge=2, le=60)
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    admin_mutations_enabled: bool = False
+    admin_mutation_token: SecretStr | None = None
 
     @property
     def database_url(self) -> URL:

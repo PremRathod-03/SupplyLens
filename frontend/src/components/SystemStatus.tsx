@@ -25,7 +25,6 @@ function HealthRow({ name, endpoint }: { name: string; endpoint: string }) {
     queryKey: ["health", endpoint],
     queryFn: () => probe(endpoint),
     retry: false,
-    refetchInterval: 30000,
   });
   return (
     <div className="health">

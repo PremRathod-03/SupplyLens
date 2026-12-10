@@ -1,4 +1,4 @@
-# SupplyLens AI — Phase 0: Engineering Foundation
+# SupplyLens AI — Project specification
 
 Act as a senior AI/ML engineer, software architect, full-stack developer and cloud engineer. You are responsible for implementing SupplyLens AI according to the following specifications.
 
@@ -55,7 +55,9 @@ Use INR as the initial business currency.
 
 PostgreSQL will be the canonical source of business truth. Neo4j and document search indexes will be derived representations.
 
-Do not generate this dataset during Phase 0.
+Phase 1 implements the synthetic baseline locally. Phase 4A adds deterministic synthetic enterprise PDFs, local content-addressed storage, scoped metadata, versioning and ingestion. The reference date defaults to 2026-10-01, with 90 historical days and 30 planned days. The approved chair disruption is an isolated counterfactual. See docs/data and docs/architecture/database-schema.md.
+
+Phase 4B adds local PyMuPDF extraction, conservative normalization, structured table candidates, section-aware parent-child chunking, and persisted processing results. Embeddings, retrieval, reranking and generation remain later phases.
 
 ## 4. Finalized system architecture
 
@@ -157,6 +159,10 @@ Follow these throughout development:
 - Add tests alongside implementation.
 - Never fabricate test results or benchmark outcomes.
 - Do not silently change architectural decisions.
+
+## Phase 4C retrieval boundary
+
+The approved Phase 4C implementation uses `BAAI/bge-small-en-v1.5` locally with 384-dimensional L2-normalized vectors in pgvector and an independent BM25 index (`k1=1.5`, `b=0.75`). Retrieval candidates are filtered by current document version and access scope before ranking. Dense and sparse scores are never combined. The Evaluation Lab is diagnostic only; Phase 4D owns hybrid fusion, reranking and answer generation.
 
 ## Delivery milestones
 

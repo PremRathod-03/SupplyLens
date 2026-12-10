@@ -1,0 +1,10 @@
+{
+  "chunk_config": "parent-child-1.0",
+  "tokenizer": "enterprise-identifier-v1",
+  "k1": 1.5,
+  "b": 0.75,
+  "document_count": 7670,
+  "vocabulary_size": 6302,
+  "corpus_checksum": "b59527545a3849faeecccd5c66f6cd7e6db89f413c2e31511d757dea7bc6f24a",
+  "status": "READY"
+}

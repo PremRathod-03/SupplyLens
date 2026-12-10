@@ -9,6 +9,7 @@ __pycache__/
 *.tsbuildinfo
 .DS_Store
 data/generated/
+data/storage/
 data/volumes/
 models/cache/
 *.pem

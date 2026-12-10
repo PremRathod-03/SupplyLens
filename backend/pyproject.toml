@@ -2,12 +2,37 @@
 name = "supplylens-ai"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["fastapi>=0.115,<1","uvicorn>=0.34,<1","pydantic-settings>=2,<3","sqlalchemy>=2,<3","psycopg[binary]>=3.2,<4","neo4j>=5.28,<6","alembic>=1.14,<2"]
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "pydantic-settings>=2,<3",
+    "sqlalchemy>=2,<3",
+    "psycopg[binary]>=3.2,<4",
+    "neo4j>=5.28,<6",
+    "alembic>=1.14,<2",
+    "faker>=37,<38",
+    "reportlab>=5.1.3",
+    "pypdf>=7.3.1",
+    "python-multipart>=0.0.34",
+    "pymupdf>=2.2",
+    "torch>=2.15,<3",
+    "transformers>=4.57,<5",
+    "sentence-transformers>=3.4,<4",
+]
 [dependency-groups]
-dev = ["pytest","httpx","ruff","mypy"]
+dev = [
+    "pytest",
+    "httpx",
+    "ruff",
+    "mypy",
+    "types-reportlab>=5.1.0.20261204",
+]
 [tool.pytest.ini_options]
 pythonpath = ["."]
-markers = ["integration: requires local databases"]
+markers = [
+    "integration: requires local databases",
+    "document_integration: requires the processed Phase 4A/4B corpus",
+]
 [tool.mypy]
 python_version = "3.12"
 check_untyped_defs = true

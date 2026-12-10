@@ -1,0 +1,13 @@
+{
+  "version": "phase-04c-v1",
+  "ground_truth_method": "independent source-span labels from canonical documents; no retriever output used",
+  "questions": [
+    {"question_id":"R001","query":"S014 delivery notification","category":"exact_identifier","expected_documents":["S014"],"expected_source":"delay notification clause","access_scope":"LOCAL_DEMO"},
+    {"question_id":"R002","query":"What are the contractual obligations when supplier S014 delays delivery?","category":"semantic_paraphrase","expected_documents":["S014"],"expected_source":"delay notification clause","access_scope":"LOCAL_DEMO"},
+    {"question_id":"R003","query":"SKU023 purchase order","category":"exact_identifier","expected_documents":["SKU023"],"expected_source":"purchase-order line table","access_scope":"LOCAL_DEMO"},
+    {"question_id":"R004","query":"SH0001","category":"exact_identifier","expected_documents":["SH0001"],"expected_source":"shipment reference","access_scope":"LOCAL_DEMO"},
+    {"question_id":"R005","query":"S021 supplier agreement","category":"alternative_supplier","expected_documents":["S021"],"expected_source":"contract metadata","access_scope":"LOCAL_DEMO"},
+    {"question_id":"R006","query":"What remedies apply to delayed supply?","category":"semantic_paraphrase","expected_documents":["S014"],"expected_source":"delay remedies clause","access_scope":"LOCAL_DEMO"},
+    {"question_id":"R007","query":"unrelated astrophysics question","category":"irrelevant","expected_documents":[],"expected_source":null,"access_scope":"LOCAL_DEMO"}
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "classification": "DELAYED_SHIPMENT",
+    "entity": "SH0002",
+    "predicate": "current_eta > original_eta"
+  },
+  {
+    "classification": "PARTIAL_RECEIPT",
+    "entity": "SH0006",
+    "predicate": "0 < received_qty < shipped_qty"
+  },
+  {
+    "classification": "OVERDUE_PO",
+    "entity": "PL0004",
+    "predicate": "due_date < reference_date and outstanding_qty > 0"
+  },
+  {
+    "classification": "SINGLE_SOURCE",
+    "entity": "SKU001",
+    "approved_sources": 1
+  },
+  {
+    "classification": "INACTIVE_SUPPLIER",
+    "entity": "S030"
+  },
+  {
+    "classification": "EXPIRED_CONTRACT",
+    "entity": "CT030",
+    "version": 1
+  },
+  {
+    "classification": "INVOICE_QUANTITY_DISCREPANCY",
+    "entity": "IL0001",
+    "attempt": {
+      "invoiced_qty": 9999
+    },
+    "expected": "flag excess over received quantity"
+  },
+  {
+    "classification": "INVOICE_PRICE_DISCREPANCY",
+    "entity": "IL0001",
+    "attempt": {
+      "unit_price": "99999.99"
+    },
+    "expected": "flag variance from PO price"
+  },
+  {
+    "classification": "DUPLICATE_INVOICE",
+    "entity": "INV0001",
+    "attempt": {
+      "invoice_id": "REJECT-001",
+      "supplier_id": "S001",
+      "invoice_number": "ARB-000001"
+    },
+    "expected": "reject by supplier and invoice number"
+  }
+]

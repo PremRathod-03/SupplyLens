@@ -1,0 +1,25 @@
+{
+  "id": "arbor-chair-delay",
+  "supplier_id": "S014",
+  "alternative_supplier_id": "S021",
+  "warehouse_id": "WH001",
+  "sku_id": "SKU023",
+  "shipment_id": "SH0001",
+  "baseline": {
+    "available": 40,
+    "daily_unreserved_demand": 10,
+    "receipt": 60,
+    "eta_day": 3
+  },
+  "counterfactual": {
+    "delayed_eta_day": 8,
+    "alternative_receipt": 30,
+    "alternative_day": 4
+  },
+  "expected": {
+    "baseline_day_5": 50,
+    "delayed_day_5": -10,
+    "first_shortage_day": 5,
+    "alternative_day_5": 20
+  }
+}
