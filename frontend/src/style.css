@@ -211,3 +211,8 @@ th {font-size:.8rem} td {font-variant-numeric:tabular-nums}
 }
 .retrieval-lab ol { padding-left: 1.5rem; }
 .retrieval-lab li { margin: .9rem 0; overflow-wrap: anywhere; }
+.retrieval-components { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .75rem 0; }
+.retrieval-components div { min-width: 8rem; border-left: 2px solid var(--teal); padding-left: .55rem; }
+.retrieval-components dt { color: #375561; font-size: .75rem; text-transform: capitalize; }
+.retrieval-components dd { margin: .15rem 0 0; font-variant-numeric: tabular-nums; }
+.retrieval-lab blockquote { margin: .5rem 0; border-left: 3px solid var(--teal); padding-left: .75rem; white-space: pre-wrap; }

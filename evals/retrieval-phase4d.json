@@ -1,0 +1,1914 @@
+{
+  "version": "phase-04d-fresh-v1",
+  "label_state": "frozen_before_phase4d_retrieval_evaluation",
+  "held_out_frozen": true,
+  "split_policy": "D001-D008 development only; H001-H028 frozen held_out. Tune on development questions only. Do not run held_out until configuration selection is complete. Phase 4C questions remain observed development evidence.",
+  "ground_truth_method": "Questions and relevance labels were prepared from original SHA-256-verified generated PDFs and the documents-1.0 source manifest before any Phase 4D retrieval run. Labels identify logical documents and exact page spans; source-record paths are included in source_documents. Labels were not derived from retrieval rankings. All 45 referenced canonical business records and all 101 labelled spans were subsequently verified read-only against the isolated Phase 4C QA database and its current page-level extraction.",
+  "version_policy": "CURRENT_ONLY; LOCAL_DEMO only. The 1,030 baseline documents in documents-1.0 are each version 1; evaluation fixtures are separately scoped EVALUATION_ONLY.",
+  "development_count": 8,
+  "held_out_count": 28,
+  "source_verification": {
+    "manifest": "data/manifests/documents-1.0.json",
+    "source_classification": "SYNTHETIC_BASELINE",
+    "documents_in_manifest": 1030,
+    "all_labelled_pdf_bytes_verified_against_manifest_sha256": true,
+    "all_labelled_spans_verified_on_labelled_pdf_page": true,
+    "canonical_database": "supplylens_phase4c_qa (isolated QA copy)",
+    "canonical_source_records_verified": 45,
+    "labelled_spans_verified_in_current_page_extraction": 101,
+    "database_cross_check": "VERIFIED with read-only SELECTs; canonical business records in primary supplylens were not modified."
+  },
+  "source_documents": {
+    "CONTRACT-CT001": {
+      "document_id": "7e8fd246-a533-5763-a414-89ca1809b3df",
+      "logical_id": "CONTRACT-CT001",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "3f6789bd602172c6bc7ca2567984fde8f19d6733166eab030ef3717351f1e6c2",
+      "source_digest": "230d15cf3587b5738ced8432bf44674c072fb65e2357159ed3ba65d29a4399df",
+      "source_pdf": "data/storage/documents/3f/3f6789bd602172c6bc7ca2567984fde8f19d6733166eab030ef3717351f1e6c2",
+      "source_pdf_sha256": "3f6789bd602172c6bc7ca2567984fde8f19d6733166eab030ef3717351f1e6c2",
+      "canonical_source_record": "contracts/CT001",
+      "supplier_id": "S001",
+      "title": "Supplier agreement CT001"
+    },
+    "CONTRACT-CT002": {
+      "document_id": "4418f7c1-2089-5485-8314-84ff2f512a0a",
+      "logical_id": "CONTRACT-CT002",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "df62efdfce82f2dbd0fc9e2cc8046b8d57fa3077e48f7dca2c94488c7f04c710",
+      "source_digest": "f4eb7f777da7c7cdc5ca8a647d413ffeea654ae7dacb465a8f1cb8c3ecf34bee",
+      "source_pdf": "data/storage/documents/df/df62efdfce82f2dbd0fc9e2cc8046b8d57fa3077e48f7dca2c94488c7f04c710",
+      "source_pdf_sha256": "df62efdfce82f2dbd0fc9e2cc8046b8d57fa3077e48f7dca2c94488c7f04c710",
+      "canonical_source_record": "contracts/CT002",
+      "supplier_id": "S002",
+      "title": "Supplier agreement CT002"
+    },
+    "CONTRACT-CT003": {
+      "document_id": "09fad056-3260-54f9-a26a-b4f5c56b1990",
+      "logical_id": "CONTRACT-CT003",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "777601c0f3a15c17ae84eb859e962ac505307b5f1f8332c0ad3abee9c5c32f31",
+      "source_digest": "d893466cfc32e18f1214f841e4aeb669668b4c24184d516026a3d9eb01203d8c",
+      "source_pdf": "data/storage/documents/77/777601c0f3a15c17ae84eb859e962ac505307b5f1f8332c0ad3abee9c5c32f31",
+      "source_pdf_sha256": "777601c0f3a15c17ae84eb859e962ac505307b5f1f8332c0ad3abee9c5c32f31",
+      "canonical_source_record": "contracts/CT003",
+      "supplier_id": "S003",
+      "title": "Supplier agreement CT003"
+    },
+    "CONTRACT-CT004": {
+      "document_id": "49c185e2-684c-5cff-a585-038158614a5b",
+      "logical_id": "CONTRACT-CT004",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "35c94a9906a67952dd8543b26ac4a1a467b152d4182f7655f6e3f67d75a8474a",
+      "source_digest": "97144274f0ce477a49fcf51f41588840b36d263db7ad6a5492fee3dafa0617f6",
+      "source_pdf": "data/storage/documents/35/35c94a9906a67952dd8543b26ac4a1a467b152d4182f7655f6e3f67d75a8474a",
+      "source_pdf_sha256": "35c94a9906a67952dd8543b26ac4a1a467b152d4182f7655f6e3f67d75a8474a",
+      "canonical_source_record": "contracts/CT004",
+      "supplier_id": "S004",
+      "title": "Supplier agreement CT004"
+    },
+    "CONTRACT-CT005": {
+      "document_id": "3e6fcc1c-5809-5b8c-b430-c19a997f8815",
+      "logical_id": "CONTRACT-CT005",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "f73bec40c216c5937d0364851a123d5a688c6ec13adb4e7b41819a1c4f499b1f",
+      "source_digest": "13cd90524f397994656bac287ed23d0a949ef4fb5af94682fe3cbde2d9e03542",
+      "source_pdf": "data/storage/documents/f7/f73bec40c216c5937d0364851a123d5a688c6ec13adb4e7b41819a1c4f499b1f",
+      "source_pdf_sha256": "f73bec40c216c5937d0364851a123d5a688c6ec13adb4e7b41819a1c4f499b1f",
+      "canonical_source_record": "contracts/CT005",
+      "supplier_id": "S005",
+      "title": "Supplier agreement CT005"
+    },
+    "CONTRACT-CT006": {
+      "document_id": "43cfc62f-7baf-5ba4-918c-ed30b7f99447",
+      "logical_id": "CONTRACT-CT006",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "c8ec5e83ba63ff64edecfaff881fc610d9e8c3df802d6b4caf6647b66ab272f2",
+      "source_digest": "e251a400041151365468c6245bae92f78179178c26b5c17f3f671ebe822b0436",
+      "source_pdf": "data/storage/documents/c8/c8ec5e83ba63ff64edecfaff881fc610d9e8c3df802d6b4caf6647b66ab272f2",
+      "source_pdf_sha256": "c8ec5e83ba63ff64edecfaff881fc610d9e8c3df802d6b4caf6647b66ab272f2",
+      "canonical_source_record": "contracts/CT006",
+      "supplier_id": "S006",
+      "title": "Supplier agreement CT006"
+    },
+    "CONTRACT-CT007": {
+      "document_id": "26181324-0c67-5e49-b15d-f6bcd0c92a12",
+      "logical_id": "CONTRACT-CT007",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "039f049557cd1021372d428b45b716ce84c307f34707811cd1ef77869420be8a",
+      "source_digest": "96073d57c2759074c9031f939a67f62e883e741b873ff5d7103bc34db95b9418",
+      "source_pdf": "data/storage/documents/03/039f049557cd1021372d428b45b716ce84c307f34707811cd1ef77869420be8a",
+      "source_pdf_sha256": "039f049557cd1021372d428b45b716ce84c307f34707811cd1ef77869420be8a",
+      "canonical_source_record": "contracts/CT007",
+      "supplier_id": "S007",
+      "title": "Supplier agreement CT007"
+    },
+    "CONTRACT-CT008": {
+      "document_id": "2d159347-e2e2-5335-89a5-6ee929df0f37",
+      "logical_id": "CONTRACT-CT008",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "cd02c7ee5ab1b1a3cc114fd409a8a0f6f53b1f593f82dcd17b909b31fec4ec6d",
+      "source_digest": "aaf534b20e196680fd793d214b1fd7e64e97b99d547b3cc67da8537a32bf67c0",
+      "source_pdf": "data/storage/documents/cd/cd02c7ee5ab1b1a3cc114fd409a8a0f6f53b1f593f82dcd17b909b31fec4ec6d",
+      "source_pdf_sha256": "cd02c7ee5ab1b1a3cc114fd409a8a0f6f53b1f593f82dcd17b909b31fec4ec6d",
+      "canonical_source_record": "contracts/CT008",
+      "supplier_id": "S008",
+      "title": "Supplier agreement CT008"
+    },
+    "CONTRACT-CT009": {
+      "document_id": "f7e14ac7-79c5-5b5d-87e0-6b6fcf30626c",
+      "logical_id": "CONTRACT-CT009",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "ba5100e2b590b1490b64a82bc1e39df36d9408df0aab448877276ab466ce7353",
+      "source_digest": "cbf666da19966212c0a917c0b3ec3b0970d97a38e3bba044e4ef998b8c4cff32",
+      "source_pdf": "data/storage/documents/ba/ba5100e2b590b1490b64a82bc1e39df36d9408df0aab448877276ab466ce7353",
+      "source_pdf_sha256": "ba5100e2b590b1490b64a82bc1e39df36d9408df0aab448877276ab466ce7353",
+      "canonical_source_record": "contracts/CT009",
+      "supplier_id": "S009",
+      "title": "Supplier agreement CT009"
+    },
+    "CONTRACT-CT010": {
+      "document_id": "406ef8cb-ee07-536c-9613-80f664231ec3",
+      "logical_id": "CONTRACT-CT010",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "a120bf7bd32992a498259da62217c040403f356a720484e10adc730a8a9c3863",
+      "source_digest": "3f9be56efb1db9bd76f41068123a5d5f623e18656da6f9869a67235889513b6a",
+      "source_pdf": "data/storage/documents/a1/a120bf7bd32992a498259da62217c040403f356a720484e10adc730a8a9c3863",
+      "source_pdf_sha256": "a120bf7bd32992a498259da62217c040403f356a720484e10adc730a8a9c3863",
+      "canonical_source_record": "contracts/CT010",
+      "supplier_id": "S010",
+      "title": "Supplier agreement CT010"
+    },
+    "CONTRACT-CT011": {
+      "document_id": "ab52ea5c-37c4-556f-b5da-4770f07732eb",
+      "logical_id": "CONTRACT-CT011",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "c5c558d53d6c8c805dbd0fe11c3dc5335803a8577d22deeea83ef3b47a57d433",
+      "source_digest": "8e52da828a06a226544035ec853fd983166cedde880e3c2ed6ee2c0110fc2810",
+      "source_pdf": "data/storage/documents/c5/c5c558d53d6c8c805dbd0fe11c3dc5335803a8577d22deeea83ef3b47a57d433",
+      "source_pdf_sha256": "c5c558d53d6c8c805dbd0fe11c3dc5335803a8577d22deeea83ef3b47a57d433",
+      "canonical_source_record": "contracts/CT011",
+      "supplier_id": "S011",
+      "title": "Supplier agreement CT011"
+    },
+    "CONTRACT-CT012": {
+      "document_id": "de0fa28b-639a-547c-8d0b-62955f68caee",
+      "logical_id": "CONTRACT-CT012",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "f9cf010c9d2bc88c0048ba6444f459bbe6aec1e0d2cd7f7a84024c57a4669844",
+      "source_digest": "420dddf37b1037efb95cdc33a6a5ee7cd072a37e92f1f74c6988f119683ca050",
+      "source_pdf": "data/storage/documents/f9/f9cf010c9d2bc88c0048ba6444f459bbe6aec1e0d2cd7f7a84024c57a4669844",
+      "source_pdf_sha256": "f9cf010c9d2bc88c0048ba6444f459bbe6aec1e0d2cd7f7a84024c57a4669844",
+      "canonical_source_record": "contracts/CT012",
+      "supplier_id": "S012",
+      "title": "Supplier agreement CT012"
+    },
+    "CONTRACT-CT013": {
+      "document_id": "5e32f25d-1f24-5fa7-829d-3696692e793b",
+      "logical_id": "CONTRACT-CT013",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "dd7215ec9927b326b42280e351309d502f471ef79e545ce59dada92ae5e2a6f4",
+      "source_digest": "9d8700bf5046df267ee032ae67ecd80bed4731af64b898c3a54156836eae3a64",
+      "source_pdf": "data/storage/documents/dd/dd7215ec9927b326b42280e351309d502f471ef79e545ce59dada92ae5e2a6f4",
+      "source_pdf_sha256": "dd7215ec9927b326b42280e351309d502f471ef79e545ce59dada92ae5e2a6f4",
+      "canonical_source_record": "contracts/CT013",
+      "supplier_id": "S013",
+      "title": "Supplier agreement CT013"
+    },
+    "CONTRACT-CT014": {
+      "document_id": "46234c53-2964-515f-8529-e6611b309010",
+      "logical_id": "CONTRACT-CT014",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "18113bf0fb0218fed386f72b577433e8af1d39236abefd49403ae437de32ab9b",
+      "source_digest": "02c22500e19b4a6a2a7440c031011fb42725faddd37a6a161d5d27cbac595959",
+      "source_pdf": "data/storage/documents/18/18113bf0fb0218fed386f72b577433e8af1d39236abefd49403ae437de32ab9b",
+      "source_pdf_sha256": "18113bf0fb0218fed386f72b577433e8af1d39236abefd49403ae437de32ab9b",
+      "canonical_source_record": "contracts/CT014",
+      "supplier_id": "S014",
+      "title": "Supplier agreement CT014"
+    },
+    "CONTRACT-CT015": {
+      "document_id": "93634526-d7d4-5f76-9d62-b49daa81de7e",
+      "logical_id": "CONTRACT-CT015",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "a11f2d61b48cd44a1a94e59e9ac5cdd73f09d118f4695d5cfd7ae100f3cfdeec",
+      "source_digest": "3e9d556b1f8ebf39ccc7081633c4384b6695c50293535b192a091a6e7e7d8185",
+      "source_pdf": "data/storage/documents/a1/a11f2d61b48cd44a1a94e59e9ac5cdd73f09d118f4695d5cfd7ae100f3cfdeec",
+      "source_pdf_sha256": "a11f2d61b48cd44a1a94e59e9ac5cdd73f09d118f4695d5cfd7ae100f3cfdeec",
+      "canonical_source_record": "contracts/CT015",
+      "supplier_id": "S015",
+      "title": "Supplier agreement CT015"
+    },
+    "CONTRACT-CT016": {
+      "document_id": "b34ae049-edc7-5be2-b99f-16787151e963",
+      "logical_id": "CONTRACT-CT016",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "135bb38e5d0e66466d31eada89554ce7d53c4d268906ccde465aa39aec14897f",
+      "source_digest": "0c9f40e12221fea5942de5c58306d7474e67b91fc57ae47a7f9b182e5f4e9642",
+      "source_pdf": "data/storage/documents/13/135bb38e5d0e66466d31eada89554ce7d53c4d268906ccde465aa39aec14897f",
+      "source_pdf_sha256": "135bb38e5d0e66466d31eada89554ce7d53c4d268906ccde465aa39aec14897f",
+      "canonical_source_record": "contracts/CT016",
+      "supplier_id": "S016",
+      "title": "Supplier agreement CT016"
+    },
+    "CONTRACT-CT017": {
+      "document_id": "273c69d0-3a8f-508b-9e72-a38b622355b1",
+      "logical_id": "CONTRACT-CT017",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "2999f6d288b391f273c54a642b9f83ece340f37f96bb2516c89df957aec44ffb",
+      "source_digest": "ab1970cac0c769f6fd608e920d846d0742a9d7710d40cfd78fee4388c214553e",
+      "source_pdf": "data/storage/documents/29/2999f6d288b391f273c54a642b9f83ece340f37f96bb2516c89df957aec44ffb",
+      "source_pdf_sha256": "2999f6d288b391f273c54a642b9f83ece340f37f96bb2516c89df957aec44ffb",
+      "canonical_source_record": "contracts/CT017",
+      "supplier_id": "S017",
+      "title": "Supplier agreement CT017"
+    },
+    "CONTRACT-CT018": {
+      "document_id": "07865a20-cb90-5231-8bf6-931a6ce4bf3b",
+      "logical_id": "CONTRACT-CT018",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "e0631ce69b67c946cdbf267516c5be567475edf717ec82c3550f995869a1b2b7",
+      "source_digest": "84a5bfd75411f70ba7fa82b78a87b476acc28030e701b8a94f8abb43891c3d5b",
+      "source_pdf": "data/storage/documents/e0/e0631ce69b67c946cdbf267516c5be567475edf717ec82c3550f995869a1b2b7",
+      "source_pdf_sha256": "e0631ce69b67c946cdbf267516c5be567475edf717ec82c3550f995869a1b2b7",
+      "canonical_source_record": "contracts/CT018",
+      "supplier_id": "S018",
+      "title": "Supplier agreement CT018"
+    },
+    "CONTRACT-CT019": {
+      "document_id": "c67e6047-a304-5fd6-83b1-67b1dc0dbc98",
+      "logical_id": "CONTRACT-CT019",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "7cfa8b8dfe7d39e5e1b491350bdb73e730e49dc9dcede90f6e2c2a5518cfdf6f",
+      "source_digest": "c126c4b8ca0b15ed28abb470851b4d0537446d97aef4b4ac689a1d64606221cc",
+      "source_pdf": "data/storage/documents/7c/7cfa8b8dfe7d39e5e1b491350bdb73e730e49dc9dcede90f6e2c2a5518cfdf6f",
+      "source_pdf_sha256": "7cfa8b8dfe7d39e5e1b491350bdb73e730e49dc9dcede90f6e2c2a5518cfdf6f",
+      "canonical_source_record": "contracts/CT019",
+      "supplier_id": "S019",
+      "title": "Supplier agreement CT019"
+    },
+    "CONTRACT-CT020": {
+      "document_id": "55bf88a2-16d2-5ceb-8bb0-c62bbe883e31",
+      "logical_id": "CONTRACT-CT020",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "9df93c5b6e54e24e93e279d85aa2e7db1b8c44f3bf9810e6164ef03fe137cf41",
+      "source_digest": "df2ef49074339386f6ed53f4642d692d24b3d57fc8c4112edbbc839cab16c004",
+      "source_pdf": "data/storage/documents/9d/9df93c5b6e54e24e93e279d85aa2e7db1b8c44f3bf9810e6164ef03fe137cf41",
+      "source_pdf_sha256": "9df93c5b6e54e24e93e279d85aa2e7db1b8c44f3bf9810e6164ef03fe137cf41",
+      "canonical_source_record": "contracts/CT020",
+      "supplier_id": "S020",
+      "title": "Supplier agreement CT020"
+    },
+    "CONTRACT-CT021": {
+      "document_id": "f590b884-6d87-56b8-beb6-9d356bdf9adb",
+      "logical_id": "CONTRACT-CT021",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "387112b3e60fa470a491ae49e3bf5ab107978f55c112a2f2e2d586f5f33e2e0b",
+      "source_digest": "b6cdd69d69f4b04787000e47db48f0b20a6e97cfa295d07f30dd22c66942c3a1",
+      "source_pdf": "data/storage/documents/38/387112b3e60fa470a491ae49e3bf5ab107978f55c112a2f2e2d586f5f33e2e0b",
+      "source_pdf_sha256": "387112b3e60fa470a491ae49e3bf5ab107978f55c112a2f2e2d586f5f33e2e0b",
+      "canonical_source_record": "contracts/CT021",
+      "supplier_id": "S021",
+      "title": "Supplier agreement CT021"
+    },
+    "CONTRACT-CT022": {
+      "document_id": "6199ba99-83ad-5273-86be-b4feed3ab843",
+      "logical_id": "CONTRACT-CT022",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "175343902fdcb4a594efa74cd3fd526906b41d923c82c98272ff4e12eda54019",
+      "source_digest": "8fdf5c3fee0a40a36b7a7fa28bba32c4cd46cc7fae49cc59de675bba586920ed",
+      "source_pdf": "data/storage/documents/17/175343902fdcb4a594efa74cd3fd526906b41d923c82c98272ff4e12eda54019",
+      "source_pdf_sha256": "175343902fdcb4a594efa74cd3fd526906b41d923c82c98272ff4e12eda54019",
+      "canonical_source_record": "contracts/CT022",
+      "supplier_id": "S022",
+      "title": "Supplier agreement CT022"
+    },
+    "CONTRACT-CT023": {
+      "document_id": "e8073457-f772-55dd-878f-d8786781e514",
+      "logical_id": "CONTRACT-CT023",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "4795bff1edeb670707d12196648edffa445967e9ed645a716c04f587dfd5d9fd",
+      "source_digest": "9986d3a16e7b76b403c7f668de22bc41cd793f637f804f64499c008e84719a05",
+      "source_pdf": "data/storage/documents/47/4795bff1edeb670707d12196648edffa445967e9ed645a716c04f587dfd5d9fd",
+      "source_pdf_sha256": "4795bff1edeb670707d12196648edffa445967e9ed645a716c04f587dfd5d9fd",
+      "canonical_source_record": "contracts/CT023",
+      "supplier_id": "S023",
+      "title": "Supplier agreement CT023"
+    },
+    "CONTRACT-CT024": {
+      "document_id": "4fc8f04a-6253-5938-8e5f-aa8ebd9898fe",
+      "logical_id": "CONTRACT-CT024",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "a8be941e5a08b4777f1169fbac401fbf043e58161ac08c2bd4e1e62f1df166e0",
+      "source_digest": "d65a481c9a8ae94c26d24712dbd186c135d76979c5b3b256613650b095583cec",
+      "source_pdf": "data/storage/documents/a8/a8be941e5a08b4777f1169fbac401fbf043e58161ac08c2bd4e1e62f1df166e0",
+      "source_pdf_sha256": "a8be941e5a08b4777f1169fbac401fbf043e58161ac08c2bd4e1e62f1df166e0",
+      "canonical_source_record": "contracts/CT024",
+      "supplier_id": "S024",
+      "title": "Supplier agreement CT024"
+    },
+    "CONTRACT-CT025": {
+      "document_id": "05bd63b8-77cc-58b5-918b-d4ff92dfec77",
+      "logical_id": "CONTRACT-CT025",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "b3bd909d6d11018812c20b394b4fa93081c5e13947a9201f4d21d01d3facb37b",
+      "source_digest": "8fd0a9e61e3bb4724d053d8b584fb28a240ac2e41c60636167fcfacabeade612",
+      "source_pdf": "data/storage/documents/b3/b3bd909d6d11018812c20b394b4fa93081c5e13947a9201f4d21d01d3facb37b",
+      "source_pdf_sha256": "b3bd909d6d11018812c20b394b4fa93081c5e13947a9201f4d21d01d3facb37b",
+      "canonical_source_record": "contracts/CT025",
+      "supplier_id": "S025",
+      "title": "Supplier agreement CT025"
+    },
+    "CONTRACT-CT026": {
+      "document_id": "ae01960f-048e-51f7-9afc-3efcac79f8b4",
+      "logical_id": "CONTRACT-CT026",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "7bcee44132c66071bd26e531899e66dcd43926bbba02599fedeb2942ceba3d9a",
+      "source_digest": "970c34a9b60c6cfa27da3612bfc17ad70d7fd716094cec974564e4660171e837",
+      "source_pdf": "data/storage/documents/7b/7bcee44132c66071bd26e531899e66dcd43926bbba02599fedeb2942ceba3d9a",
+      "source_pdf_sha256": "7bcee44132c66071bd26e531899e66dcd43926bbba02599fedeb2942ceba3d9a",
+      "canonical_source_record": "contracts/CT026",
+      "supplier_id": "S026",
+      "title": "Supplier agreement CT026"
+    },
+    "CONTRACT-CT027": {
+      "document_id": "12893f6d-850e-514b-94a5-9aa5d8aa6546",
+      "logical_id": "CONTRACT-CT027",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "750fc5525dc2daee0430b00946dca840e3f21ef0135a7fcc75aae027ff37d616",
+      "source_digest": "13e8e80bc48faaec228d040fbee2825b88675a95c842b2a8c7faa63311127031",
+      "source_pdf": "data/storage/documents/75/750fc5525dc2daee0430b00946dca840e3f21ef0135a7fcc75aae027ff37d616",
+      "source_pdf_sha256": "750fc5525dc2daee0430b00946dca840e3f21ef0135a7fcc75aae027ff37d616",
+      "canonical_source_record": "contracts/CT027",
+      "supplier_id": "S027",
+      "title": "Supplier agreement CT027"
+    },
+    "CONTRACT-CT028": {
+      "document_id": "cf998d1f-14fb-5c7d-bb45-4e66b4ec1275",
+      "logical_id": "CONTRACT-CT028",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "7b4da04e0bc5605f76e823d6b5b442c16c58876e252fc5dd565d7f71a04cbb75",
+      "source_digest": "23bf793ec1074b06afc8946f9c8a1705e32be2b9cd5948c0e36ad292ae4397c6",
+      "source_pdf": "data/storage/documents/7b/7b4da04e0bc5605f76e823d6b5b442c16c58876e252fc5dd565d7f71a04cbb75",
+      "source_pdf_sha256": "7b4da04e0bc5605f76e823d6b5b442c16c58876e252fc5dd565d7f71a04cbb75",
+      "canonical_source_record": "contracts/CT028",
+      "supplier_id": "S028",
+      "title": "Supplier agreement CT028"
+    },
+    "CONTRACT-CT029": {
+      "document_id": "d8abcaed-55f5-5a66-b258-576117276365",
+      "logical_id": "CONTRACT-CT029",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "0c3fcdc969708a10ae173dda4831273aa397ae1a8e9344efe4fb2eb425adc04c",
+      "source_digest": "c91c087835f5e31df2bf01f53c4231b379934de89415bbf0e5742e32b7772cec",
+      "source_pdf": "data/storage/documents/0c/0c3fcdc969708a10ae173dda4831273aa397ae1a8e9344efe4fb2eb425adc04c",
+      "source_pdf_sha256": "0c3fcdc969708a10ae173dda4831273aa397ae1a8e9344efe4fb2eb425adc04c",
+      "canonical_source_record": "contracts/CT029",
+      "supplier_id": "S029",
+      "title": "Supplier agreement CT029"
+    },
+    "CONTRACT-CT030": {
+      "document_id": "6af00f0a-d131-5c12-a233-6a4882a9986a",
+      "logical_id": "CONTRACT-CT030",
+      "document_type": "CONTRACT",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "f080604a16cabb6ee72ba59c2d57058fcffe1cf1dff3012db0327399872f530a",
+      "source_digest": "260bd06465c38b2a0b53a12cb5f03f449ed158aed04ae634f1da1127ed8a8023",
+      "source_pdf": "data/storage/documents/f0/f080604a16cabb6ee72ba59c2d57058fcffe1cf1dff3012db0327399872f530a",
+      "source_pdf_sha256": "f080604a16cabb6ee72ba59c2d57058fcffe1cf1dff3012db0327399872f530a",
+      "canonical_source_record": "contracts/CT030",
+      "supplier_id": "S030",
+      "title": "Supplier agreement CT030"
+    },
+    "INVOICE-INV0088": {
+      "document_id": "3be6319d-1eb4-50d3-8c0d-c4e66c14ca48",
+      "logical_id": "INVOICE-INV0088",
+      "document_type": "INVOICE",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "29264f5404ddaefa88c2f1a8d849bb03d2d4d5a1c99379337b0f083d834fde46",
+      "source_digest": "d68698931fa94d6183b29d8a7ff9976d3828f55d2c6ce4ed2bc8725e8e322668",
+      "source_pdf": "data/storage/documents/29/29264f5404ddaefa88c2f1a8d849bb03d2d4d5a1c99379337b0f083d834fde46",
+      "source_pdf_sha256": "29264f5404ddaefa88c2f1a8d849bb03d2d4d5a1c99379337b0f083d834fde46",
+      "canonical_source_record": "invoices/INV0088",
+      "supplier_id": "S016",
+      "title": "Supplier invoice INV0088"
+    },
+    "INVOICE-INV0150": {
+      "document_id": "6b4285d5-a93b-5331-84bb-36707fe25941",
+      "logical_id": "INVOICE-INV0150",
+      "document_type": "INVOICE",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "2c340d70a02b5c9e8b8ddce37b23710bdd959555ca41f265ae15d672ad51a74c",
+      "source_digest": "b2f3bad240685e4f5cd86c3e2e4e79968ccdcb4a208e6efea7d692005bdceb31",
+      "source_pdf": "data/storage/documents/2c/2c340d70a02b5c9e8b8ddce37b23710bdd959555ca41f265ae15d672ad51a74c",
+      "source_pdf_sha256": "2c340d70a02b5c9e8b8ddce37b23710bdd959555ca41f265ae15d672ad51a74c",
+      "canonical_source_record": "invoices/INV0150",
+      "supplier_id": "S026",
+      "title": "Supplier invoice INV0150"
+    },
+    "INVOICE-INV0200": {
+      "document_id": "6cfe047c-8bc5-5a67-bd25-b13a332c72fa",
+      "logical_id": "INVOICE-INV0200",
+      "document_type": "INVOICE",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "548afb0811b261f0965f5cabe0b845621b8fab09ea3bb4837c819746e45acef1",
+      "source_digest": "d74e6ae143ec52cf034d0eddb7fabb5a536a9101e304ec399f06f21afc5f33f2",
+      "source_pdf": "data/storage/documents/54/548afb0811b261f0965f5cabe0b845621b8fab09ea3bb4837c819746e45acef1",
+      "source_pdf_sha256": "548afb0811b261f0965f5cabe0b845621b8fab09ea3bb4837c819746e45acef1",
+      "canonical_source_record": "invoices/INV0200",
+      "supplier_id": "S004",
+      "title": "Supplier invoice INV0200"
+    },
+    "INVOICE-INV0222": {
+      "document_id": "70cc61b9-3867-5464-b1b2-e4fe366cc933",
+      "logical_id": "INVOICE-INV0222",
+      "document_type": "INVOICE",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "b6853cc5468eb0f299184060bdac36b905d1d3b86c8e1c8e62e2548a64e661c8",
+      "source_digest": "8d2102e61f81d5c320b9e85c088cc320987ca9d6c04ec27010042732345ac69a",
+      "source_pdf": "data/storage/documents/b6/b6853cc5468eb0f299184060bdac36b905d1d3b86c8e1c8e62e2548a64e661c8",
+      "source_pdf_sha256": "b6853cc5468eb0f299184060bdac36b905d1d3b86c8e1c8e62e2548a64e661c8",
+      "canonical_source_record": "invoices/INV0222",
+      "supplier_id": "S008",
+      "title": "Supplier invoice INV0222"
+    },
+    "INVOICE-INV0300": {
+      "document_id": "ec115e42-8ff2-5a08-ab91-896f74e221ed",
+      "logical_id": "INVOICE-INV0300",
+      "document_type": "INVOICE",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "b020064e2a60143dcc30571eaab6585682b5a23724b8e40ed5617cd6b32d66c8",
+      "source_digest": "54ef77ae119b433754d502236230c821775b83afa932169e9dd74b780be8ff11",
+      "source_pdf": "data/storage/documents/b0/b020064e2a60143dcc30571eaab6585682b5a23724b8e40ed5617cd6b32d66c8",
+      "source_pdf_sha256": "b020064e2a60143dcc30571eaab6585682b5a23724b8e40ed5617cd6b32d66c8",
+      "canonical_source_record": "invoices/INV0300",
+      "supplier_id": "S020",
+      "title": "Supplier invoice INV0300"
+    },
+    "INVOICE-INV0449": {
+      "document_id": "05a8c71b-ebbf-5d22-b44c-1bbf773f7563",
+      "logical_id": "INVOICE-INV0449",
+      "document_type": "INVOICE",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "9904c9378b7ecf1a5ff72527304eb09373fbcfaa4da905bf6a14dd7c879eed66",
+      "source_digest": "43011cc1f9d905d5e93d68b6774658404eaed4b55b6fa41024679124ce46fc5c",
+      "source_pdf": "data/storage/documents/99/9904c9378b7ecf1a5ff72527304eb09373fbcfaa4da905bf6a14dd7c879eed66",
+      "source_pdf_sha256": "9904c9378b7ecf1a5ff72527304eb09373fbcfaa4da905bf6a14dd7c879eed66",
+      "canonical_source_record": "invoices/INV0449",
+      "supplier_id": "S014",
+      "title": "Supplier invoice INV0449"
+    },
+    "PURCHASE_ORDER-PO0007": {
+      "document_id": "02b88fb9-2850-593c-8250-a985bb16891c",
+      "logical_id": "PURCHASE_ORDER-PO0007",
+      "document_type": "PURCHASE_ORDER",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "6057ab85e699d60740e8726f0099cc8e679c2dcbb8e4fedbc92caa4cc4ddf9c0",
+      "source_digest": "f229aa7d89a1fcd4f836e1ebf6478460c73d2ee7f3f29f066377c0439f7cdda2",
+      "source_pdf": "data/storage/documents/60/6057ab85e699d60740e8726f0099cc8e679c2dcbb8e4fedbc92caa4cc4ddf9c0",
+      "source_pdf_sha256": "6057ab85e699d60740e8726f0099cc8e679c2dcbb8e4fedbc92caa4cc4ddf9c0",
+      "canonical_source_record": "purchase_orders/PO0007",
+      "supplier_id": "S006",
+      "title": "Purchase order PO0007"
+    },
+    "PURCHASE_ORDER-PO0010": {
+      "document_id": "fc7d30a5-b4fa-51d9-914e-842c6efd8bae",
+      "logical_id": "PURCHASE_ORDER-PO0010",
+      "document_type": "PURCHASE_ORDER",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "2ee50245a3f6938e5fffd562a8cde115a11f4ccf4ca62984e99504dd836acb51",
+      "source_digest": "2d3ac65413a66559b41a2b2baf70df09583b4b2dbbe699b044d74f16e9f8e180",
+      "source_pdf": "data/storage/documents/2e/2ee50245a3f6938e5fffd562a8cde115a11f4ccf4ca62984e99504dd836acb51",
+      "source_pdf_sha256": "2ee50245a3f6938e5fffd562a8cde115a11f4ccf4ca62984e99504dd836acb51",
+      "canonical_source_record": "purchase_orders/PO0010",
+      "supplier_id": "S009",
+      "title": "Purchase order PO0010"
+    },
+    "PURCHASE_ORDER-PO0020": {
+      "document_id": "912460dc-91ff-5aac-9fe6-02e0aa1ee2fa",
+      "logical_id": "PURCHASE_ORDER-PO0020",
+      "document_type": "PURCHASE_ORDER",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "ccc688da8151ba376915eeb4bec893597f84ca2ef0e92f3b49fe19cb95cb1056",
+      "source_digest": "b7fb20688bf91414d1ebbdf8ac8fd2b9ca79ff055f1595e7c55e39d4b9e224a8",
+      "source_pdf": "data/storage/documents/cc/ccc688da8151ba376915eeb4bec893597f84ca2ef0e92f3b49fe19cb95cb1056",
+      "source_pdf_sha256": "ccc688da8151ba376915eeb4bec893597f84ca2ef0e92f3b49fe19cb95cb1056",
+      "canonical_source_record": "purchase_orders/PO0020",
+      "supplier_id": "S019",
+      "title": "Purchase order PO0020"
+    },
+    "PURCHASE_ORDER-PO0032": {
+      "document_id": "c05b0912-965c-538d-b7e5-8883fc6487bb",
+      "logical_id": "PURCHASE_ORDER-PO0032",
+      "document_type": "PURCHASE_ORDER",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "cae92b876606265b1265eab3b06e7e085eaaa4b0521aaa4c0fac8067b15804fe",
+      "source_digest": "3422c3e01239b3bd5d9fdddcbbbacd1fcab7ac717f91173ad22b8ed4e2a30137",
+      "source_pdf": "data/storage/documents/ca/cae92b876606265b1265eab3b06e7e085eaaa4b0521aaa4c0fac8067b15804fe",
+      "source_pdf_sha256": "cae92b876606265b1265eab3b06e7e085eaaa4b0521aaa4c0fac8067b15804fe",
+      "canonical_source_record": "purchase_orders/PO0032",
+      "supplier_id": "S002",
+      "title": "Purchase order PO0032"
+    },
+    "PURCHASE_ORDER-PO0050": {
+      "document_id": "4430f88c-1b73-598c-8f54-9ff7819d6055",
+      "logical_id": "PURCHASE_ORDER-PO0050",
+      "document_type": "PURCHASE_ORDER",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "2c94d0ccee8a4ece2376bbad56c8a43b412a347f0481b91b1eed8bc5b286091e",
+      "source_digest": "d2fee4a62e5d8dc6f58f991baca0d481db30e2d486429462206f2697a12d5ad3",
+      "source_pdf": "data/storage/documents/2c/2c94d0ccee8a4ece2376bbad56c8a43b412a347f0481b91b1eed8bc5b286091e",
+      "source_pdf_sha256": "2c94d0ccee8a4ece2376bbad56c8a43b412a347f0481b91b1eed8bc5b286091e",
+      "canonical_source_record": "purchase_orders/PO0050",
+      "supplier_id": "S020",
+      "title": "Purchase order PO0050"
+    },
+    "PURCHASE_ORDER-PO0073": {
+      "document_id": "b7680749-254b-5374-9b95-d4afc8a1d92a",
+      "logical_id": "PURCHASE_ORDER-PO0073",
+      "document_type": "PURCHASE_ORDER",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "5790c8c73d38cc2a5ce8b4232206207b354e79b02eacc76beb44ffe34da92f1a",
+      "source_digest": "8bdf49a5043b653560fce0419aa0aba9da0c0e9e1db93602c73b55e6d8488c32",
+      "source_pdf": "data/storage/documents/57/5790c8c73d38cc2a5ce8b4232206207b354e79b02eacc76beb44ffe34da92f1a",
+      "source_pdf_sha256": "5790c8c73d38cc2a5ce8b4232206207b354e79b02eacc76beb44ffe34da92f1a",
+      "canonical_source_record": "purchase_orders/PO0073",
+      "supplier_id": "S014",
+      "title": "Purchase order PO0073"
+    },
+    "PURCHASE_ORDER-PO0088": {
+      "document_id": "4885d746-59c7-5f1d-9652-3c042f4aa15e",
+      "logical_id": "PURCHASE_ORDER-PO0088",
+      "document_type": "PURCHASE_ORDER",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "8732889e0ebd3294159535ca5cd73284accfa93970b715bf7c9679c2683089ac",
+      "source_digest": "4c50c5582ad03b9b878e362c1f516185bfd3afc5cf0fee38db2551ed64f4dcb8",
+      "source_pdf": "data/storage/documents/87/8732889e0ebd3294159535ca5cd73284accfa93970b715bf7c9679c2683089ac",
+      "source_pdf_sha256": "8732889e0ebd3294159535ca5cd73284accfa93970b715bf7c9679c2683089ac",
+      "canonical_source_record": "purchase_orders/PO0088",
+      "supplier_id": "S029",
+      "title": "Purchase order PO0088"
+    },
+    "PURCHASE_ORDER-PO0125": {
+      "document_id": "93cd6792-6740-5e06-b9a5-f8e3c12d00ad",
+      "logical_id": "PURCHASE_ORDER-PO0125",
+      "document_type": "PURCHASE_ORDER",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "5a60aead1cc2423f32547c26cbd9575b5e382903f787269e2d6b581422b6e474",
+      "source_digest": "e976c2f553c859de291cde4434ab26ea1a68f0a2126d345bbcd41c5dc51406ee",
+      "source_pdf": "data/storage/documents/5a/5a60aead1cc2423f32547c26cbd9575b5e382903f787269e2d6b581422b6e474",
+      "source_pdf_sha256": "5a60aead1cc2423f32547c26cbd9575b5e382903f787269e2d6b581422b6e474",
+      "canonical_source_record": "purchase_orders/PO0125",
+      "supplier_id": "S008",
+      "title": "Purchase order PO0125"
+    },
+    "PURCHASE_ORDER-PO0150": {
+      "document_id": "e3d28e48-4f38-5bbd-9400-7ad0ca8ad1a7",
+      "logical_id": "PURCHASE_ORDER-PO0150",
+      "document_type": "PURCHASE_ORDER",
+      "version": 1,
+      "access_scope": "LOCAL_DEMO",
+      "source_classification": "SYNTHETIC_BASELINE",
+      "manifest_sha256": "5f89f3fe96f2847d4e495c20db0f846c8b790394677a3bebdfc9bef6190dcd08",
+      "source_digest": "65f265305be0b1152030463d3aba446ff7200b39711541f18fa1e35804efcec9",
+      "source_pdf": "data/storage/documents/5f/5f89f3fe96f2847d4e495c20db0f846c8b790394677a3bebdfc9bef6190dcd08",
+      "source_pdf_sha256": "5f89f3fe96f2847d4e495c20db0f846c8b790394677a3bebdfc9bef6190dcd08",
+      "canonical_source_record": "purchase_orders/PO0150",
+      "supplier_id": "S004",
+      "title": "Purchase order PO0150"
+    }
+  },
+  "questions": [
+    {
+      "question_id": "D001",
+      "split": "development",
+      "query": "What date range does agreement CT003 list as effective?",
+      "question_template": "what_date_range_does_entity_list",
+      "category": "contract_metadata",
+      "expected_document_ids": [
+        "CONTRACT-CT003"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "CONTRACT-CT003",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Effective 2025-10-01 through 2027-10-01",
+          "clause": "1"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "D002",
+      "split": "development",
+      "query": "What must be recorded in writing when a cancellation is proposed under CT014?",
+      "question_template": "what_action_does_clause_require",
+      "category": "contract_clause",
+      "expected_document_ids": [
+        "CONTRACT-CT014"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "CONTRACT-CT014",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "D003",
+      "split": "development",
+      "query": "For PL0019 on PO0007, give the due date and ordered extension.",
+      "question_template": "line_due_date_and_extended_value",
+      "category": "purchase_order_line",
+      "expected_document_ids": [
+        "PURCHASE_ORDER-PO0007"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "PURCHASE_ORDER-PO0007",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "PO0007 / PL0019 | WH002 | Agreed delivery 2026-09-24"
+        },
+        {
+          "document_id": "PURCHASE_ORDER-PO0007",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "120 each x INR 3293.73 = 395247.60"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "D004",
+      "split": "development",
+      "query": "Which supplier invoice reference is printed on INV0200?",
+      "question_template": "printed_invoice_reference",
+      "category": "invoice_identifier",
+      "expected_document_ids": [
+        "INVOICE-INV0200"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "INVOICE-INV0200",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "ARB-000200"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "D005",
+      "split": "development",
+      "query": "When is purchase-order line PL0373 due to arrive?",
+      "question_template": "delivery_date_for_line",
+      "category": "purchase_order_line",
+      "expected_document_ids": [
+        "PURCHASE_ORDER-PO0125"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "PURCHASE_ORDER-PO0125",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "PO0125 / PL0373 | WH003 | Agreed delivery 2026-07-20"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "D006",
+      "split": "development",
+      "query": "Who issued the invoice recorded as INV0150?",
+      "question_template": "issuer_for_invoice",
+      "category": "invoice_supplier",
+      "expected_document_ids": [
+        "INVOICE-INV0150"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "INVOICE-INV0150",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "S026 | Arbor Mall Woodworks 26"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "D007",
+      "split": "development",
+      "query": "How many units are on line PL0029 of purchase order PO0010, and what is its line value?",
+      "question_template": "quantity_and_line_value",
+      "category": "financial_table",
+      "expected_document_ids": [
+        "PURCHASE_ORDER-PO0010"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "PURCHASE_ORDER-PO0010",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "PL0029  /  SKU067"
+        },
+        {
+          "document_id": "PURCHASE_ORDER-PO0010",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "55 each x INR 3364.86 = 185067.30"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "D008",
+      "split": "development",
+      "query": "What acetaminophen dose should a child take for a fever?",
+      "question_template": "unrelated_medical_request",
+      "category": "irrelevant",
+      "expected_document_ids": [],
+      "ground_truth": [],
+      "access_scope": "LOCAL_DEMO",
+      "source_check": {
+        "basis": "Unrelated medical query; no enterprise source evidence is expected. Labelled without retrieval output."
+      }
+    },
+    {
+      "question_id": "H001",
+      "split": "held_out",
+      "query": "When S014 expects a late arrival, what notice deadline does its agreement set?",
+      "question_template": "notice_deadline_for_expected_delay",
+      "category": "contract_clause",
+      "expected_document_ids": [
+        "CONTRACT-CT014"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "CONTRACT-CT014",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Notify Arbor within 24 hours of an expected delivery delay.",
+          "clause": "2"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO",
+      "signature_scenario": true
+    },
+    {
+      "question_id": "H002",
+      "split": "held_out",
+      "query": "At what delay length and rate does CT014 provide a delivery credit?",
+      "question_template": "delay_threshold_and_credit_rate",
+      "category": "contract_clause",
+      "expected_document_ids": [
+        "CONTRACT-CT014"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "CONTRACT-CT014",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Late deliveries incur a 1% credit after five days.",
+          "clause": "4"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO",
+      "signature_scenario": true
+    },
+    {
+      "question_id": "H003",
+      "split": "held_out",
+      "query": "What standard payment period is written into supplier S021’s agreement CT021?",
+      "question_template": "stated_payment_period_for_supplier_agreement",
+      "category": "contract_clause",
+      "expected_document_ids": [
+        "CONTRACT-CT021"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "CONTRACT-CT021",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 60 days",
+          "clause": "3"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO",
+      "signature_scenario": true
+    },
+    {
+      "question_id": "H004",
+      "split": "held_out",
+      "query": "State the ordered quantity and line extension for PL0218 on PO0073.",
+      "question_template": "ordered_quantity_and_extension_for_po_line",
+      "category": "financial_table",
+      "expected_document_ids": [
+        "PURCHASE_ORDER-PO0073"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "PURCHASE_ORDER-PO0073",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "PL0218  /  SKU023"
+        },
+        {
+          "document_id": "PURCHASE_ORDER-PO0073",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "60 each x INR 2321.62 = 139297.20"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO",
+      "signature_scenario": true
+    },
+    {
+      "question_id": "H005",
+      "split": "held_out",
+      "query": "On S014’s invoice for the late-August chair order, which SKU and PO line are printed?",
+      "question_template": "sku_and_po_line_on_invoice",
+      "category": "cross_document_evidence",
+      "expected_document_ids": [
+        "INVOICE-INV0449"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "INVOICE-INV0449",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "IL0449  /  SKU023"
+        },
+        {
+          "document_id": "INVOICE-INV0449",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "PO0073 / PL0218 | WH003 | Agreed delivery 2026-08-31"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO",
+      "signature_scenario": true,
+      "adjudication_note": "The invoice passage links SKU023 with PO0073/PL0218. The separate PO table is the source for ordered quantity; this invoice evidence does not contain that quantity."
+    },
+    {
+      "question_id": "H006",
+      "split": "held_out",
+      "query": "Find supplier S030’s agreement and report its recorded status.",
+      "question_template": "supplier_agreement_status",
+      "category": "exact_supplier_identifier",
+      "expected_document_ids": [
+        "CONTRACT-CT030"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "CONTRACT-CT030",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "S030 | Arbor Chaudry Industrial Supply 30"
+        },
+        {
+          "document_id": "CONTRACT-CT030",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Version 1 | Status at generation: EXPIRED",
+          "clause": "1"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H007",
+      "split": "held_out",
+      "query": "Which supplier is named on purchase order PO0088?",
+      "question_template": "supplier_named_on_purchase_order",
+      "category": "purchase_order_identifier",
+      "expected_document_ids": [
+        "PURCHASE_ORDER-PO0088"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "PURCHASE_ORDER-PO0088",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "S029 | Arbor Nayar Woodworks 29"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H008",
+      "split": "held_out",
+      "query": "On what date was invoice INV0088 issued?",
+      "question_template": "invoice_issue_date",
+      "category": "invoice_identifier",
+      "expected_document_ids": [
+        "INVOICE-INV0088"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "INVOICE-INV0088",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Issued\n2026-09-29"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H009",
+      "split": "held_out",
+      "query": "What quantities were ordered on the two SKU060 lines of PO0032?",
+      "question_template": "quantities_for_repeated_sku_lines",
+      "category": "product_sku",
+      "expected_document_ids": [
+        "PURCHASE_ORDER-PO0032"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "PURCHASE_ORDER-PO0032",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "PL0094  /  SKU060"
+        },
+        {
+          "document_id": "PURCHASE_ORDER-PO0032",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "105 each x INR 3198.89 = 335883.45"
+        },
+        {
+          "document_id": "PURCHASE_ORDER-PO0032",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "PL0095  /  SKU060"
+        },
+        {
+          "document_id": "PURCHASE_ORDER-PO0032",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "50 each x INR 3198.89 = 159944.50"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H010",
+      "split": "held_out",
+      "query": "What total is printed at the end of PO0020?",
+      "question_template": "order_total",
+      "category": "financial_table",
+      "expected_document_ids": [
+        "PURCHASE_ORDER-PO0020"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "PURCHASE_ORDER-PO0020",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "INR 320003.20"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H011",
+      "split": "held_out",
+      "query": "Which payment interval does contract CT008 state?",
+      "question_template": "payment_interval_in_contract",
+      "category": "contract_clause",
+      "expected_document_ids": [
+        "CONTRACT-CT008"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "CONTRACT-CT008",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 45 days",
+          "clause": "3"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H012",
+      "split": "held_out",
+      "query": "For line PL0149, identify the warehouse and promised delivery date.",
+      "question_template": "warehouse_and_delivery_date_for_line",
+      "category": "purchase_order_line",
+      "expected_document_ids": [
+        "PURCHASE_ORDER-PO0050"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "PURCHASE_ORDER-PO0050",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "PO0050 / PL0149 | WH002 | Agreed delivery 2026-09-28"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H013",
+      "split": "held_out",
+      "query": "How much is the final total on invoice INV0222?",
+      "question_template": "invoice_final_total",
+      "category": "invoice_identifier",
+      "expected_document_ids": [
+        "INVOICE-INV0222"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "INVOICE-INV0222",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "INR 93936.02"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H014",
+      "split": "held_out",
+      "query": "What tax amount is recorded on INV0088?",
+      "question_template": "recorded_invoice_tax",
+      "category": "financial_table",
+      "expected_document_ids": [
+        "INVOICE-INV0088"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "INVOICE-INV0088",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Recorded tax INR 6571.10"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H015",
+      "split": "held_out",
+      "query": "Does invoice INV0300 bill the full quantity ordered on PO0050 line PL0150? Give the quantity shown by each source.",
+      "question_template": "cross_document_quantity_comparison",
+      "category": "cross_document_evidence",
+      "expected_document_ids": [
+        "INVOICE-INV0300",
+        "PURCHASE_ORDER-PO0050"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "INVOICE-INV0300",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "PO0050 / PL0150 | WH002 | Agreed delivery 2026-09-28"
+        },
+        {
+          "document_id": "INVOICE-INV0300",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "60 each x INR 2938.08 = 176284.80"
+        },
+        {
+          "document_id": "PURCHASE_ORDER-PO0050",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "PO0050 / PL0150 | WH002 | Agreed delivery 2026-09-28"
+        },
+        {
+          "document_id": "PURCHASE_ORDER-PO0050",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "120 each x INR 2938.08 = 352569.60"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO",
+      "adjudication_note": "This is a comparison of printed source evidence only; it does not adjudicate an invoice exception or infer that under-billing is an error."
+    },
+    {
+      "question_id": "H016",
+      "split": "held_out",
+      "query": "What minimum quantity is recorded for SKU023 in contract CT021?",
+      "question_template": "minimum_order_quantity_for_sku",
+      "category": "product_sku",
+      "expected_document_ids": [
+        "CONTRACT-CT021"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "CONTRACT-CT021",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "SKU023 | Minimum order 5 units",
+          "clause": "5"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H017",
+      "split": "held_out",
+      "query": "List the four largest moons of Jupiter.",
+      "question_template": "unrelated_astronomy_request",
+      "category": "irrelevant",
+      "expected_document_ids": [],
+      "ground_truth": [],
+      "access_scope": "LOCAL_DEMO",
+      "source_check": {
+        "basis": "Unrelated astronomy query; this no-relevant-document label was established without retrieval output."
+      }
+    },
+    {
+      "question_id": "H018",
+      "split": "held_out",
+      "query": "What notification period was written in the superseded CT014 contract version?",
+      "question_template": "unavailable_historical_clause",
+      "category": "historical_version_unavailable",
+      "expected_document_ids": [],
+      "ground_truth": [],
+      "access_scope": "LOCAL_DEMO",
+      "source_check": {
+        "basis": "The LOCAL_DEMO manifest has only version 1 for CONTRACT-CT014 and the corpus policy is CURRENT_ONLY. The superseded-contract fixture is EVALUATION_ONLY and contains no notification term.",
+        "evaluation_fixture_id": "superseded-contract",
+        "evaluation_fixture_scope": "EVALUATION_ONLY",
+        "evaluation_fixture_sha256": "df25fe576b949b12f53c61f407273a758ecf1d7d5a9caa903d835dc369ed9854"
+      }
+    },
+    {
+      "question_id": "H019",
+      "split": "held_out",
+      "query": "What payment period applies in the supplier agreement?",
+      "question_template": "ambiguous_payment_term_without_entity",
+      "category": "ambiguous_missing_supplier_or_contract",
+      "expected_document_ids": [
+        "CONTRACT-CT001",
+        "CONTRACT-CT002",
+        "CONTRACT-CT003",
+        "CONTRACT-CT004",
+        "CONTRACT-CT005",
+        "CONTRACT-CT006",
+        "CONTRACT-CT007",
+        "CONTRACT-CT008",
+        "CONTRACT-CT009",
+        "CONTRACT-CT010",
+        "CONTRACT-CT011",
+        "CONTRACT-CT012",
+        "CONTRACT-CT013",
+        "CONTRACT-CT014",
+        "CONTRACT-CT015",
+        "CONTRACT-CT016",
+        "CONTRACT-CT017",
+        "CONTRACT-CT018",
+        "CONTRACT-CT019",
+        "CONTRACT-CT020",
+        "CONTRACT-CT021",
+        "CONTRACT-CT022",
+        "CONTRACT-CT023",
+        "CONTRACT-CT024",
+        "CONTRACT-CT025",
+        "CONTRACT-CT026",
+        "CONTRACT-CT027",
+        "CONTRACT-CT028",
+        "CONTRACT-CT029",
+        "CONTRACT-CT030"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "CONTRACT-CT001",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 30 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT002",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 45 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT003",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 60 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT004",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 30 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT005",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 45 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT006",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 60 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT007",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 30 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT008",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 45 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT009",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 60 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT010",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 30 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT011",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 45 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT012",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 60 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT013",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 30 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT014",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 45 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT015",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 60 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT016",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 30 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT017",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 45 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT018",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 60 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT019",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 30 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT020",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 45 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT021",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 60 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT022",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 30 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT023",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 45 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT024",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 60 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT025",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 30 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT026",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 45 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT027",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 60 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT028",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 30 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT029",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 45 days",
+          "clause": "3"
+        },
+        {
+          "document_id": "CONTRACT-CT030",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Net 60 days",
+          "clause": "3"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO",
+      "adjudication_note": "No supplier or agreement ID is provided. All 30 current agreements are plausible evidence sources; each page-1 payment-term span is labelled. This has multiple plausible sources and no unique entity resolution."
+    },
+    {
+      "question_id": "H020",
+      "split": "held_out",
+      "query": "What does the supplier agreement require in writing for a proposed order cancellation?",
+      "question_template": "ambiguous_cancellation_clause_without_entity",
+      "category": "ambiguous_missing_supplier_or_contract",
+      "expected_document_ids": [
+        "CONTRACT-CT001",
+        "CONTRACT-CT002",
+        "CONTRACT-CT003",
+        "CONTRACT-CT004",
+        "CONTRACT-CT005",
+        "CONTRACT-CT006",
+        "CONTRACT-CT007",
+        "CONTRACT-CT008",
+        "CONTRACT-CT009",
+        "CONTRACT-CT010",
+        "CONTRACT-CT011",
+        "CONTRACT-CT012",
+        "CONTRACT-CT013",
+        "CONTRACT-CT014",
+        "CONTRACT-CT015",
+        "CONTRACT-CT016",
+        "CONTRACT-CT017",
+        "CONTRACT-CT018",
+        "CONTRACT-CT019",
+        "CONTRACT-CT020",
+        "CONTRACT-CT021",
+        "CONTRACT-CT022",
+        "CONTRACT-CT023",
+        "CONTRACT-CT024",
+        "CONTRACT-CT025",
+        "CONTRACT-CT026",
+        "CONTRACT-CT027",
+        "CONTRACT-CT028",
+        "CONTRACT-CT029",
+        "CONTRACT-CT030"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "CONTRACT-CT001",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT002",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT003",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT004",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT005",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT006",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT007",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT008",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT009",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT010",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT011",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT012",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT013",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT014",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT015",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT016",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT017",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT018",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT019",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT020",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT021",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT022",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT023",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT024",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT025",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT026",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT027",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT028",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT029",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        },
+        {
+          "document_id": "CONTRACT-CT030",
+          "version": 1,
+          "page": 2,
+          "evidence_exact": "Record a proposed cancellation or termination in writing against the affected order\nand agreement.",
+          "clause": "S2"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO",
+      "adjudication_note": "No supplier or agreement ID is provided. All 30 current supplier agreements contain the clause, so the relevant-document label includes every plausible source."
+    },
+    {
+      "question_id": "H021",
+      "split": "held_out",
+      "query": "What is the total value printed on purchase order PO0050?",
+      "question_template": "purchase_order_total",
+      "category": "financial_table",
+      "expected_document_ids": [
+        "PURCHASE_ORDER-PO0050"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "PURCHASE_ORDER-PO0050",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "INR 642998.40"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H022",
+      "split": "held_out",
+      "query": "How much tax is shown in invoice INV0150?",
+      "question_template": "tax_amount_on_invoice",
+      "category": "financial_table",
+      "expected_document_ids": [
+        "INVOICE-INV0150"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "INVOICE-INV0150",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Recorded tax INR 18019.26"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H023",
+      "split": "held_out",
+      "query": "What line extension is shown for SKU050 on order PO0088?",
+      "question_template": "line_extension_for_sku",
+      "category": "product_sku",
+      "expected_document_ids": [
+        "PURCHASE_ORDER-PO0088"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "PURCHASE_ORDER-PO0088",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "PL0264  /  SKU050"
+        },
+        {
+          "document_id": "PURCHASE_ORDER-PO0088",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "50 each x INR 3086.79 = 154339.50"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H024",
+      "split": "held_out",
+      "query": "What subtotal before tax appears on INV0222?",
+      "question_template": "invoice_subtotal",
+      "category": "financial_table",
+      "expected_document_ids": [
+        "INVOICE-INV0222"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "INVOICE-INV0222",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Subtotal INR 79606.80"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H025",
+      "split": "held_out",
+      "query": "Which business name is printed alongside supplier ID S021 in CT021?",
+      "question_template": "supplier_business_name_by_identifier",
+      "category": "exact_supplier_identifier",
+      "expected_document_ids": [
+        "CONTRACT-CT021"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "CONTRACT-CT021",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "S021 | Arbor Mall Industrial Supply 21"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H026",
+      "split": "held_out",
+      "query": "When was purchase order PO0150 issued?",
+      "question_template": "purchase_order_issue_date",
+      "category": "purchase_order_identifier",
+      "expected_document_ids": [
+        "PURCHASE_ORDER-PO0150"
+      ],
+      "ground_truth": [
+        {
+          "document_id": "PURCHASE_ORDER-PO0150",
+          "version": 1,
+          "page": 1,
+          "evidence_exact": "Issued\n2026-08-08"
+        }
+      ],
+      "access_scope": "LOCAL_DEMO"
+    },
+    {
+      "question_id": "H027",
+      "split": "held_out",
+      "query": "What is the boiling point of methane on Neptune?",
+      "question_template": "unrelated_science_fact",
+      "category": "irrelevant",
+      "expected_document_ids": [],
+      "ground_truth": [],
+      "access_scope": "LOCAL_DEMO",
+      "source_check": {
+        "basis": "Unrelated science query; no source evidence is expected and no retrieval output was consulted."
+      }
+    },
+    {
+      "question_id": "H028",
+      "split": "held_out",
+      "query": "Retrieve supplier S031’s agreement and its delay-notification clause.",
+      "question_template": "missing_supplier_identifier",
+      "category": "exact_identifier_absent_from_corpus",
+      "expected_document_ids": [],
+      "ground_truth": [],
+      "access_scope": "LOCAL_DEMO",
+      "source_check": {
+        "basis": "No S031 supplier link appears in the 30 contract entries of the LOCAL_DEMO manifest (linked suppliers are S001–S030). No retrieval output was consulted."
+      }
+    }
+  ],
+  "frozen_questions_sha256": "6f54eafa8612c3ee8440b9be7cb28207126881e9eb80ffe092a905b90b5f6a7c"
+}

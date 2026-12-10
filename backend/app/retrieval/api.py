@@ -1,5 +1,6 @@
 """Retrieval inspection API."""
 # ruff: noqa: E701,E702
+from threading import Lock
 from time import perf_counter
 
 from fastapi import APIRouter, HTTPException, Request
@@ -12,11 +13,27 @@ from app.providers.local.bge import (
     MODEL_REVISION,
     BGEEmbeddingProvider,
 )
+from app.providers.local.bge_reranker import (
+    MODEL_NAME as RERANKER_MODEL_NAME,
+)
+from app.providers.local.bge_reranker import (
+    MODEL_REVISION as RERANKER_MODEL_REVISION,
+)
+from app.providers.local.bge_reranker import (
+    BGEReranker,
+)
 from app.retrieval.context import FINANCIAL_HEADING_EXCLUSION_SQL
+from app.retrieval.hybrid import (
+    BM25_CANDIDATE_LIMIT,
+    DENSE_CANDIDATE_LIMIT,
+    hybrid_search,
+)
 from app.retrieval.service import dense_search, sparse_search
 
 router = APIRouter(prefix="/api/v1/retrieval", tags=["retrieval"])
 _provider: BGEEmbeddingProvider | None = None
+_reranker: BGEReranker | None = None
+_reranker_lock = Lock()
 
 class RetrievalQuery(BaseModel):
     query: str = Field(min_length=1, max_length=2000)
@@ -26,6 +43,14 @@ class RetrievalQuery(BaseModel):
     document_id: str | None = None
 
 def _scope(request: Request) -> str: return "LOCAL_DEMO"
+
+def _get_reranker() -> BGEReranker:
+    global _reranker
+    if _reranker is None:
+        with _reranker_lock:
+            if _reranker is None:
+                _reranker = BGEReranker(device="cpu", batch_size=2)
+    return _reranker
 
 @router.get("/config")
 def config(request: Request):
@@ -66,7 +91,21 @@ def config(request: Request):
             "eligible_chunks": eligible,
             "status": "READY" if eligible else "EMPTY",
         },
-        "hybrid": False,
+        "hybrid": {
+            "rrf": {
+                "status": "AVAILABLE",
+                "dense_candidates": DENSE_CANDIDATE_LIMIT,
+                "bm25_candidates": BM25_CANDIDATE_LIMIT,
+                "rrf_k": 60,
+                "fused_candidates": 15,
+            },
+            "cross_encoder": {
+                "model": RERANKER_MODEL_NAME,
+                "model_revision": RERANKER_MODEL_REVISION,
+                "status": "LAZY_CPU",
+                "score_type": "raw_relevance_logit",
+            },
+        },
     }
 
 @router.post("/dense")
@@ -89,3 +128,56 @@ def sparse(body: RetrievalQuery, request: Request):
     with request.app.state.db.sql.connect() as db:
         result = sparse_search(db, body.query, body.top_k, _scope(request), body.model_dump(exclude_none=True))
     result["latency_ms"] = round((perf_counter()-started)*1000, 2); return result
+
+
+def _hybrid(body: RetrievalQuery, request: Request, *, rerank: bool):
+    global _provider
+    if _provider is None:
+        _provider = BGEEmbeddingProvider(device="cpu")
+
+    filters = body.model_dump(exclude={"query", "top_k"}, exclude_none=True)
+
+    def run_dense():
+        with request.app.state.db.sql.connect() as db:
+            return dense_search(
+                db,
+                _provider,
+                body.query,
+                DENSE_CANDIDATE_LIMIT,
+                _scope(request),
+                filters,
+            )
+
+    def run_bm25():
+        with request.app.state.db.sql.connect() as db:
+            return sparse_search(
+                db,
+                body.query,
+                BM25_CANDIDATE_LIMIT,
+                _scope(request),
+                filters,
+            )
+
+    try:
+        return hybrid_search(
+            query=body.query,
+            dense_call=run_dense,
+            bm25_call=run_bm25,
+            reranker=_reranker,
+            reranker_factory=_get_reranker if rerank else None,
+            use_reranker=rerank,
+        )
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except (RuntimeError, OSError) as exc:
+        raise HTTPException(503, "Hybrid retrieval is unavailable") from exc
+
+
+@router.post("/rrf")
+def rrf(body: RetrievalQuery, request: Request):
+    return _hybrid(body, request, rerank=False)
+
+
+@router.post("/reranked")
+def reranked(body: RetrievalQuery, request: Request):
+    return _hybrid(body, request, rerank=True)

@@ -4,6 +4,7 @@ from sqlalchemy import create_engine, text
 from app.config import Settings
 from app.providers.local.bge import BGEEmbeddingProvider
 from app.retrieval.bm25 import bm25_cache
+from app.retrieval.hybrid import hybrid_search
 from app.retrieval.service import dense_search, sparse_search
 
 pytestmark = pytest.mark.retrieval_integration
@@ -127,3 +128,54 @@ def test_metadata_context_disambiguates_contract_clauses_and_financial_lines(eng
             and "60 each x INR 2321.62 = 139297.20" in hit["chunk"]["text"]
             for hit in result["scores"]
         )
+
+
+def test_hybrid_enforces_current_scope_and_preserves_source_provenance(engine):
+    provider = BGEEmbeddingProvider(device="cpu")
+    with engine.connect() as db:
+        active = db.execute(text("""SELECT count(*) FROM chunk_embeddings e
+          JOIN embedding_runs r ON r.embedding_config=e.embedding_config
+            AND r.chunk_config=e.chunk_config AND r.is_current AND r.status='EMBEDDED'
+          WHERE e.status='EMBEDDED' AND e.embedding_config=:config"""),
+                              {"config": provider.metadata.embedding_config}).scalar_one()
+        if active == 0:
+            pytest.skip("Requires full corpus embeddings for the pinned BGE configuration")
+        document_id = db.execute(text("""SELECT document_id FROM document_versions
+          WHERE logical_id='CONTRACT-CT014' AND is_current""")).scalar_one()
+
+    filters = {"document_id": document_id, "supplier_id": "S014", "document_type": "CONTRACT"}
+
+    def run_dense(scope: str = "LOCAL_DEMO"):
+        with engine.connect() as db:
+            return dense_search(db, provider, "S014 expected delivery delay notice", 20, scope, filters)
+
+    def run_sparse(scope: str = "LOCAL_DEMO"):
+        with engine.connect() as db:
+            return sparse_search(db, "S014 expected delivery delay notice", 20, scope, filters)
+
+    result = hybrid_search(
+        query="S014 expected delivery delay notice",
+        dense_call=run_dense,
+        bm25_call=run_sparse,
+    )
+    restricted = hybrid_search(
+        query="S014 expected delivery delay notice",
+        dense_call=lambda: run_dense("RESTRICTED"),
+        bm25_call=lambda: run_sparse("RESTRICTED"),
+    )
+
+    assert result["degraded"] is False
+    assert result["scores"]
+    for hit in result["scores"]:
+        child = hit["chunk"]
+        assert child["document_id"] == document_id
+        assert child["document_version"] == 1
+        assert child["access_scope"] == "LOCAL_DEMO"
+        assert hit["rrf_score"] == hit["score"]
+        assert hit["dense_rank"] is not None or hit["bm25_rank"] is not None
+        if child.get("parent_chunk_id"):
+            assert hit["parent_context"]["chunk_id"] == child["parent_chunk_id"]
+            assert hit["parent_context"]["document_id"] == child["document_id"]
+            assert hit["parent_context"]["run_id"] == child["run_id"]
+    assert restricted["scores"] == []
+    assert restricted["degraded"] is False
