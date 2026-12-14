@@ -1,0 +1,4087 @@
+{
+  "dataset_name": "SupplyLens Phase 5B deterministic graph retrieval evaluation",
+  "ground_truth_source": "Direct canonical PostgreSQL rows and independent explicit edge/path calculations; no Neo4j results used to label cases.",
+  "dataset_version": "arbor-1.0",
+  "operational_version": 0,
+  "reference_date": "2026-10-01",
+  "case_count": 36,
+  "cases": [
+    {
+      "case_id": "supplier_dependencies_01",
+      "tool_name": "get_supplier_dependencies",
+      "parameters": {
+        "supplier_id": "S014"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU006",
+        "PRODUCT:SKU014",
+        "PRODUCT:SKU023",
+        "PRODUCT:SKU035",
+        "PRODUCT:SKU043",
+        "PRODUCT:SKU064",
+        "PRODUCT:SKU072",
+        "SUPPLIER:S014"
+      ],
+      "expected_relationships": [
+        "SUPPLIES:S014:SKU006",
+        "SUPPLIES:S014:SKU014",
+        "SUPPLIES:S014:SKU023",
+        "SUPPLIES:S014:SKU035",
+        "SUPPLIES:S014:SKU043",
+        "SUPPLIES:S014:SKU064",
+        "SUPPLIES:S014:SKU072"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S014",
+            "SKU006"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU006"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU014"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU014"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU023"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU023"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU035"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU035"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU043"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU043"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU064"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU064"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU072"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU072"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "supplier_dependencies_02",
+      "tool_name": "get_supplier_dependencies",
+      "parameters": {
+        "supplier_id": "S001"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU001",
+        "PRODUCT:SKU022",
+        "PRODUCT:SKU030",
+        "PRODUCT:SKU051",
+        "PRODUCT:SKU059",
+        "PRODUCT:SKU080",
+        "PRODUCT:SKU088",
+        "SUPPLIER:S001"
+      ],
+      "expected_relationships": [
+        "SUPPLIES:S001:SKU001",
+        "SUPPLIES:S001:SKU022",
+        "SUPPLIES:S001:SKU030",
+        "SUPPLIES:S001:SKU051",
+        "SUPPLIES:S001:SKU059",
+        "SUPPLIES:S001:SKU080",
+        "SUPPLIES:S001:SKU088"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S001",
+            "SKU001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU001"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU022"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU022"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU030"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU030"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU051"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU051"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU059"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU059"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU080"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU080"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU088"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU088"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "supplier_dependencies_03",
+      "tool_name": "get_supplier_dependencies",
+      "parameters": {
+        "supplier_id": "S002"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU002",
+        "PRODUCT:SKU031",
+        "PRODUCT:SKU052",
+        "PRODUCT:SKU060",
+        "PRODUCT:SKU089",
+        "SUPPLIER:S002"
+      ],
+      "expected_relationships": [
+        "SUPPLIES:S002:SKU002",
+        "SUPPLIES:S002:SKU031",
+        "SUPPLIES:S002:SKU052",
+        "SUPPLIES:S002:SKU060",
+        "SUPPLIES:S002:SKU089"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S002",
+            "SKU002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU002"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU031"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU031"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU052"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU052"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU060"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU060"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU089"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU089"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "supplier_dependencies_04",
+      "tool_name": "get_supplier_dependencies",
+      "parameters": {
+        "supplier_id": "S003"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU003",
+        "PRODUCT:SKU006",
+        "PRODUCT:SKU024",
+        "PRODUCT:SKU031",
+        "PRODUCT:SKU032",
+        "PRODUCT:SKU056",
+        "PRODUCT:SKU061",
+        "PRODUCT:SKU082",
+        "PRODUCT:SKU090",
+        "SUPPLIER:S003"
+      ],
+      "expected_relationships": [
+        "COMPONENT_OF:SKU006:SKU082",
+        "COMPONENT_OF:SKU031:SKU082",
+        "COMPONENT_OF:SKU056:SKU082",
+        "SUPPLIES:S003:SKU003",
+        "SUPPLIES:S003:SKU024",
+        "SUPPLIES:S003:SKU032",
+        "SUPPLIES:S003:SKU061",
+        "SUPPLIES:S003:SKU082",
+        "SUPPLIES:S003:SKU090"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S003",
+            "SKU003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU003"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU024"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU024"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU032"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU032"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU061"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU061"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082",
+            "SKU006"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082",
+            "COMPONENT_OF:SKU006:SKU082"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082",
+            "SKU031"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082",
+            "COMPONENT_OF:SKU031:SKU082"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082",
+            "SKU056"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082",
+            "COMPONENT_OF:SKU056:SKU082"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU090"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU090"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "supplier_dependencies_05",
+      "tool_name": "get_supplier_dependencies",
+      "parameters": {
+        "supplier_id": "S004"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU004",
+        "PRODUCT:SKU016",
+        "PRODUCT:SKU033",
+        "PRODUCT:SKU041",
+        "PRODUCT:SKU054",
+        "PRODUCT:SKU062",
+        "PRODUCT:SKU066",
+        "PRODUCT:SKU083",
+        "PRODUCT:SKU091",
+        "SUPPLIER:S004"
+      ],
+      "expected_relationships": [
+        "COMPONENT_OF:SKU016:SKU091",
+        "COMPONENT_OF:SKU041:SKU091",
+        "COMPONENT_OF:SKU066:SKU091",
+        "SUPPLIES:S004:SKU004",
+        "SUPPLIES:S004:SKU033",
+        "SUPPLIES:S004:SKU054",
+        "SUPPLIES:S004:SKU062",
+        "SUPPLIES:S004:SKU083",
+        "SUPPLIES:S004:SKU091"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S004",
+            "SKU004"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S004:SKU004"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S004",
+            "SKU033"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S004:SKU033"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S004",
+            "SKU054"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S004:SKU054"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S004",
+            "SKU062"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S004:SKU062"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S004",
+            "SKU083"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S004:SKU083"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S004",
+            "SKU091",
+            "SKU016"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S004:SKU091",
+            "COMPONENT_OF:SKU016:SKU091"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "S004",
+            "SKU091",
+            "SKU041"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S004:SKU091",
+            "COMPONENT_OF:SKU041:SKU091"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "S004",
+            "SKU091",
+            "SKU066"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S004:SKU091",
+            "COMPONENT_OF:SKU066:SKU091"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "S004",
+            "SKU091"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S004:SKU091"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "supplier_dependencies_06",
+      "tool_name": "get_supplier_dependencies",
+      "parameters": {
+        "supplier_id": "S005"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU005",
+        "PRODUCT:SKU016",
+        "PRODUCT:SKU026",
+        "PRODUCT:SKU034",
+        "PRODUCT:SKU041",
+        "PRODUCT:SKU055",
+        "PRODUCT:SKU063",
+        "PRODUCT:SKU066",
+        "PRODUCT:SKU084",
+        "PRODUCT:SKU092",
+        "SUPPLIER:S005"
+      ],
+      "expected_relationships": [
+        "COMPONENT_OF:SKU016:SKU092",
+        "COMPONENT_OF:SKU041:SKU092",
+        "COMPONENT_OF:SKU066:SKU092",
+        "SUPPLIES:S005:SKU005",
+        "SUPPLIES:S005:SKU026",
+        "SUPPLIES:S005:SKU034",
+        "SUPPLIES:S005:SKU055",
+        "SUPPLIES:S005:SKU063",
+        "SUPPLIES:S005:SKU084",
+        "SUPPLIES:S005:SKU092"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S005",
+            "SKU005"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S005:SKU005"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S005",
+            "SKU026"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S005:SKU026"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S005",
+            "SKU034"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S005:SKU034"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S005",
+            "SKU055"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S005:SKU055"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S005",
+            "SKU063"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S005:SKU063"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S005",
+            "SKU084"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S005:SKU084"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S005",
+            "SKU092",
+            "SKU016"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S005:SKU092",
+            "COMPONENT_OF:SKU016:SKU092"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "S005",
+            "SKU092",
+            "SKU041"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S005:SKU092",
+            "COMPONENT_OF:SKU041:SKU092"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "S005",
+            "SKU092",
+            "SKU066"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S005:SKU092",
+            "COMPONENT_OF:SKU066:SKU092"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "S005",
+            "SKU092"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S005:SKU092"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "supplier_dependencies_07",
+      "tool_name": "get_supplier_dependencies",
+      "parameters": {
+        "supplier_id": "S006"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU006",
+        "PRODUCT:SKU027",
+        "PRODUCT:SKU035",
+        "PRODUCT:SKU056",
+        "PRODUCT:SKU064",
+        "PRODUCT:SKU093",
+        "SUPPLIER:S006"
+      ],
+      "expected_relationships": [
+        "SUPPLIES:S006:SKU006",
+        "SUPPLIES:S006:SKU027",
+        "SUPPLIES:S006:SKU035",
+        "SUPPLIES:S006:SKU056",
+        "SUPPLIES:S006:SKU064",
+        "SUPPLIES:S006:SKU093"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S006",
+            "SKU006"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S006:SKU006"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S006",
+            "SKU027"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S006:SKU027"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S006",
+            "SKU035"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S006:SKU035"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S006",
+            "SKU056"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S006:SKU056"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S006",
+            "SKU064"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S006:SKU064"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S006",
+            "SKU093"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S006:SKU093"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "supplier_dependencies_08",
+      "tool_name": "get_supplier_dependencies",
+      "parameters": {
+        "supplier_id": "S007"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU007",
+        "PRODUCT:SKU011",
+        "PRODUCT:SKU028",
+        "PRODUCT:SKU036",
+        "PRODUCT:SKU061",
+        "PRODUCT:SKU065",
+        "PRODUCT:SKU086",
+        "PRODUCT:SKU094",
+        "SUPPLIER:S007"
+      ],
+      "expected_relationships": [
+        "COMPONENT_OF:SKU011:SKU086",
+        "COMPONENT_OF:SKU036:SKU086",
+        "COMPONENT_OF:SKU061:SKU086",
+        "SUPPLIES:S007:SKU007",
+        "SUPPLIES:S007:SKU028",
+        "SUPPLIES:S007:SKU036",
+        "SUPPLIES:S007:SKU065",
+        "SUPPLIES:S007:SKU086",
+        "SUPPLIES:S007:SKU094"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S007",
+            "SKU007"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S007:SKU007"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S007",
+            "SKU028"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S007:SKU028"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S007",
+            "SKU036"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S007:SKU036"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S007",
+            "SKU065"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S007:SKU065"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S007",
+            "SKU086",
+            "SKU011"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S007:SKU086",
+            "COMPONENT_OF:SKU011:SKU086"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "S007",
+            "SKU086",
+            "SKU036"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S007:SKU086",
+            "COMPONENT_OF:SKU036:SKU086"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "S007",
+            "SKU086",
+            "SKU061"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S007:SKU086",
+            "COMPONENT_OF:SKU061:SKU086"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "S007",
+            "SKU086"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S007:SKU086"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S007",
+            "SKU094"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S007:SKU094"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "product_dependencies_01",
+      "tool_name": "get_product_dependencies",
+      "parameters": {
+        "product_id": "SKU023"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU023",
+        "SUPPLIER:S014",
+        "SUPPLIER:S021",
+        "WAREHOUSE:WH001",
+        "WAREHOUSE:WH002",
+        "WAREHOUSE:WH003"
+      ],
+      "expected_relationships": [
+        "STOCKED_AT:SKU023:WH001",
+        "STOCKED_AT:SKU023:WH002",
+        "STOCKED_AT:SKU023:WH003",
+        "SUPPLIES:S014:SKU023",
+        "SUPPLIES:S021:SKU023"
+      ],
+      "expected_paths": [],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "product_dependencies_02",
+      "tool_name": "get_product_dependencies",
+      "parameters": {
+        "product_id": "SKU001"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU001",
+        "PRODUCT:SKU076",
+        "PRODUCT:SKU077",
+        "SUPPLIER:S001",
+        "WAREHOUSE:WH001",
+        "WAREHOUSE:WH002",
+        "WAREHOUSE:WH003"
+      ],
+      "expected_relationships": [
+        "COMPONENT_OF:SKU001:SKU076",
+        "COMPONENT_OF:SKU001:SKU077",
+        "STOCKED_AT:SKU001:WH001",
+        "STOCKED_AT:SKU001:WH002",
+        "STOCKED_AT:SKU001:WH003",
+        "STOCKED_AT:SKU076:WH001",
+        "STOCKED_AT:SKU076:WH002",
+        "STOCKED_AT:SKU076:WH003",
+        "STOCKED_AT:SKU077:WH001",
+        "STOCKED_AT:SKU077:WH002",
+        "STOCKED_AT:SKU077:WH003",
+        "SUPPLIES:S001:SKU001"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "SKU076",
+            "SKU001"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU001:SKU076"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "SKU077",
+            "SKU001"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU001:SKU077"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "product_dependencies_03",
+      "tool_name": "get_product_dependencies",
+      "parameters": {
+        "product_id": "SKU002"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU002",
+        "SUPPLIER:S002",
+        "SUPPLIER:S010",
+        "WAREHOUSE:WH001",
+        "WAREHOUSE:WH002",
+        "WAREHOUSE:WH003"
+      ],
+      "expected_relationships": [
+        "STOCKED_AT:SKU002:WH001",
+        "STOCKED_AT:SKU002:WH002",
+        "STOCKED_AT:SKU002:WH003",
+        "SUPPLIES:S002:SKU002",
+        "SUPPLIES:S010:SKU002"
+      ],
+      "expected_paths": [],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "product_dependencies_04",
+      "tool_name": "get_product_dependencies",
+      "parameters": {
+        "product_id": "SKU003"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU003",
+        "SUPPLIER:S003",
+        "SUPPLIER:S011",
+        "WAREHOUSE:WH001",
+        "WAREHOUSE:WH002",
+        "WAREHOUSE:WH003"
+      ],
+      "expected_relationships": [
+        "STOCKED_AT:SKU003:WH001",
+        "STOCKED_AT:SKU003:WH002",
+        "STOCKED_AT:SKU003:WH003",
+        "SUPPLIES:S003:SKU003",
+        "SUPPLIES:S011:SKU003"
+      ],
+      "expected_paths": [],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "product_dependencies_05",
+      "tool_name": "get_product_dependencies",
+      "parameters": {
+        "product_id": "SKU004"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU004",
+        "SUPPLIER:S004",
+        "SUPPLIER:S012",
+        "WAREHOUSE:WH001",
+        "WAREHOUSE:WH002",
+        "WAREHOUSE:WH003"
+      ],
+      "expected_relationships": [
+        "STOCKED_AT:SKU004:WH001",
+        "STOCKED_AT:SKU004:WH002",
+        "STOCKED_AT:SKU004:WH003",
+        "SUPPLIES:S004:SKU004",
+        "SUPPLIES:S012:SKU004"
+      ],
+      "expected_paths": [],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "product_dependencies_06",
+      "tool_name": "get_product_dependencies",
+      "parameters": {
+        "product_id": "SKU005"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU005",
+        "SUPPLIER:S005",
+        "WAREHOUSE:WH001",
+        "WAREHOUSE:WH002",
+        "WAREHOUSE:WH003"
+      ],
+      "expected_relationships": [
+        "STOCKED_AT:SKU005:WH001",
+        "STOCKED_AT:SKU005:WH002",
+        "STOCKED_AT:SKU005:WH003",
+        "SUPPLIES:S005:SKU005"
+      ],
+      "expected_paths": [],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "product_dependencies_07",
+      "tool_name": "get_product_dependencies",
+      "parameters": {
+        "product_id": "SKU006"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU006",
+        "PRODUCT:SKU081",
+        "PRODUCT:SKU082",
+        "SUPPLIER:S006",
+        "SUPPLIER:S014",
+        "WAREHOUSE:WH001",
+        "WAREHOUSE:WH002",
+        "WAREHOUSE:WH003"
+      ],
+      "expected_relationships": [
+        "COMPONENT_OF:SKU006:SKU081",
+        "COMPONENT_OF:SKU006:SKU082",
+        "STOCKED_AT:SKU006:WH001",
+        "STOCKED_AT:SKU006:WH002",
+        "STOCKED_AT:SKU006:WH003",
+        "STOCKED_AT:SKU081:WH001",
+        "STOCKED_AT:SKU081:WH002",
+        "STOCKED_AT:SKU081:WH003",
+        "STOCKED_AT:SKU082:WH001",
+        "STOCKED_AT:SKU082:WH002",
+        "STOCKED_AT:SKU082:WH003",
+        "SUPPLIES:S006:SKU006",
+        "SUPPLIES:S014:SKU006"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "SKU081",
+            "SKU006"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU006:SKU081"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "SKU082",
+            "SKU006"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU006:SKU082"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "product_dependencies_08",
+      "tool_name": "get_product_dependencies",
+      "parameters": {
+        "product_id": "SKU007"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU007",
+        "SUPPLIER:S007",
+        "SUPPLIER:S015",
+        "WAREHOUSE:WH001",
+        "WAREHOUSE:WH002",
+        "WAREHOUSE:WH003"
+      ],
+      "expected_relationships": [
+        "STOCKED_AT:SKU007:WH001",
+        "STOCKED_AT:SKU007:WH002",
+        "STOCKED_AT:SKU007:WH003",
+        "SUPPLIES:S007:SKU007",
+        "SUPPLIES:S015:SKU007"
+      ],
+      "expected_paths": [],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "component_impact_01",
+      "tool_name": "get_component_impact",
+      "parameters": {
+        "component_id": "CMP008"
+      },
+      "expected_state": "EMPTY_RESULT",
+      "expected_nodes": [],
+      "expected_relationships": [],
+      "expected_paths": [],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "component_impact_02",
+      "tool_name": "get_component_impact",
+      "parameters": {
+        "component_id": "SKU076"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU001",
+        "PRODUCT:SKU026",
+        "PRODUCT:SKU051",
+        "PRODUCT:SKU076"
+      ],
+      "expected_relationships": [
+        "COMPONENT_OF:SKU001:SKU076",
+        "COMPONENT_OF:SKU026:SKU076",
+        "COMPONENT_OF:SKU051:SKU076"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "SKU076",
+            "SKU001"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU001:SKU076"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "SKU076",
+            "SKU026"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU026:SKU076"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "SKU076",
+            "SKU051"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU051:SKU076"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "component_impact_03",
+      "tool_name": "get_component_impact",
+      "parameters": {
+        "component_id": "SKU077"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU001",
+        "PRODUCT:SKU026",
+        "PRODUCT:SKU051",
+        "PRODUCT:SKU077"
+      ],
+      "expected_relationships": [
+        "COMPONENT_OF:SKU001:SKU077",
+        "COMPONENT_OF:SKU026:SKU077",
+        "COMPONENT_OF:SKU051:SKU077"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "SKU077",
+            "SKU001"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU001:SKU077"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "SKU077",
+            "SKU026"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU026:SKU077"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "SKU077",
+            "SKU051"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU051:SKU077"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "component_impact_04",
+      "tool_name": "get_component_impact",
+      "parameters": {
+        "component_id": "SKU081"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU006",
+        "PRODUCT:SKU031",
+        "PRODUCT:SKU056",
+        "PRODUCT:SKU081"
+      ],
+      "expected_relationships": [
+        "COMPONENT_OF:SKU006:SKU081",
+        "COMPONENT_OF:SKU031:SKU081",
+        "COMPONENT_OF:SKU056:SKU081"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "SKU081",
+            "SKU006"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU006:SKU081"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "SKU081",
+            "SKU031"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU031:SKU081"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        },
+        {
+          "node_ids": [
+            "SKU081",
+            "SKU056"
+          ],
+          "relationship_ids": [
+            "COMPONENT_OF:SKU056:SKU081"
+          ],
+          "relationship_types": [
+            "COMPONENT_OF"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "warehouse_exposure_01",
+      "tool_name": "get_warehouse_exposure",
+      "parameters": {
+        "entity_type": "SUPPLIER",
+        "entity_id": "S014"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU006",
+        "PRODUCT:SKU014",
+        "PRODUCT:SKU023",
+        "PRODUCT:SKU035",
+        "PRODUCT:SKU043",
+        "PRODUCT:SKU064",
+        "PRODUCT:SKU072",
+        "SUPPLIER:S014",
+        "WAREHOUSE:WH001",
+        "WAREHOUSE:WH002",
+        "WAREHOUSE:WH003"
+      ],
+      "expected_relationships": [
+        "STOCKED_AT:SKU006:WH001",
+        "STOCKED_AT:SKU006:WH002",
+        "STOCKED_AT:SKU006:WH003",
+        "STOCKED_AT:SKU014:WH001",
+        "STOCKED_AT:SKU014:WH002",
+        "STOCKED_AT:SKU014:WH003",
+        "STOCKED_AT:SKU023:WH001",
+        "STOCKED_AT:SKU023:WH002",
+        "STOCKED_AT:SKU023:WH003",
+        "STOCKED_AT:SKU035:WH001",
+        "STOCKED_AT:SKU035:WH002",
+        "STOCKED_AT:SKU035:WH003",
+        "STOCKED_AT:SKU043:WH001",
+        "STOCKED_AT:SKU043:WH002",
+        "STOCKED_AT:SKU043:WH003",
+        "STOCKED_AT:SKU064:WH001",
+        "STOCKED_AT:SKU064:WH002",
+        "STOCKED_AT:SKU064:WH003",
+        "STOCKED_AT:SKU072:WH001",
+        "STOCKED_AT:SKU072:WH002",
+        "STOCKED_AT:SKU072:WH003",
+        "SUPPLIES:S014:SKU006",
+        "SUPPLIES:S014:SKU014",
+        "SUPPLIES:S014:SKU023",
+        "SUPPLIES:S014:SKU035",
+        "SUPPLIES:S014:SKU043",
+        "SUPPLIES:S014:SKU064",
+        "SUPPLIES:S014:SKU072"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S014",
+            "SKU006",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU006",
+            "STOCKED_AT:SKU006:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU006",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU006",
+            "STOCKED_AT:SKU006:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU006",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU006",
+            "STOCKED_AT:SKU006:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU014",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU014",
+            "STOCKED_AT:SKU014:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU014",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU014",
+            "STOCKED_AT:SKU014:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU014",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU014",
+            "STOCKED_AT:SKU014:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU023",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU023",
+            "STOCKED_AT:SKU023:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU023",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU023",
+            "STOCKED_AT:SKU023:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU023",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU023",
+            "STOCKED_AT:SKU023:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU035",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU035",
+            "STOCKED_AT:SKU035:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU035",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU035",
+            "STOCKED_AT:SKU035:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU035",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU035",
+            "STOCKED_AT:SKU035:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU043",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU043",
+            "STOCKED_AT:SKU043:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU043",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU043",
+            "STOCKED_AT:SKU043:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU043",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU043",
+            "STOCKED_AT:SKU043:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU064",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU064",
+            "STOCKED_AT:SKU064:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU064",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU064",
+            "STOCKED_AT:SKU064:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU064",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU064",
+            "STOCKED_AT:SKU064:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU072",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU072",
+            "STOCKED_AT:SKU072:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU072",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU072",
+            "STOCKED_AT:SKU072:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU072",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU072",
+            "STOCKED_AT:SKU072:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "warehouse_exposure_02",
+      "tool_name": "get_warehouse_exposure",
+      "parameters": {
+        "entity_type": "SUPPLIER",
+        "entity_id": "S001"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU001",
+        "PRODUCT:SKU022",
+        "PRODUCT:SKU030",
+        "PRODUCT:SKU051",
+        "PRODUCT:SKU059",
+        "PRODUCT:SKU080",
+        "PRODUCT:SKU088",
+        "SUPPLIER:S001",
+        "WAREHOUSE:WH001",
+        "WAREHOUSE:WH002",
+        "WAREHOUSE:WH003"
+      ],
+      "expected_relationships": [
+        "STOCKED_AT:SKU001:WH001",
+        "STOCKED_AT:SKU001:WH002",
+        "STOCKED_AT:SKU001:WH003",
+        "STOCKED_AT:SKU022:WH001",
+        "STOCKED_AT:SKU022:WH002",
+        "STOCKED_AT:SKU022:WH003",
+        "STOCKED_AT:SKU030:WH001",
+        "STOCKED_AT:SKU030:WH002",
+        "STOCKED_AT:SKU030:WH003",
+        "STOCKED_AT:SKU051:WH001",
+        "STOCKED_AT:SKU051:WH002",
+        "STOCKED_AT:SKU051:WH003",
+        "STOCKED_AT:SKU059:WH001",
+        "STOCKED_AT:SKU059:WH002",
+        "STOCKED_AT:SKU059:WH003",
+        "STOCKED_AT:SKU080:WH001",
+        "STOCKED_AT:SKU080:WH002",
+        "STOCKED_AT:SKU080:WH003",
+        "STOCKED_AT:SKU088:WH001",
+        "STOCKED_AT:SKU088:WH002",
+        "STOCKED_AT:SKU088:WH003",
+        "SUPPLIES:S001:SKU001",
+        "SUPPLIES:S001:SKU022",
+        "SUPPLIES:S001:SKU030",
+        "SUPPLIES:S001:SKU051",
+        "SUPPLIES:S001:SKU059",
+        "SUPPLIES:S001:SKU080",
+        "SUPPLIES:S001:SKU088"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S001",
+            "SKU001",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU001",
+            "STOCKED_AT:SKU001:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU001",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU001",
+            "STOCKED_AT:SKU001:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU001",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU001",
+            "STOCKED_AT:SKU001:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU022",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU022",
+            "STOCKED_AT:SKU022:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU022",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU022",
+            "STOCKED_AT:SKU022:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU022",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU022",
+            "STOCKED_AT:SKU022:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU030",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU030",
+            "STOCKED_AT:SKU030:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU030",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU030",
+            "STOCKED_AT:SKU030:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU030",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU030",
+            "STOCKED_AT:SKU030:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU051",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU051",
+            "STOCKED_AT:SKU051:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU051",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU051",
+            "STOCKED_AT:SKU051:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU051",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU051",
+            "STOCKED_AT:SKU051:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU059",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU059",
+            "STOCKED_AT:SKU059:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU059",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU059",
+            "STOCKED_AT:SKU059:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU059",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU059",
+            "STOCKED_AT:SKU059:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU080",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU080",
+            "STOCKED_AT:SKU080:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU080",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU080",
+            "STOCKED_AT:SKU080:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU080",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU080",
+            "STOCKED_AT:SKU080:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU088",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU088",
+            "STOCKED_AT:SKU088:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU088",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU088",
+            "STOCKED_AT:SKU088:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S001",
+            "SKU088",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU088",
+            "STOCKED_AT:SKU088:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "warehouse_exposure_03",
+      "tool_name": "get_warehouse_exposure",
+      "parameters": {
+        "entity_type": "SUPPLIER",
+        "entity_id": "S002"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU002",
+        "PRODUCT:SKU031",
+        "PRODUCT:SKU052",
+        "PRODUCT:SKU060",
+        "PRODUCT:SKU089",
+        "SUPPLIER:S002",
+        "WAREHOUSE:WH001",
+        "WAREHOUSE:WH002",
+        "WAREHOUSE:WH003"
+      ],
+      "expected_relationships": [
+        "STOCKED_AT:SKU002:WH001",
+        "STOCKED_AT:SKU002:WH002",
+        "STOCKED_AT:SKU002:WH003",
+        "STOCKED_AT:SKU031:WH001",
+        "STOCKED_AT:SKU031:WH002",
+        "STOCKED_AT:SKU031:WH003",
+        "STOCKED_AT:SKU052:WH001",
+        "STOCKED_AT:SKU052:WH002",
+        "STOCKED_AT:SKU052:WH003",
+        "STOCKED_AT:SKU060:WH001",
+        "STOCKED_AT:SKU060:WH002",
+        "STOCKED_AT:SKU060:WH003",
+        "STOCKED_AT:SKU089:WH001",
+        "STOCKED_AT:SKU089:WH002",
+        "STOCKED_AT:SKU089:WH003",
+        "SUPPLIES:S002:SKU002",
+        "SUPPLIES:S002:SKU031",
+        "SUPPLIES:S002:SKU052",
+        "SUPPLIES:S002:SKU060",
+        "SUPPLIES:S002:SKU089"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S002",
+            "SKU002",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU002",
+            "STOCKED_AT:SKU002:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU002",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU002",
+            "STOCKED_AT:SKU002:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU002",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU002",
+            "STOCKED_AT:SKU002:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU031",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU031",
+            "STOCKED_AT:SKU031:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU031",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU031",
+            "STOCKED_AT:SKU031:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU031",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU031",
+            "STOCKED_AT:SKU031:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU052",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU052",
+            "STOCKED_AT:SKU052:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU052",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU052",
+            "STOCKED_AT:SKU052:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU052",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU052",
+            "STOCKED_AT:SKU052:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU060",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU060",
+            "STOCKED_AT:SKU060:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU060",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU060",
+            "STOCKED_AT:SKU060:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU060",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU060",
+            "STOCKED_AT:SKU060:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU089",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU089",
+            "STOCKED_AT:SKU089:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU089",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU089",
+            "STOCKED_AT:SKU089:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S002",
+            "SKU089",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S002:SKU089",
+            "STOCKED_AT:SKU089:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "warehouse_exposure_04",
+      "tool_name": "get_warehouse_exposure",
+      "parameters": {
+        "entity_type": "SUPPLIER",
+        "entity_id": "S003"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU003",
+        "PRODUCT:SKU006",
+        "PRODUCT:SKU024",
+        "PRODUCT:SKU031",
+        "PRODUCT:SKU032",
+        "PRODUCT:SKU056",
+        "PRODUCT:SKU061",
+        "PRODUCT:SKU082",
+        "PRODUCT:SKU090",
+        "SUPPLIER:S003",
+        "WAREHOUSE:WH001",
+        "WAREHOUSE:WH002",
+        "WAREHOUSE:WH003"
+      ],
+      "expected_relationships": [
+        "COMPONENT_OF:SKU006:SKU082",
+        "COMPONENT_OF:SKU031:SKU082",
+        "COMPONENT_OF:SKU056:SKU082",
+        "STOCKED_AT:SKU003:WH001",
+        "STOCKED_AT:SKU003:WH002",
+        "STOCKED_AT:SKU003:WH003",
+        "STOCKED_AT:SKU006:WH001",
+        "STOCKED_AT:SKU006:WH002",
+        "STOCKED_AT:SKU006:WH003",
+        "STOCKED_AT:SKU024:WH001",
+        "STOCKED_AT:SKU024:WH002",
+        "STOCKED_AT:SKU024:WH003",
+        "STOCKED_AT:SKU031:WH001",
+        "STOCKED_AT:SKU031:WH002",
+        "STOCKED_AT:SKU031:WH003",
+        "STOCKED_AT:SKU032:WH001",
+        "STOCKED_AT:SKU032:WH002",
+        "STOCKED_AT:SKU032:WH003",
+        "STOCKED_AT:SKU056:WH001",
+        "STOCKED_AT:SKU056:WH002",
+        "STOCKED_AT:SKU056:WH003",
+        "STOCKED_AT:SKU061:WH001",
+        "STOCKED_AT:SKU061:WH002",
+        "STOCKED_AT:SKU061:WH003",
+        "STOCKED_AT:SKU090:WH001",
+        "STOCKED_AT:SKU090:WH002",
+        "STOCKED_AT:SKU090:WH003",
+        "SUPPLIES:S003:SKU003",
+        "SUPPLIES:S003:SKU024",
+        "SUPPLIES:S003:SKU032",
+        "SUPPLIES:S003:SKU061",
+        "SUPPLIES:S003:SKU082",
+        "SUPPLIES:S003:SKU090"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S003",
+            "SKU003",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU003",
+            "STOCKED_AT:SKU003:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU003",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU003",
+            "STOCKED_AT:SKU003:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU003",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU003",
+            "STOCKED_AT:SKU003:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU024",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU024",
+            "STOCKED_AT:SKU024:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU024",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU024",
+            "STOCKED_AT:SKU024:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU024",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU024",
+            "STOCKED_AT:SKU024:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU032",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU032",
+            "STOCKED_AT:SKU032:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU032",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU032",
+            "STOCKED_AT:SKU032:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU032",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU032",
+            "STOCKED_AT:SKU032:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU061",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU061",
+            "STOCKED_AT:SKU061:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU061",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU061",
+            "STOCKED_AT:SKU061:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU061",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU061",
+            "STOCKED_AT:SKU061:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082",
+            "SKU006",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082",
+            "COMPONENT_OF:SKU006:SKU082",
+            "STOCKED_AT:SKU006:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082",
+            "SKU006",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082",
+            "COMPONENT_OF:SKU006:SKU082",
+            "STOCKED_AT:SKU006:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082",
+            "SKU006",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082",
+            "COMPONENT_OF:SKU006:SKU082",
+            "STOCKED_AT:SKU006:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082",
+            "SKU031",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082",
+            "COMPONENT_OF:SKU031:SKU082",
+            "STOCKED_AT:SKU031:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082",
+            "SKU031",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082",
+            "COMPONENT_OF:SKU031:SKU082",
+            "STOCKED_AT:SKU031:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082",
+            "SKU031",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082",
+            "COMPONENT_OF:SKU031:SKU082",
+            "STOCKED_AT:SKU031:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082",
+            "SKU056",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082",
+            "COMPONENT_OF:SKU056:SKU082",
+            "STOCKED_AT:SKU056:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082",
+            "SKU056",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082",
+            "COMPONENT_OF:SKU056:SKU082",
+            "STOCKED_AT:SKU056:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU082",
+            "SKU056",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU082",
+            "COMPONENT_OF:SKU056:SKU082",
+            "STOCKED_AT:SKU056:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "COMPONENT_OF",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU090",
+            "WH001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU090",
+            "STOCKED_AT:SKU090:WH001"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU090",
+            "WH002"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU090",
+            "STOCKED_AT:SKU090:WH002"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S003",
+            "SKU090",
+            "WH003"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S003:SKU090",
+            "STOCKED_AT:SKU090:WH003"
+          ],
+          "relationship_types": [
+            "SUPPLIES",
+            "STOCKED_AT"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "alternative_supplier_signature",
+      "tool_name": "get_alternative_supplier_paths",
+      "parameters": {
+        "product_id": "SKU023",
+        "disrupted_supplier_id": "S014",
+        "required_quantity": 30,
+        "required_date": "2026-10-05"
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU023",
+        "SUPPLIER:S021"
+      ],
+      "expected_relationships": [
+        "SUPPLIES:S021:SKU023"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S021",
+            "SKU023"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S021:SKU023"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": [
+        "S021"
+      ]
+    },
+    {
+      "case_id": "dependency_path_01",
+      "tool_name": "get_dependency_path",
+      "parameters": {
+        "start_type": "SUPPLIER",
+        "start_id": "S014",
+        "end_type": "PRODUCT",
+        "end_id": "SKU023",
+        "max_hops": 1,
+        "max_paths": 100
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU023",
+        "SUPPLIER:S014"
+      ],
+      "expected_relationships": [
+        "SUPPLIES:S014:SKU023"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S014",
+            "SKU023"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU023"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "dependency_path_02",
+      "tool_name": "get_dependency_path",
+      "parameters": {
+        "start_type": "SUPPLIER",
+        "start_id": "S001",
+        "end_type": "PRODUCT",
+        "end_id": "SKU001",
+        "max_hops": 1,
+        "max_paths": 100
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU001",
+        "SUPPLIER:S001"
+      ],
+      "expected_relationships": [
+        "SUPPLIES:S001:SKU001"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S001",
+            "SKU001"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU001"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "dependency_path_03",
+      "tool_name": "get_dependency_path",
+      "parameters": {
+        "start_type": "SUPPLIER",
+        "start_id": "S001",
+        "end_type": "PRODUCT",
+        "end_id": "SKU022",
+        "max_hops": 1,
+        "max_paths": 100
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU022",
+        "SUPPLIER:S001"
+      ],
+      "expected_relationships": [
+        "SUPPLIES:S001:SKU022"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S001",
+            "SKU022"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU022"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "dependency_path_04",
+      "tool_name": "get_dependency_path",
+      "parameters": {
+        "start_type": "SUPPLIER",
+        "start_id": "S001",
+        "end_type": "PRODUCT",
+        "end_id": "SKU030",
+        "max_hops": 1,
+        "max_paths": 100
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU030",
+        "SUPPLIER:S001"
+      ],
+      "expected_relationships": [
+        "SUPPLIES:S001:SKU030"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S001",
+            "SKU030"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU030"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "dependency_path_05",
+      "tool_name": "get_dependency_path",
+      "parameters": {
+        "start_type": "SUPPLIER",
+        "start_id": "S001",
+        "end_type": "PRODUCT",
+        "end_id": "SKU051",
+        "max_hops": 1,
+        "max_paths": 100
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "PRODUCT:SKU051",
+        "SUPPLIER:S001"
+      ],
+      "expected_relationships": [
+        "SUPPLIES:S001:SKU051"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "S001",
+            "SKU051"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S001:SKU051"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "supplier_business_relationships_signature",
+      "tool_name": "get_supplier_business_relationships",
+      "parameters": {
+        "supplier_id": "S014",
+        "limit": 50
+      },
+      "expected_state": "SUCCESS",
+      "expected_nodes": [
+        "CONTRACT:CT014:1",
+        "PRODUCT:SKU006",
+        "PRODUCT:SKU014",
+        "PRODUCT:SKU023",
+        "PRODUCT:SKU035",
+        "PRODUCT:SKU043",
+        "PRODUCT:SKU064",
+        "PRODUCT:SKU072",
+        "PURCHASE_ORDER:PO0001",
+        "PURCHASE_ORDER:PO0015",
+        "PURCHASE_ORDER:PO0044",
+        "PURCHASE_ORDER:PO0073",
+        "PURCHASE_ORDER:PO0102",
+        "PURCHASE_ORDER:PO0131",
+        "PURCHASE_ORDER:PO0160",
+        "PURCHASE_ORDER:PO0189",
+        "PURCHASE_ORDER:PO0218",
+        "PURCHASE_ORDER:PO0247",
+        "PURCHASE_ORDER:PO0276",
+        "PURCHASE_ORDER:PO0305",
+        "PURCHASE_ORDER:PO0334",
+        "PURCHASE_ORDER:PO0363",
+        "PURCHASE_ORDER:PO0392",
+        "SUPPLIER:S014"
+      ],
+      "expected_relationships": [
+        "CONTAINS:PL0001",
+        "CONTAINS:PL0002",
+        "CONTAINS:PL0003",
+        "CONTAINS:PL0043",
+        "CONTAINS:PL0044",
+        "CONTAINS:PL0045",
+        "CONTAINS:PL0130",
+        "CONTAINS:PL0131",
+        "CONTAINS:PL0132",
+        "CONTAINS:PL0217",
+        "CONTAINS:PL0218",
+        "CONTAINS:PL0219",
+        "CONTAINS:PL0304",
+        "CONTAINS:PL0305",
+        "CONTAINS:PL0306",
+        "CONTAINS:PL0391",
+        "CONTAINS:PL0392",
+        "CONTAINS:PL0393",
+        "CONTAINS:PL0478",
+        "CONTAINS:PL0479",
+        "CONTAINS:PL0480",
+        "CONTAINS:PL0565",
+        "CONTAINS:PL0566",
+        "CONTAINS:PL0567",
+        "CONTAINS:PL0635",
+        "CONTAINS:PL0636",
+        "CONTAINS:PL0693",
+        "CONTAINS:PL0694",
+        "CONTAINS:PL0751",
+        "CONTAINS:PL0752",
+        "CONTAINS:PL0809",
+        "CONTAINS:PL0810",
+        "CONTAINS:PL0867",
+        "CONTAINS:PL0868",
+        "CONTAINS:PL0925",
+        "CONTAINS:PL0926",
+        "CONTAINS:PL0983",
+        "CONTAINS:PL0984",
+        "HAS_CONTRACT:CT014:1",
+        "ISSUED_TO:PO0001",
+        "ISSUED_TO:PO0015",
+        "ISSUED_TO:PO0044",
+        "ISSUED_TO:PO0073",
+        "ISSUED_TO:PO0102",
+        "ISSUED_TO:PO0131",
+        "ISSUED_TO:PO0160",
+        "ISSUED_TO:PO0189",
+        "ISSUED_TO:PO0218",
+        "ISSUED_TO:PO0247",
+        "ISSUED_TO:PO0276",
+        "ISSUED_TO:PO0305",
+        "ISSUED_TO:PO0334",
+        "ISSUED_TO:PO0363",
+        "ISSUED_TO:PO0392",
+        "SUPPLIES:S014:SKU006",
+        "SUPPLIES:S014:SKU014",
+        "SUPPLIES:S014:SKU023",
+        "SUPPLIES:S014:SKU035",
+        "SUPPLIES:S014:SKU043",
+        "SUPPLIES:S014:SKU064",
+        "SUPPLIES:S014:SKU072"
+      ],
+      "expected_paths": [
+        {
+          "node_ids": [
+            "PO0001",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0001"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0001",
+            "SKU023"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0001"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0001",
+            "SKU064"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0002"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0001",
+            "SKU064"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0003"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0015",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0015"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0015",
+            "SKU035"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0043"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0015",
+            "SKU064"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0045"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0015",
+            "SKU072"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0044"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0044",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0044"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0044",
+            "SKU023"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0130"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0044",
+            "SKU043"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0131"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0044",
+            "SKU043"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0132"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0073",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0073"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0073",
+            "SKU014"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0217"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0073",
+            "SKU023"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0218"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0073",
+            "SKU072"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0219"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0102",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0102"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0102",
+            "SKU023"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0304"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0102",
+            "SKU035"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0305"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0102",
+            "SKU064"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0306"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0131",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0131"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0131",
+            "SKU014"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0391"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0131",
+            "SKU064"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0392"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0131",
+            "SKU064"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0393"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0160",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0160"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0160",
+            "SKU006"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0479"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0160",
+            "SKU006"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0480"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0160",
+            "SKU064"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0478"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0189",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0189"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0189",
+            "SKU006"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0566"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0189",
+            "SKU072"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0565"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0189",
+            "SKU072"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0567"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0218",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0218"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0218",
+            "SKU023"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0635"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0218",
+            "SKU064"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0636"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0247",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0247"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0247",
+            "SKU014"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0694"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0247",
+            "SKU064"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0693"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0276",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0276"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0276",
+            "SKU035"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0751"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0276",
+            "SKU072"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0752"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0305",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0305"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0305",
+            "SKU014"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0810"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0305",
+            "SKU072"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0809"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0334",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0334"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0334",
+            "SKU035"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0867"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0334",
+            "SKU072"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0868"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0363",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0363"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0363",
+            "SKU072"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0925"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0363",
+            "SKU072"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0926"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0392",
+            "S014"
+          ],
+          "relationship_ids": [
+            "ISSUED_TO:PO0392"
+          ],
+          "relationship_types": [
+            "ISSUED_TO"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0392",
+            "SKU023"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0984"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "PO0392",
+            "SKU035"
+          ],
+          "relationship_ids": [
+            "CONTAINS:PL0983"
+          ],
+          "relationship_types": [
+            "CONTAINS"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "CT014:1"
+          ],
+          "relationship_ids": [
+            "HAS_CONTRACT:CT014:1"
+          ],
+          "relationship_types": [
+            "HAS_CONTRACT"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU006"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU006"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU014"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU014"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU023"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU023"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU035"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU035"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU043"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU043"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU064"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU064"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        },
+        {
+          "node_ids": [
+            "S014",
+            "SKU072"
+          ],
+          "relationship_ids": [
+            "SUPPLIES:S014:SKU072"
+          ],
+          "relationship_types": [
+            "SUPPLIES"
+          ]
+        }
+      ],
+      "expected_sql_feasible_supplier_ids": null
+    },
+    {
+      "case_id": "missing_supplier",
+      "tool_name": "get_supplier_dependencies",
+      "parameters": {
+        "supplier_id": "S999999"
+      },
+      "expected_state": "EMPTY_RESULT",
+      "expected_resolution_state": "EMPTY_RESULT",
+      "expected_nodes": [],
+      "expected_relationships": [],
+      "expected_paths": []
+    },
+    {
+      "case_id": "ambiguous_supplier",
+      "tool_name": "get_supplier_dependencies",
+      "parameters": {
+        "supplier_id": "Arbor"
+      },
+      "expected_state": "CLARIFICATION_REQUIRED",
+      "expected_resolution_state": "CLARIFICATION_REQUIRED",
+      "expected_nodes": [],
+      "expected_relationships": [],
+      "expected_paths": []
+    },
+    {
+      "case_id": "max_hops_rejected",
+      "tool_name": "get_dependency_path",
+      "parameters": {
+        "start_type": "SUPPLIER",
+        "start_id": "S014",
+        "end_type": "PRODUCT",
+        "end_id": "SKU023",
+        "max_hops": 4
+      },
+      "expected_state": "REJECTED_QUERY",
+      "expected_nodes": [],
+      "expected_relationships": [],
+      "expected_paths": []
+    },
+    {
+      "case_id": "max_paths_rejected",
+      "tool_name": "get_dependency_path",
+      "parameters": {
+        "start_type": "SUPPLIER",
+        "start_id": "S014",
+        "end_type": "PRODUCT",
+        "end_id": "SKU023",
+        "max_hops": 1,
+        "max_paths": 101
+      },
+      "expected_state": "REJECTED_QUERY",
+      "expected_nodes": [],
+      "expected_relationships": [],
+      "expected_paths": []
+    },
+    {
+      "case_id": "raw_cypher_rejected",
+      "tool_name": "arbitrary_cypher",
+      "parameters": {
+        "cypher": "MATCH (n) RETURN n"
+      },
+      "expected_state": "REJECTED_QUERY",
+      "expected_nodes": [],
+      "expected_relationships": [],
+      "expected_paths": []
+    }
+  ],
+  "state_cases": [
+    {
+      "case_id": "projection_current",
+      "expected_state": "CURRENT"
+    },
+    {
+      "case_id": "projection_pending",
+      "expected_state": "PENDING"
+    },
+    {
+      "case_id": "projection_stale",
+      "expected_state": "STALE"
+    },
+    {
+      "case_id": "projection_failed",
+      "expected_state": "FAILED"
+    },
+    {
+      "case_id": "projection_unavailable",
+      "expected_state": "UNAVAILABLE"
+    },
+    {
+      "case_id": "relationship_update_removes_superseded_edge",
+      "expected_state": "STALE"
+    }
+  ]
+}

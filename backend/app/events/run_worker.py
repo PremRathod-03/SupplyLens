@@ -5,6 +5,6 @@ from app.events.worker import process_outbox
 if __name__ == "__main__":
     db = Connections(Settings())
     try:
-        print(process_outbox(db.sql))
+        print(process_outbox(db.sql, graph_driver=db.graph, graph_settings=Settings()))
     finally:
         db.close()

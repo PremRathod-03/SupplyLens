@@ -1,5 +1,6 @@
 import json
 from datetime import datetime
+from hashlib import sha256
 from uuid import uuid4
 
 from sqlalchemy import text
@@ -48,6 +49,7 @@ def apply_event(
     payload: dict,
     occurred_at: datetime,
     source: str = "local",
+    graph_projection_id: str = "supplylens-main",
 ) -> dict:
     if event_type not in SUPPORTED:
         raise ValueError("Unsupported event type")
@@ -155,6 +157,21 @@ def apply_event(
         ),
         {"job": job, "event": event_id, "now": now},
     )
+    dataset_version = db.execute(
+        text("SELECT max(dataset_version) FROM dataset_manifests")
+    ).scalar_one_or_none()
+    if dataset_version is not None:
+        db.execute(text("""
+            INSERT INTO graph_projection_outbox(
+                job_id,projection,event_id,requested_dataset_version,requested_operational_version,
+                status,attempts,max_attempts,available_at)
+            VALUES(:job,:projection,:event,:dataset,:version,'PENDING',0,5,:now)
+            ON CONFLICT(projection,event_id) DO NOTHING
+        """), {
+            "job": f"GRAPH-{sha256(graph_projection_id.encode()).hexdigest()[:8]}-{event_id}",
+            "projection": graph_projection_id, "event": event_id,
+            "dataset": str(dataset_version), "version": version, "now": now,
+        })
     return {
         "event_id": event_id,
         "status": "APPLIED",

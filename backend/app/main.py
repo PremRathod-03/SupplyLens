@@ -15,6 +15,7 @@ from app.api.intelligence import router as intelligence_router
 from app.config import Settings
 from app.db.connections import Connections
 from app.domain.business_clock import BusinessClock
+from app.graph_retrieval.api import router as graph_retrieval_router
 from app.retrieval.api import router as retrieval_router
 from app.structured_retrieval.api import router as structured_retrieval_router
 
@@ -39,6 +40,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(intelligence_router)
     app.include_router(retrieval_router)
     app.include_router(structured_retrieval_router)
+    app.include_router(graph_retrieval_router)
     app.state.clock = BusinessClock(config.dataset_reference_date)
     app.add_middleware(
         CORSMiddleware,
@@ -59,6 +61,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         try:
             response = await call_next(request)
         except Exception:
+            logger.exception("request failed", extra={"trace_id": request.state.trace_id})
             response = error(request, 500, "Internal server error")
         response.headers["X-Trace-ID"] = request.state.trace_id
         logger.info(

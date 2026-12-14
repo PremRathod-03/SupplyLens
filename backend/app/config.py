@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     neo4j_password: SecretStr
     neo4j_port: int = Field(default=7687, ge=1, le=65535)
     neo4j_host: str = "127.0.0.1"
+    neo4j_database: str = "neo4j"
+    neo4j_projection_id: str = "supplylens-main"
+    neo4j_batch_size: int = Field(default=500, ge=1, le=1000)
+    neo4j_sync_timeout: float = Field(default=30, gt=0, le=120)
     request_timeout: int = Field(default=4, ge=2, le=60)
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     admin_mutations_enabled: bool = False

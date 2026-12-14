@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { GraphRelationshipView } from "../components/GraphRelationshipView";
 
-type Method = "dense" | "sparse" | "rrf" | "reranked" | "structured";
+type Method = "dense" | "sparse" | "rrf" | "reranked" | "structured" | "graph";
 type StructuredToolDefinition = {
   name: string;
   description: string;
@@ -66,6 +67,37 @@ type RetrievalConfig = {
     cross_encoder: { model: string; model_revision: string; status: string; score_type: string };
   };
 };
+type GraphToolDefinition = {
+  name: string;
+  description: string;
+  input_schema: { properties: Record<string, { type?: string; format?: string; title?: string; enum?: string[]; default?: string | number }>; required?: string[] };
+};
+type GraphStatus = {
+  state: "CURRENT" | "PENDING" | "STALE" | "FAILED" | "UNAVAILABLE";
+  canonical_dataset_version?: string | null;
+  canonical_operational_version?: number | null;
+  projection_dataset_version?: string | null;
+  projection_operational_version?: number | null;
+  projection_version?: number | null;
+  node_count?: number;
+  relationship_count?: number;
+  pending_jobs?: number;
+};
+type GraphResult = {
+  state: string;
+  trace_id: string;
+  tool_name: string;
+  latency_ms: number;
+  freshness_state: string;
+  nodes: Array<{ node_id: string; node_type: string; properties: Record<string, unknown> }>;
+  relationships: Array<{ relationship_id: string; relationship_type: string; start_node_id: string; end_node_id: string; properties: Record<string, unknown> }>;
+  paths: Array<{ node_ids: string[]; relationship_ids: string[]; relationship_types: string[] }>;
+  evidence: Record<string, unknown> | null;
+  sql_verification: Record<string, unknown> | null;
+  candidates: Array<Record<string, unknown>>;
+  error_classification?: string | null;
+  limitations: string[];
+};
 
 const methods: Array<{ id: Method; label: string }> = [
   { id: "dense", label: "Dense · BGE" },
@@ -73,6 +105,7 @@ const methods: Array<{ id: Method; label: string }> = [
   { id: "rrf", label: "Hybrid · RRF" },
   { id: "reranked", label: "Hybrid · RRF + reranker" },
   { id: "structured", label: "Structured SQL tools" },
+  { id: "graph", label: "Knowledge Graph" },
 ];
 
 export function RetrievalLab() {
@@ -92,6 +125,11 @@ export function RetrievalLab() {
   const [resolveType, setResolveType] = useState("SUPPLIER");
   const [resolveReference, setResolveReference] = useState("");
   const [resolveResult, setResolveResult] = useState<Record<string, unknown> | null>(null);
+  const [graphTools, setGraphTools] = useState<GraphToolDefinition[]>([]);
+  const [graphToolName, setGraphToolName] = useState("get_supplier_dependencies");
+  const [graphParameters, setGraphParameters] = useState<Record<string, string>>({ supplier_id: "S014" });
+  const [graphStatus, setGraphStatus] = useState<GraphStatus | null>(null);
+  const [graphResult, setGraphResult] = useState<GraphResult | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -109,10 +147,60 @@ export function RetrievalLab() {
       })
       .then(value => { if (active) setStructuredTools(Array.isArray(value.tools) ? value.tools : []); })
       .catch(() => { if (active) setError("Structured tools unavailable"); });
+    fetch("/api/v1/retrieval/graph/tools")
+      .then(response => {
+        if (!response.ok) throw new Error("Graph tools unavailable");
+        return response.json() as Promise<{ tools: GraphToolDefinition[] }>;
+      })
+      .then(value => { if (active) setGraphTools(Array.isArray(value.tools) ? value.tools : []); })
+      .catch(() => { if (active) setError("Graph tools unavailable"); });
+    fetch("/api/v1/retrieval/graph/status")
+      .then(response => {
+        if (!response.ok) throw new Error("Graph readiness unavailable");
+        return response.json() as Promise<GraphStatus>;
+      })
+      .then(value => { if (active) setGraphStatus(value); })
+      .catch(() => { if (active) setGraphStatus({ state: "UNAVAILABLE" }); });
     return () => { active = false; };
   }, []);
 
   const selectedTool = structuredTools.find(tool => tool.name === structuredToolName);
+  const selectedGraphTool = graphTools.find(tool => tool.name === graphToolName);
+
+  function selectGraphTool(name: string) {
+    setGraphToolName(name);
+    setGraphResult(null);
+    setGraphParameters(name === "get_supplier_dependencies" ? { supplier_id: "S014" } : {});
+  }
+
+  async function runGraph() {
+    setLoading(true);
+    setError(null);
+    setGraphResult(null);
+    const properties = selectedGraphTool?.input_schema.properties || {};
+    const required = new Set(selectedGraphTool?.input_schema.required || []);
+    const parameters: Record<string, unknown> = {};
+    for (const [name, schema] of Object.entries(properties)) {
+      const raw = graphParameters[name] ?? (schema.default == null ? "" : String(schema.default));
+      if (!raw && !required.has(name)) continue;
+      parameters[name] = schema.type === "integer" ? Number(raw) : raw;
+    }
+    try {
+      const response = await fetch("/api/v1/retrieval/graph/execute", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ tool_name: graphToolName, parameters }),
+      });
+      if (!response.ok) throw new Error("Knowledge graph service unavailable");
+      setGraphResult(await response.json() as GraphResult);
+      const statusResponse = await fetch("/api/v1/retrieval/graph/status");
+      if (statusResponse.ok) setGraphStatus(await statusResponse.json() as GraphStatus);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Graph retrieval failed");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   function selectStructuredTool(name: string) {
     setStructuredToolName(name);
@@ -205,11 +293,11 @@ export function RetrievalLab() {
       </p>
       <label>Query<textarea value={query} maxLength={2000} onChange={event => { setQuery(event.target.value); setData(null); }} /></label>
       <label>Method
-        <select value={method} onChange={event => { setMethod(event.target.value as Method); setData(null); setStructuredResult(null); setResolveResult(null); }}>
+        <select value={method} onChange={event => { setMethod(event.target.value as Method); setData(null); setStructuredResult(null); setResolveResult(null); setGraphResult(null); }}>
           {methods.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
         </select>
       </label>
-      {method !== "structured" && <>
+      {method !== "structured" && method !== "graph" && <>
       <label>Supplier filter<input value={supplierId} onChange={event => { setSupplierId(event.target.value); setData(null); }} /></label>
       <label>Document type
         <select value={documentType} onChange={event => { setDocumentType(event.target.value); setData(null); }}>
@@ -267,8 +355,48 @@ export function RetrievalLab() {
         {resolveResult && <div role="status"><p>{String(resolveResult.state)}{resolveResult.error_classification ? ` · ${String(resolveResult.error_classification)}` : ""}</p>
           <pre>{JSON.stringify(resolveResult.candidates || [], null, 2)}</pre></div>}
       </div>}
+      {method === "graph" && <div className="graph-retrieval">
+        <h3>Knowledge graph retrieval</h3>
+        <p>Fixed, bounded graph tools return canonical relationship evidence. Graph paths do not calculate inventory shortage or business loss.</p>
+        <p role="status" aria-label="Graph readiness">
+          Graph {graphStatus?.state || "CHECKING"} · {graphStatus?.node_count ?? 0} nodes · {graphStatus?.relationship_count ?? 0} relationships ·
+          canonical version {graphStatus?.canonical_operational_version ?? "—"} / projection {graphStatus?.projection_operational_version ?? "—"}
+        </p>
+        <label>Graph tool
+          <select aria-label="Graph tool" value={graphToolName} onChange={event => selectGraphTool(event.target.value)}>
+            {graphTools.map(tool => <option key={tool.name} value={tool.name}>{tool.name}</option>)}
+          </select>
+        </label>
+        {selectedGraphTool && <>
+          <p>{selectedGraphTool.description}</p>
+          {Object.entries(selectedGraphTool.input_schema.properties).map(([name, schema]) => {
+            const required = (selectedGraphTool.input_schema.required || []).includes(name);
+            const title = schema.title || name.replaceAll("_", " ");
+            const type = schema.format === "date" ? "date" : schema.type === "integer" ? "number" : "text";
+            return <label key={name}>{title}{required ? " *" : " (optional)"}
+              {schema.enum ? <select aria-label={title} value={graphParameters[name] ?? schema.enum[0]}
+                onChange={event => setGraphParameters(previous => ({ ...previous, [name]: event.target.value }))}>
+                {schema.enum.map(value => <option key={value}>{value}</option>)}
+              </select> : <input aria-label={title} type={type} min={type === "number" ? 1 : undefined}
+                value={graphParameters[name] ?? (schema.default == null ? "" : String(schema.default))}
+                onChange={event => setGraphParameters(previous => ({ ...previous, [name]: event.target.value }))} />}
+            </label>;
+          })}
+          <button onClick={runGraph} disabled={loading}>{loading ? "Tracing graph…" : "Run graph tool"}</button>
+        </>}
+        {graphResult && <div aria-live="polite">
+          <p role="status">{graphResult.state} · {graphResult.tool_name} · freshness {graphResult.freshness_state} · {graphResult.latency_ms} ms · trace {graphResult.trace_id}</p>
+          {graphResult.error_classification && <p role="status">{graphResult.error_classification}</p>}
+          {graphResult.candidates.length > 0 && <details open><summary>Entity candidates</summary><pre>{JSON.stringify(graphResult.candidates, null, 2)}</pre></details>}
+          {graphResult.nodes.length > 0 && <GraphRelationshipView nodes={graphResult.nodes} relationships={graphResult.relationships} />}
+          {graphResult.paths.length > 0 && <details><summary>Dependency paths ({graphResult.paths.length})</summary><pre>{JSON.stringify(graphResult.paths, null, 2)}</pre></details>}
+          {graphResult.evidence && <details><summary>Graph evidence and provenance</summary><pre>{JSON.stringify(graphResult.evidence, null, 2)}</pre></details>}
+          {graphResult.sql_verification && <details open><summary>Structured SQL verification</summary><pre>{JSON.stringify(graphResult.sql_verification, null, 2)}</pre></details>}
+          {graphResult.limitations.map(limitation => <p role="note" key={limitation}>{limitation}</p>)}
+        </div>}
+      </div>}
       {error && <p role="alert">{error}</p>}
-      {method !== "structured" && data && <>
+      {method !== "structured" && method !== "graph" && data && <>
         {data.degraded && <p role="alert">Degraded retrieval: {data.failures?.join("; ") || "a retrieval component was unavailable"}. Check component status below.</p>}
         <p>{data.method} · {data.latency_ms} ms total · {data.scores.length} evidence candidates</p>
         {data.components && <dl className="retrieval-components">

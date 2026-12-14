@@ -147,3 +147,49 @@ test("executes a typed structured tool and discloses entity ambiguity", async ()
   fireEvent.click(screen.getByRole("button", { name: "Resolve entity" }));
   expect(await screen.findByText(/CLARIFICATION_REQUIRED · AMBIGUOUS_ENTITY/)).toBeTruthy();
 });
+
+test("runs a named graph tool and lets the reviewer inspect actual nodes and provenance", async () => {
+  const graphTools = [{
+    name: "get_supplier_dependencies",
+    description: "Direct supplier dependencies",
+    input_schema: { required: ["supplier_id"], properties: { supplier_id: { type: "string", title: "Supplier Id" } } },
+  }];
+  const graphStatus = {
+    state: "CURRENT", canonical_dataset_version: "arbor-1.0", canonical_operational_version: 7,
+    projection_dataset_version: "arbor-1.0", projection_operational_version: 7,
+    projection_version: 1, node_count: 563, relationship_count: 1935,
+  };
+  const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+    if (url.endsWith("/config")) return Response.json(readiness);
+    if (url.endsWith("/sql/tools")) return Response.json({ tools: [] });
+    if (url.endsWith("/graph/tools")) return Response.json({ tools: graphTools });
+    if (url.endsWith("/graph/status")) return Response.json(graphStatus);
+    if (url.endsWith("/graph/execute")) return Response.json({
+      state: "SUCCESS", trace_id: "graph-trace-1", tool_name: "get_supplier_dependencies",
+      latency_ms: 8.4, freshness_state: "CURRENT", candidates: [], sql_verification: null,
+      nodes: [
+        { node_id: "S014", node_type: "Supplier", properties: { supplier_id: "S014", name: "Arbor Works" } },
+        { node_id: "SKU023", node_type: "Product", properties: { sku_id: "SKU023", name: "Arbor Chair" } },
+      ],
+      relationships: [{ relationship_id: "SUPPLIES:S014:SKU023", relationship_type: "SUPPLIES",
+        start_node_id: "S014", end_node_id: "SKU023", properties: { source_record_id: "S014:SKU023", approved: true } }],
+      paths: [{ node_ids: ["S014", "SKU023"], relationship_ids: ["SUPPLIES:S014:SKU023"], relationship_types: ["SUPPLIES"] }],
+      evidence: { evidence_id: "GRAPH-e1", source_type: "GRAPH", source_record_references: ["S014:SKU023"] },
+      limitations: [],
+    });
+    throw new Error(`unexpected fetch ${String(init?.method || "GET")}: ${url}`);
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  render(<RetrievalLab />);
+
+  fireEvent.change(await screen.findByLabelText("Method"), { target: { value: "graph" } });
+  fireEvent.click(await screen.findByRole("button", { name: "Run graph tool" }));
+  expect(await screen.findByText(/SUCCESS · get_supplier_dependencies · freshness CURRENT/)).toBeTruthy();
+  expect(screen.getByRole("img", { name: "Interactive relationship graph" })).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Supplier S014" }));
+  expect(screen.getByText("Selected node")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: /SUPPLIES SUPPLIES:S014:SKU023/ }));
+  expect(screen.getAllByText(/S014:SKU023/).length).toBeGreaterThan(0);
+  const executeCall = fetchMock.mock.calls.find(([url]) => String(url).endsWith("/graph/execute"));
+  expect(JSON.parse(String(executeCall?.[1]?.body)).parameters).toEqual({ supplier_id: "S014" });
+});

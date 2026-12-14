@@ -446,6 +446,7 @@ def create_event(request: Request, payload: dict, x_admin_token: str | None = He
                         "occurred_at", request.app.state.clock.effective_at.isoformat()
                     )
                 ),
+                graph_projection_id=request.app.state.settings.neo4j_projection_id,
             )
     except (KeyError, ValueError) as exc:
         raise HTTPException(422, str(exc)) from exc
@@ -469,7 +470,8 @@ def get_event(request: Request, event_id: str):
 @router.post("/worker/run")
 def run_worker(request: Request, x_admin_token: str | None = Header(default=None)):
     require_admin(request, x_admin_token)
-    return process_outbox(request.app.state.db.sql)
+    return process_outbox(request.app.state.db.sql, graph_driver=request.app.state.db.graph,
+                          graph_settings=request.app.state.settings)
 
 
 @router.get("/jobs/{job_id}")

@@ -6,7 +6,9 @@ from uuid import uuid4
 
 from sqlalchemy import Engine, text
 
+from app.config import Settings
 from app.events.risk_persistence import persist_risk_projections
+from app.graph_retrieval.sync import process_graph_outbox
 
 SAFE_ERROR = re.compile(r"(password|token|secret|authorization|postgresql://)[^\s,)]*", re.I)
 
@@ -83,7 +85,15 @@ def _process_one(engine: Engine, claim: dict) -> bool:
         return False
 
 
-def process_outbox(engine: Engine, limit: int = 20) -> dict:
+def process_outbox(
+    engine: Engine, limit: int = 20, graph_driver=None,
+    graph_settings: Settings | None = None,
+) -> dict:
     claims = _claim(engine, limit)
     completed = sum(_process_one(engine, claim) for claim in claims)
-    return {"processed": len(claims), "completed": completed, "failed": len(claims) - completed, "processed_at": datetime.now(timezone.utc).isoformat()}
+    result = {"processed": len(claims), "completed": completed, "failed": len(claims) - completed, "processed_at": datetime.now(timezone.utc).isoformat()}
+    if graph_driver is not None:
+        result["graph_projection"] = process_graph_outbox(
+            engine, graph_driver, settings=graph_settings, limit=limit
+        )
+    return result
