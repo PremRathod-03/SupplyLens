@@ -79,6 +79,7 @@ def test_worker_retry_failure_and_success(engine, monkeypatch):
     result = event(engine, "QA-RETRY")
     with engine.begin() as db:
         db.execute(text("UPDATE phase2_outbox SET available_at=now()+interval '1 day' WHERE job_id<>:job AND status IN ('PENDING','PROCESSING')"), {"job": result["job_id"]})
+        db.execute(text("UPDATE phase2_outbox SET available_at=now()-interval '1 second' WHERE job_id=:job"), {"job": result["job_id"]})
     original = worker.persist_risk_projections
     monkeypatch.setattr(worker, "persist_risk_projections", lambda *args, **kwargs: (_ for _ in ()).throw(RuntimeError("password=secret token=abc")))
     failed = worker.process_outbox(engine)
@@ -96,7 +97,7 @@ def test_worker_retry_failure_and_success(engine, monkeypatch):
 def test_expired_lease_is_reclaimed_and_projection_persisted(engine):
     result = event(engine, "QA-LEASE")
     with engine.begin() as db:
-        db.execute(text("UPDATE phase2_outbox SET status='PROCESSING',lease_owner='dead-worker',leased_until=now()-interval '1 second' WHERE job_id=:job"), {"job": result["job_id"]})
+        db.execute(text("UPDATE phase2_outbox SET status='PROCESSING',lease_owner='dead-worker',leased_until=now()-interval '1 second',available_at=now()-interval '1 second' WHERE job_id=:job"), {"job": result["job_id"]})
     assert worker.process_outbox(engine)["completed"] == 1
     with engine.connect() as db:
         row = db.execute(text("SELECT status,lease_owner FROM phase2_outbox WHERE job_id=:job"), {"job": result["job_id"]}).mappings().one()

@@ -104,3 +104,46 @@ test("discloses reranker fallback rather than presenting RRF as reranked", async
   expect(screen.getByText("#1 · RRF fallback 0.03000")).toBeTruthy();
   expect(screen.getAllByRole("alert").some(element => element.textContent?.includes("Degraded retrieval"))).toBe(true);
 });
+
+test("executes a typed structured tool and discloses entity ambiguity", async () => {
+  const tools = [{
+    name: "get_inventory",
+    description: "Canonical inventory position",
+    input_schema: { required: ["sku_id", "warehouse_id"], properties: {
+      sku_id: { type: "string", title: "Sku Id" },
+      warehouse_id: { type: "string", title: "Warehouse Id" },
+    } },
+  }];
+  const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+    void init;
+    if (url.endsWith("/config")) return Response.json(readiness);
+    if (url.endsWith("/sql/tools")) return Response.json({ tools });
+    if (url.endsWith("/sql/resolve-entities")) return Response.json({
+      state: "CLARIFICATION_REQUIRED", error_classification: "AMBIGUOUS_ENTITY",
+      candidates: [{ supplier_id: "S014", name: "Arbor" }, { supplier_id: "S021", name: "Arbor Logistics" }],
+    });
+    if (url.endsWith("/sql/execute")) return Response.json({
+      state: "SUCCESS", trace_id: "trace-1", tool_name: "get_inventory", latency_ms: 4.2,
+      warnings: [], candidates: [],
+      items: [{ sku_id: "SKU023", warehouse_id: "WH001", ledger_on_hand: 351, available: 347 }],
+      evidence: [{ evidence_id: "SQL-e1", source_record_ids: ["LEDGER-1"], freshness_state: "FRESH" }],
+    });
+    throw new Error("unexpected fetch");
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  render(<RetrievalLab />);
+
+  fireEvent.change(await screen.findByLabelText("Method"), { target: { value: "structured" } });
+  fireEvent.change(await screen.findByLabelText("Sku Id"), { target: { value: "SKU023" } });
+  fireEvent.change(screen.getByLabelText("Warehouse Id"), { target: { value: "WH001" } });
+  fireEvent.click(screen.getByRole("button", { name: "Run structured tool" }));
+
+  expect(await screen.findByText(/SUCCESS · get_inventory · 4.2 ms/)).toBeTruthy();
+  expect(screen.getByText("351")).toBeTruthy();
+  const executeCall = fetchMock.mock.calls.find(([url]) => String(url).endsWith("/sql/execute"));
+  expect(JSON.parse(String(executeCall?.[1]?.body)).parameters).toEqual({ sku_id: "SKU023", warehouse_id: "WH001" });
+
+  fireEvent.change(screen.getByLabelText("Entity reference"), { target: { value: "Arbor" } });
+  fireEvent.click(screen.getByRole("button", { name: "Resolve entity" }));
+  expect(await screen.findByText(/CLARIFICATION_REQUIRED · AMBIGUOUS_ENTITY/)).toBeTruthy();
+});

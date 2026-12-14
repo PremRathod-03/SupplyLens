@@ -1,6 +1,22 @@
 import { useEffect, useState } from "react";
 
-type Method = "dense" | "sparse" | "rrf" | "reranked";
+type Method = "dense" | "sparse" | "rrf" | "reranked" | "structured";
+type StructuredToolDefinition = {
+  name: string;
+  description: string;
+  input_schema: { properties: Record<string, { type?: string; format?: string; default?: string | number; title?: string }>; required?: string[] };
+};
+type StructuredResult = {
+  state: string;
+  trace_id: string;
+  tool_name: string;
+  items: Array<Record<string, unknown>>;
+  evidence: Array<Record<string, unknown>>;
+  candidates: Array<Record<string, unknown>>;
+  warnings: string[];
+  error_classification?: string | null;
+  latency_ms: number;
+};
 type Chunk = {
   chunk_id: string;
   text: string;
@@ -56,6 +72,7 @@ const methods: Array<{ id: Method; label: string }> = [
   { id: "sparse", label: "BM25" },
   { id: "rrf", label: "Hybrid · RRF" },
   { id: "reranked", label: "Hybrid · RRF + reranker" },
+  { id: "structured", label: "Structured SQL tools" },
 ];
 
 export function RetrievalLab() {
@@ -68,6 +85,13 @@ export function RetrievalLab() {
   const [documentId, setDocumentId] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [structuredTools, setStructuredTools] = useState<StructuredToolDefinition[]>([]);
+  const [structuredToolName, setStructuredToolName] = useState("get_inventory");
+  const [structuredParameters, setStructuredParameters] = useState<Record<string, string>>({});
+  const [structuredResult, setStructuredResult] = useState<StructuredResult | null>(null);
+  const [resolveType, setResolveType] = useState("SUPPLIER");
+  const [resolveReference, setResolveReference] = useState("");
+  const [resolveResult, setResolveResult] = useState<Record<string, unknown> | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -78,8 +102,69 @@ export function RetrievalLab() {
       })
       .then(value => { if (active) setConfig(value); })
       .catch(() => { if (active) setError("Retrieval readiness unavailable"); });
+    fetch("/api/v1/retrieval/sql/tools")
+      .then(response => {
+        if (!response.ok) throw new Error("Structured tools unavailable");
+        return response.json() as Promise<{ tools: StructuredToolDefinition[] }>;
+      })
+      .then(value => { if (active) setStructuredTools(Array.isArray(value.tools) ? value.tools : []); })
+      .catch(() => { if (active) setError("Structured tools unavailable"); });
     return () => { active = false; };
   }, []);
+
+  const selectedTool = structuredTools.find(tool => tool.name === structuredToolName);
+
+  function selectStructuredTool(name: string) {
+    setStructuredToolName(name);
+    setStructuredResult(null);
+    setStructuredParameters({});
+  }
+
+  async function runStructured() {
+    setLoading(true);
+    setError(null);
+    setStructuredResult(null);
+    const properties = selectedTool?.input_schema.properties || {};
+    const required = new Set(selectedTool?.input_schema.required || []);
+    const parameters: Record<string, unknown> = {};
+    for (const [name, schema] of Object.entries(properties)) {
+      const raw = structuredParameters[name] ?? (schema.default == null ? "" : String(schema.default));
+      if (!raw && !required.has(name)) continue;
+      parameters[name] = schema.type === "integer" ? Number(raw) : raw;
+    }
+    try {
+      const response = await fetch("/api/v1/retrieval/sql/execute", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ tool_name: structuredToolName, parameters }),
+      });
+      if (!response.ok) throw new Error("Structured retrieval service unavailable");
+      setStructuredResult(await response.json() as StructuredResult);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Structured retrieval failed");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function resolveStructuredEntity() {
+    setLoading(true);
+    setError(null);
+    setResolveResult(null);
+    try {
+      const response = await fetch("/api/v1/retrieval/sql/resolve-entities", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ entity_type: resolveType, reference: resolveReference }),
+      });
+      if (!response.ok) throw new Error("Entity resolution service unavailable");
+      setResolveResult(await response.json() as Record<string, unknown>);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Entity resolution failed");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   async function run() {
     setLoading(true);
@@ -120,10 +205,11 @@ export function RetrievalLab() {
       </p>
       <label>Query<textarea value={query} maxLength={2000} onChange={event => { setQuery(event.target.value); setData(null); }} /></label>
       <label>Method
-        <select value={method} onChange={event => { setMethod(event.target.value as Method); setData(null); }}>
+        <select value={method} onChange={event => { setMethod(event.target.value as Method); setData(null); setStructuredResult(null); setResolveResult(null); }}>
           {methods.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
         </select>
       </label>
+      {method !== "structured" && <>
       <label>Supplier filter<input value={supplierId} onChange={event => { setSupplierId(event.target.value); setData(null); }} /></label>
       <label>Document type
         <select value={documentType} onChange={event => { setDocumentType(event.target.value); setData(null); }}>
@@ -133,8 +219,56 @@ export function RetrievalLab() {
       </label>
       <label>Document ID filter<input value={documentId} onChange={event => { setDocumentId(event.target.value); setData(null); }} /></label>
       <button onClick={run} disabled={loading || !query.trim()}>{loading ? "Searching…" : "Run retrieval"}</button>
+      </>}
+      {method === "structured" && <div className="structured-retrieval">
+        <h3>Structured business retrieval</h3>
+        <p>Runs a predefined, typed tool against canonical business records. This interface does not generate SQL or natural-language answers.</p>
+        <label>Tool
+          <select aria-label="Structured tool" value={structuredToolName} onChange={event => selectStructuredTool(event.target.value)}>
+            {structuredTools.map(tool => <option key={tool.name} value={tool.name}>{tool.name}</option>)}
+          </select>
+        </label>
+        {selectedTool && <>
+          <p>{selectedTool.description}</p>
+          {Object.entries(selectedTool.input_schema.properties).map(([name, schema]) => {
+            const required = (selectedTool.input_schema.required || []).includes(name);
+            const type = schema.format === "date" ? "date" : schema.type === "integer" ? "number" : "text";
+            return <label key={name}>{schema.title || name}{required ? " *" : " (optional)"}
+              <input aria-label={schema.title || name} type={type} min={type === "number" ? 1 : undefined}
+                value={structuredParameters[name] ?? (schema.default == null ? "" : String(schema.default))}
+                onChange={event => setStructuredParameters(previous => ({ ...previous, [name]: event.target.value }))} />
+            </label>;
+          })}
+          <button onClick={runStructured} disabled={loading}>{loading ? "Retrieving…" : "Run structured tool"}</button>
+        </>}
+        <fieldset>
+          <legend>Resolve an exact entity reference</legend>
+          <label>Entity type<select aria-label="Entity type" value={resolveType} onChange={event => setResolveType(event.target.value)}>
+            {["SUPPLIER", "PRODUCT", "WAREHOUSE", "PURCHASE_ORDER", "PURCHASE_ORDER_LINE", "INVOICE", "SHIPMENT", "CONTRACT"].map(type => <option key={type}>{type}</option>)}
+          </select></label>
+          <label>Identifier or exact name<input aria-label="Entity reference" value={resolveReference} onChange={event => setResolveReference(event.target.value)} /></label>
+          <button onClick={resolveStructuredEntity} disabled={loading || !resolveReference.trim()}>Resolve entity</button>
+        </fieldset>
+        {structuredResult && <div aria-live="polite">
+          <p role={structuredResult.state === "EMPTY_RESULT" || structuredResult.state === "CLARIFICATION_REQUIRED" ? "status" : "status"}>
+            {structuredResult.state} · {structuredResult.tool_name} · {structuredResult.latency_ms} ms
+            {structuredResult.error_classification && ` · ${structuredResult.error_classification}`}
+          </p>
+          {structuredResult.warnings.map(warning => <p role="status" key={warning}>{warning}</p>)}
+          {structuredResult.items.length > 0 && <div className="table-scroll"><table><thead><tr>
+            {Object.keys(structuredResult.items[0]).map(key => <th key={key}>{key.replaceAll("_", " ")}</th>)}
+          </tr></thead><tbody>{structuredResult.items.map((item, index) => <tr key={index}>
+            {Object.keys(structuredResult.items[0]).map(key => <td key={key}>{typeof item[key] === "object" ? JSON.stringify(item[key]) : String(item[key] ?? "—")}</td>)}
+          </tr>)}</tbody></table></div>}
+          {structuredResult.evidence.map((evidence, index) => <details key={index}><summary>SQL evidence {String(evidence.evidence_id || index + 1)} · {String(evidence.freshness_state || "UNKNOWN")}</summary>
+            <p>Source records: {JSON.stringify(evidence.source_record_ids || [])}</p><pre>{JSON.stringify(evidence, null, 2)}</pre>
+          </details>)}
+        </div>}
+        {resolveResult && <div role="status"><p>{String(resolveResult.state)}{resolveResult.error_classification ? ` · ${String(resolveResult.error_classification)}` : ""}</p>
+          <pre>{JSON.stringify(resolveResult.candidates || [], null, 2)}</pre></div>}
+      </div>}
       {error && <p role="alert">{error}</p>}
-      {data && <>
+      {method !== "structured" && data && <>
         {data.degraded && <p role="alert">Degraded retrieval: {data.failures?.join("; ") || "a retrieval component was unavailable"}. Check component status below.</p>}
         <p>{data.method} · {data.latency_ms} ms total · {data.scores.length} evidence candidates</p>
         {data.components && <dl className="retrieval-components">

@@ -1,7 +1,7 @@
 from datetime import date
 from pathlib import Path
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     postgres_db: str = "supplylens"
     postgres_host: str = "127.0.0.1"
     postgres_port: int = Field(default=5432, ge=1, le=65535)
+    analytics_db_user: str = "supplylens_analyst"
+    analytics_db_password: SecretStr | None = None
     neo4j_password: SecretStr
     neo4j_port: int = Field(default=7687, ge=1, le=65535)
     neo4j_host: str = "127.0.0.1"
@@ -26,12 +28,31 @@ class Settings(BaseSettings):
     admin_mutations_enabled: bool = False
     admin_mutation_token: SecretStr | None = None
 
+    @field_validator("analytics_db_user", mode="before")
+    @classmethod
+    def default_blank_analytics_user(cls, value: str | None) -> str:
+        return value or "supplylens_analyst"
+
     @property
     def database_url(self) -> URL:
         return URL.create(
             "postgresql+psycopg",
             username=self.postgres_user,
             password=self.postgres_password.get_secret_value(),
+            host=self.postgres_host,
+            port=self.postgres_port,
+            database=self.postgres_db,
+        )
+
+    @property
+    def analytics_database_url(self) -> URL | None:
+        """Separate least-privilege connection; never falls back to the app role."""
+        if self.analytics_db_password is None or not self.analytics_db_password.get_secret_value():
+            return None
+        return URL.create(
+            "postgresql+psycopg",
+            username=self.analytics_db_user,
+            password=self.analytics_db_password.get_secret_value(),
             host=self.postgres_host,
             port=self.postgres_port,
             database=self.postgres_db,
