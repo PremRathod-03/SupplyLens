@@ -121,11 +121,14 @@ def build_packet(plan: Plan, initial: OrchestrationResult, request: Request,
 
 
 def fuse_question(body: Question, request: Request, trace_id: str, *,
-                  correction_enabled: bool = True) -> FusionPacket:
+                  correction_enabled: bool = True, deadline_at: float | None = None,
+                  max_parallel: int | None = None) -> FusionPacket:
     started = perf_counter()
-    absolute_deadline = started + 45
+    absolute_deadline = min(started + 45, deadline_at) if deadline_at is not None else started + 45
     with request.app.state.db.sql.connect() as db:
         plan = route(db, body.question, request.app.state.clock.effective_date)
+    if max_parallel is not None:
+        plan.max_parallel = min(plan.max_parallel, max_parallel)
     routing_ms = round((perf_counter() - started) * 1000, 3)
     initial = orchestrate(plan, request, trace_id, routing_ms, deadline_at=absolute_deadline)
     return build_packet(plan, initial, request, absolute_deadline,

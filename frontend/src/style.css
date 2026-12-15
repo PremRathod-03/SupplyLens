@@ -193,6 +193,15 @@ th {font-size:.8rem} td {font-variant-numeric:tabular-nums}
   margin: .8rem 0;
   max-width: 32rem;
 }
+.copilot textarea { box-sizing:border-box; width:100%; max-width:46rem; resize:vertical; display:block; margin:.45rem 0 .8rem; border:1px solid #8ca5aa; border-radius:.35rem; padding:.7rem; font:inherit }
+.copilot-suggestions { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 1.5rem }
+.copilot-suggestions button { text-align:left; max-width:19rem }
+.copilot-turn { border-top:1px solid var(--border); padding:1.2rem 0; overflow-wrap:anywhere }
+.copilot-turn h3 { font-weight:650 }
+.copilot-turn pre { max-height:24rem; max-width:100%; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:#f6f8f8; padding:.75rem; border:1px solid var(--border) }
+.copilot-turn details { margin:.6rem 0; border:1px solid var(--border); border-radius:.35rem; padding:.5rem }
+.copilot-answer { color:#14283a; white-space:pre-wrap; line-height:1.55 }
+.copilot-warning { border-left:3px solid var(--warning); padding:.6rem .8rem; background:#fff8eb }
 .retrieval-lab textarea {
   box-sizing: border-box;
   width: 100%;

@@ -5,6 +5,7 @@ import { NavLink, Route, Routes } from "react-router-dom";
 import { SystemStatus } from "./components/SystemStatus";
 import { DocumentLibrary, DocumentDetail } from "./pages/Documents";
 import { RetrievalLab } from "./pages/RetrievalLab";
+import { Copilot } from "./pages/Copilot";
 
 const modules = [
   ["Overview", "/", "Operational reporting"],
@@ -13,7 +14,7 @@ const modules = [
   ["Inventory", "/inventory", "Warehouse inventory projections"],
   ["Risk Monitor", "/risk", "Supplier disruption analysis"],
   ["Documents", "/documents", "Enterprise document library"],
-  ["AI Copilot", "/copilot", "Planned answers will link to document previews, SQL and graph evidence, retrieval traces and missing-data warnings."],
+  ["AI Copilot", "/copilot", "Evidence-grounded business questions"],
   ["Evaluation Lab", "/evaluation", "This workspace will evaluate retrieval relevance, citation accuracy and answer quality."],
 ];
 
@@ -69,6 +70,8 @@ export default function App() {
                     <DocumentLibrary />
                   ) : path === "/evaluation" ? (
                     <RetrievalLab />
+                  ) : path === "/copilot" ? (
+                    <Copilot />
                   ) : (
                     <section>
                       <small>Planned module</small>

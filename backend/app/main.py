@@ -17,6 +17,7 @@ from app.config import Settings
 from app.db.connections import Connections
 from app.domain.business_clock import BusinessClock
 from app.graph_retrieval.api import router as graph_retrieval_router
+from app.grounded_generation.api import router as grounded_generation_router
 from app.retrieval.api import router as retrieval_router
 from app.structured_retrieval.api import router as structured_retrieval_router
 
@@ -43,6 +44,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(structured_retrieval_router)
     app.include_router(graph_retrieval_router)
     app.include_router(adaptive_retrieval_router)
+    app.include_router(grounded_generation_router)
     app.state.clock = BusinessClock(config.dataset_reference_date)
     app.add_middleware(
         CORSMiddleware,
