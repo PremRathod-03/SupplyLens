@@ -36,6 +36,13 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     admin_mutations_enabled: bool = False
     admin_mutation_token: SecretStr | None = None
+    auth_enabled: bool = False
+    viewer_token: SecretStr | None = None
+    analyst_token: SecretStr | None = None
+    operator_token: SecretStr | None = None
+    authorized_scope: str = "LOCAL_DEMO"
+    requests_per_minute: int = Field(default=120, ge=1, le=10000)
+    max_request_bytes: int = Field(default=11_000_000, ge=1024)
 
     @field_validator("analytics_db_user", mode="before")
     @classmethod

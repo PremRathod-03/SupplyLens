@@ -18,7 +18,7 @@ _SAFE_ERROR = re.compile(r"(password|token|secret|authorization|bolt://)[^\s,)]*
 
 
 def _safe_error(error: Exception) -> str:
-    return _SAFE_ERROR.sub("[redacted]", str(error))[:300]
+    return type(error).__name__ + ": processing failed"
 
 
 def _current_versions(db) -> tuple[str | None, int]:
@@ -68,6 +68,10 @@ def queue_initial_projection(
 def _claim(engine: Engine, limit: int, projection: str) -> list[dict]:
     owner = f"graph-worker-{uuid4().hex}"
     with engine.begin() as db:
+        db.execute(text("""UPDATE graph_projection_outbox SET status='FAILED',failed_at=now(),
+            leased_until=NULL,lease_owner=NULL,last_error='Retry limit exhausted'
+            WHERE projection=:projection AND attempts>=max_attempts AND (status='PENDING' OR
+            (status='PROCESSING' AND leased_until<now()))"""), {"projection": projection})
         rows = db.execute(text("""
             SELECT job_id,projection,requested_dataset_version,requested_operational_version,
                    attempts,max_attempts

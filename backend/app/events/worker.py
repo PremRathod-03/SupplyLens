@@ -14,12 +14,16 @@ SAFE_ERROR = re.compile(r"(password|token|secret|authorization|postgresql://)[^\
 
 
 def _safe_error(error: Exception) -> str:
-    return SAFE_ERROR.sub("[redacted]", str(error))[:300]
+    return type(error).__name__ + ": processing failed"
 
 
 def _claim(engine: Engine, limit: int) -> list[dict]:
     owner = f"worker-{uuid4().hex}"
     with engine.begin() as db:
+        db.execute(text("""UPDATE phase2_outbox SET status='FAILED',failed_at=now(),
+            leased_until=NULL,lease_owner=NULL,last_error='Retry limit exhausted'
+            WHERE attempts>=max_attempts AND (status='PENDING' OR
+            (status='PROCESSING' AND leased_until<now()))"""))
         rows = db.execute(text("""
             SELECT job_id,event_id,attempts,max_attempts FROM phase2_outbox
             WHERE (status='PENDING' OR (status='PROCESSING' AND leased_until < now()))

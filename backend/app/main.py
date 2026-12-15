@@ -1,6 +1,7 @@
 import json
 import logging
 from contextlib import asynccontextmanager
+from time import perf_counter
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
@@ -19,6 +20,7 @@ from app.domain.business_clock import BusinessClock
 from app.graph_retrieval.api import router as graph_retrieval_router
 from app.grounded_generation.api import router as grounded_generation_router
 from app.retrieval.api import router as retrieval_router
+from app.security.middleware import SecurityMiddleware
 from app.structured_retrieval.api import router as structured_retrieval_router
 
 logger = logging.getLogger("uvicorn.error")
@@ -26,6 +28,11 @@ logger = logging.getLogger("uvicorn.error")
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     config = settings or Settings()
+    if config.app_env == "production" and (not config.auth_enabled or not all(
+        s and s.get_secret_value() for s in (config.viewer_token, config.analyst_token, config.operator_token)
+    ) or config.admin_mutations_enabled or len({s.get_secret_value() for s in
+        (config.viewer_token, config.analyst_token, config.operator_token) if s}) != 3):
+        raise ValueError("Production requires role credentials and disabled development mutations")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -46,6 +53,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(adaptive_retrieval_router)
     app.include_router(grounded_generation_router)
     app.state.clock = BusinessClock(config.dataset_reference_date)
+    app.add_middleware(SecurityMiddleware, settings=config)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=config.cors_origins,
@@ -62,10 +70,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.middleware("http")
     async def trace(request: Request, call_next):
         request.state.trace_id = uuid4().hex
+        started = perf_counter()
         try:
             response = await call_next(request)
         except Exception:
-            logger.exception("request failed", extra={"trace_id": request.state.trace_id})
+            logger.error("request failed trace_id=%s", request.state.trace_id)
             response = error(request, 500, "Internal server error")
         response.headers["X-Trace-ID"] = request.state.trace_id
         logger.info(
@@ -75,6 +84,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     "trace_id": request.state.trace_id,
                     "path": request.url.path,
                     "status": response.status_code,
+                    "latency_ms": round((perf_counter() - started) * 1000, 3),
                 }
             )
         )
