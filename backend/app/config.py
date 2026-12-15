@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     neo4j_batch_size: int = Field(default=500, ge=1, le=1000)
     neo4j_sync_timeout: float = Field(default=30, gt=0, le=120)
     request_timeout: int = Field(default=4, ge=2, le=60)
+    evidence_context_budget_tokens: int = Field(default=6000, ge=1000, le=12000)
     cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     admin_mutations_enabled: bool = False
     admin_mutation_token: SecretStr | None = None

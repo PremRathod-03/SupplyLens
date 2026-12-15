@@ -63,7 +63,8 @@ def _doc(task: Task, request: Request) -> TaskResult:
             limitations=["Current document version in local index; cross-source snapshot is not guaranteed.",
                          "Document scores are method-specific and not comparable with SQL or graph evidence."]))
     return TaskResult(task_id=task.task_id, source=task.source, operation=task.operation,
-                      state=State.SUCCESS if evidence else State.EMPTY_RESULT, latency_ms=latency, evidence=evidence)
+                      state=State.SUCCESS if evidence else State.EMPTY_RESULT, latency_ms=latency,
+                      evidence=evidence, provider_calls=1)
 
 
 def _sql(task: Task, request: Request, prior: dict[str, TaskResult], max_expansion: int) -> TaskResult:
@@ -106,7 +107,8 @@ def _sql(task: Task, request: Request, prior: dict[str, TaskResult], max_expansi
     latency = round((perf_counter() - started) * 1000, 3)
     return TaskResult(task_id=task.task_id, source=task.source, operation=task.operation,
                       state=State.SUCCESS if evidence else State.EMPTY_RESULT, latency_ms=latency,
-                      evidence=evidence, expanded_count=len(arguments) if "from_graph_task" in task.parameters else 0)
+                      evidence=evidence, expanded_count=len(arguments) if "from_graph_task" in task.parameters else 0,
+                      provider_calls=len(arguments))
 
 
 def _graph(task: Task, request: Request) -> TaskResult:
@@ -128,9 +130,14 @@ def _graph(task: Task, request: Request) -> TaskResult:
         return TaskResult(task_id=task.task_id, source=task.source, operation=task.operation,
                           state=mapped, latency_ms=latency, error=result.get("error_classification"))
     meta = result["evidence"]
+    related: dict[str, list[str]] = {}
+    for entity in meta.get("related_business_entities", []):
+        kind = {"PurchaseOrder": "PURCHASE_ORDER"}.get(entity["entity_type"],
+            entity["entity_type"].upper())
+        related.setdefault(kind, []).append(entity["canonical_id"])
     item = EvidenceEnvelope(source=Source.GRAPH, task_id=task.task_id,
         evidence_id=meta["evidence_id"],
-        related_entities={row["entity_type"]: [row["canonical_id"]] for row in meta.get("related_business_entities", [])},
+        related_entities=related,
         references=meta.get("source_record_references", []), content={"nodes": result["nodes"],
             "relationships": result["relationships"], "paths": result["paths"],
             "graph_evidence": meta, "sql_verification": result.get("sql_verification")},
@@ -139,7 +146,7 @@ def _graph(task: Task, request: Request) -> TaskResult:
         projection_version=meta.get("projection_version"), freshness=state["state"],
         latency_ms=latency, limitations=meta.get("limitations", []))
     return TaskResult(task_id=task.task_id, source=task.source, operation=task.operation,
-                      state=State.SUCCESS, latency_ms=latency, evidence=[item])
+                      state=State.SUCCESS, latency_ms=latency, evidence=[item], provider_calls=1)
 
 
 def _run(task: Task, request: Request, prior: dict[str, TaskResult], max_expansion: int) -> TaskResult:
@@ -157,7 +164,8 @@ def _run(task: Task, request: Request, prior: dict[str, TaskResult], max_expansi
                       state=state, error="Retrieval source could not complete")
 
 
-def orchestrate(plan: Plan, request: Request, trace_id: str, routing_latency_ms: float = 0) -> OrchestrationResult:
+def orchestrate(plan: Plan, request: Request, trace_id: str, routing_latency_ms: float = 0,
+                deadline_at: float | None = None) -> OrchestrationResult:
     validate_plan(plan)
     if not plan.tasks:
         state = State(plan.category) if plan.category in {State.CLARIFICATION_REQUIRED, State.OUT_OF_SCOPE, State.UNSUPPORTED} else State.EMPTY_RESULT
@@ -165,6 +173,7 @@ def orchestrate(plan: Plan, request: Request, trace_id: str, routing_latency_ms:
             limitations=plan.clarification, routing_latency_ms=routing_latency_ms,
             total_latency_ms=routing_latency_ms)
     started = perf_counter()
+    absolute_deadline = min(started + plan.deadline_seconds, deadline_at) if deadline_at is not None else started + plan.deadline_seconds
     version_start = _version(request)
     pending = {task.task_id: task for task in plan.tasks}
     completed: dict[str, TaskResult] = {}
@@ -174,14 +183,14 @@ def orchestrate(plan: Plan, request: Request, trace_id: str, routing_latency_ms:
         while pending or active:
             ready = [task for task in pending.values() if set(task.depends_on) <= completed.keys()]
             for task in ready[:max(0, plan.max_parallel - len(active))]:
-                if perf_counter() - started >= plan.deadline_seconds:
+                if perf_counter() >= absolute_deadline:
                     break
                 future = pool.submit(_run, task, request, completed.copy(), plan.max_expansion)
                 active[future] = task
                 del pending[task.task_id]
             if not active:
                 break
-            remaining = plan.deadline_seconds - (perf_counter() - started)
+            remaining = absolute_deadline - perf_counter()
             if remaining <= 0:
                 break
             finished, _ = wait(active, timeout=remaining, return_when=FIRST_COMPLETED)

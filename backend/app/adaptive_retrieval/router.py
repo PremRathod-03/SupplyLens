@@ -20,13 +20,13 @@ _IDS = {
     "SHIPMENT": r"\bSH\d{4}\b", "INVOICE": r"\b(?:INV|IN)\d{4}\b", "CONTRACT": r"\bCT\d{3}\b",
 }
 _SIGNALS = {
-    Intent.INVENTORY_LOOKUP: r"\b(inventory|stock|on.hand|available units|units (?:are )?available|available inventory)\b",
+    Intent.INVENTORY_LOOKUP: r"\b(inventory|stock|on.hand|available units|units (?:are |remain )?available|available inventory)\b",
     Intent.INVENTORY_PROJECTION: r"\b(project(?:ed)? inventory|forecast|next \d+ days|shortage over|inventory projection)\b",
     Intent.SUPPLIER_PERFORMANCE: r"\b(performance|otif|on.time|lead.time performance)\b",
-    Intent.PURCHASE_ORDER_LOOKUP: r"\b(purchase orders?|open orders?|order lines?)\b",
+    Intent.PURCHASE_ORDER_LOOKUP: r"\b(purchase orders?|open orders?|order lines?|order\s+po\d{4}|order contains line)\b",
     Intent.SHIPMENT_LOOKUP: r"\b(shipments?|delivery status|delayed deliveries)\b",
     Intent.PROCUREMENT_SPEND: r"\b(spend|expenditure|procurement value|ordered value)\b",
-    Intent.INVOICE_RECONCILIATION: r"\b(invoice\w*|reconcil\w*|price mismatch|quantity mismatch)\b",
+    Intent.INVOICE_RECONCILIATION: r"\b(invoice\w*|reconcil\w*|discrepanc\w*|price mismatch|quantity mismatch)\b",
     Intent.ALTERNATIVE_SUPPLIER: r"\b(alternative supplier|alternate supplier|replacement supplier|other supplier|substitute supplier)\b",
     Intent.RISK_ASSESSMENT: r"\b(risk|severity|risk score)\b",
     Intent.CONTRACT_LOOKUP: r"\b(contract\w*|agreement\w*|clause\w*|credit\w*|penalt\w*|remed\w*|obligation\w*|delivery terms)\b",
@@ -228,6 +228,17 @@ def route(db: Connection, question: str, effective_date: date) -> Plan:
                 params["supplier_id"] = supplier
             tasks.append(Task(task_id=f"doc-{len(tasks)+1}", source=Source.DOCUMENT, operation=method, parameters=params))
             reasons.append(f"Contract evidence selects {method.upper()} using Phase 4D latency/recall policy")
+        if (re.search(r"\b(document|pdf|passage|source text|documentary evidence)\b", lowered)
+                and Intent.CONTRACT_LOOKUP not in intents):
+            document_type = ("INVOICE" if Intent.INVOICE_RECONCILIATION in intents else
+                             "PURCHASE_ORDER" if Intent.PURCHASE_ORDER_LOOKUP in intents else None)
+            if document_type:
+                params = {"query": q, "top_k": 5, "document_type": document_type}
+                if supplier:
+                    params["supplier_id"] = supplier
+                tasks.append(Task(task_id=f"doc-{len(tasks)+1}", source=Source.DOCUMENT,
+                                  operation="sparse", parameters=params))
+                reasons.append("Explicit document evidence request selects the matching document class")
         if clarification:
             category = "CLARIFICATION_REQUIRED"
             tasks = []

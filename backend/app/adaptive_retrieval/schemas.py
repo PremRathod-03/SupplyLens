@@ -126,6 +126,7 @@ class TaskResult(BaseModel):
     evidence: list[EvidenceEnvelope] = Field(default_factory=list)
     error: str | None = None
     expanded_count: int = 0
+    provider_calls: int = 0
 
 
 class OrchestrationResult(BaseModel):
