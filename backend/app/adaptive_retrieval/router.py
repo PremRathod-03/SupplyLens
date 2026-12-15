@@ -23,7 +23,7 @@ _SIGNALS = {
     Intent.INVENTORY_LOOKUP: r"\b(inventory|stock|on.hand|available units|units (?:are |remain )?available|available inventory)\b",
     Intent.INVENTORY_PROJECTION: r"\b(project(?:ed)? inventory|forecast|next \d+ days|shortage over|inventory projection)\b",
     Intent.SUPPLIER_PERFORMANCE: r"\b(performance|otif|on.time|lead.time performance)\b",
-    Intent.PURCHASE_ORDER_LOOKUP: r"\b(purchase orders?|open orders?|order lines?|order\s+po\d{4}|order contains line)\b",
+    Intent.PURCHASE_ORDER_LOOKUP: r"\b(purchase orders?|open orders?|order lines?|order\s+po\d{4}|order contains line|po\d{4}|pl\d{4})\b",
     Intent.SHIPMENT_LOOKUP: r"\b(shipments?|delivery status|delayed deliveries)\b",
     Intent.PROCUREMENT_SPEND: r"\b(spend|expenditure|procurement value|ordered value)\b",
     Intent.INVOICE_RECONCILIATION: r"\b(invoice\w*|reconcil\w*|discrepanc\w*|price mismatch|quantity mismatch)\b",

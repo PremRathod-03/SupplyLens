@@ -178,3 +178,8 @@ def test_operational_version_change_is_disclosed(client, monkeypatch):
     assert result["canonical_version_end"] == 8
     assert result["snapshot_consistent"] is False
     assert any("version changed" in item for item in result["limitations"])
+
+
+def test_explicit_po_identifier_selects_purchase_order_intent(client):
+    result = client.post('/api/v1/retrieval/plan', json={'question': 'Show PO0073 details'}).json()
+    assert 'PURCHASE_ORDER_LOOKUP' in result['intents']

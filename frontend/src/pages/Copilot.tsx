@@ -32,6 +32,15 @@ export function Copilot() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [availability, setAvailability] = useState<{ available: boolean; reason: string } | null>(null);
+  const [notice, setNotice] = useState("");
+  function exportAnalysis(question: string, answer: Answer) {
+    const content = `${question}\n${answer.status}\n\n${answer.answer_text}\n\nSources\n` +
+      answer.evidence.map(e => `${e.evidence_id} · ${e.source_identity} · ${e.freshness}\n${JSON.stringify(e.citation_locator)}\n${JSON.stringify(e.content, null, 2)}`).join("\n\n") +
+      `\n\nLimitations\n${[...answer.freshness_warnings, ...answer.limitations, ...answer.missing_evidence].join("\n")}`;
+    const url = URL.createObjectURL(new Blob([content], { type: "text/plain" }));
+    const link = document.createElement("a"); link.href = url; link.download = "supplylens-analysis.txt";
+    link.click(); URL.revokeObjectURL(url);
+  }
   useEffect(() => {
     fetch("/api/v1/query/config").then(response => response.json())
       .then(data => setAvailability(data as { available: boolean; reason: string }))
@@ -68,6 +77,10 @@ export function Copilot() {
       {suggestions.map(item => <button type="button" key={item}
         onClick={() => { setQuestion(item); void ask(item); }} disabled={loading}>{item}</button>)}
     </div>
+    {answers.length > 0 && <button type="button" disabled={loading} onClick={() => {
+      setAnswers([]); setHistory([]); setQuestion(""); setError(null); setNotice("");
+    }}>Reset conversation</button>}
+    {answers.length === 0 && <p>Choose a suggested question or ask about a business record.</p>}
     <form onSubmit={event => { event.preventDefault(); void ask(); }}>
       <label htmlFor="copilot-question">Ask a business question</label>
       <textarea id="copilot-question" value={question} onChange={event => setQuestion(event.target.value)}
@@ -82,7 +95,11 @@ export function Copilot() {
         <p><strong>{answer.status}</strong> · {answer.model_generated
           ? "Live model response: " + answer.provider?.provider + " / " + answer.provider?.model
           : "Deterministic service response"} · trace {answer.trace_id}</p>
-        <p className="copilot-answer">{answer.answer_text}</p>
+        <p className="copilot-answer" style={{whiteSpace:"pre-wrap"}}>{answer.answer_text}</p>
+        <div className="filters"><button type="button" onClick={async () => {
+          try { await navigator.clipboard.writeText(answer.answer_text); setNotice("Answer copied."); }
+          catch { setNotice("Clipboard unavailable; select the answer to copy."); }
+        }}>Copy answer</button><button type="button" onClick={() => exportAnalysis(asked, answer)}>Download cited analysis</button></div>
         {answer.findings.length > 0 && <div><h4>Verified findings</h4><ul>
           {answer.findings.map((item, i) => <li key={i}>{item.text}
             <span> · {item.evidence_ids.join(", ")}</span></li>)}
@@ -113,5 +130,6 @@ export function Copilot() {
         </details>}
       </article>)}
     </div>
+    {notice && <p role="status">{notice}</p>}
   </section>;
 }
