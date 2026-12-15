@@ -263,8 +263,9 @@ def execute_tool(db: Connection, tool_name: str, raw_parameters: dict, *, effect
                 limitations=["No eligible completed lines yields null metrics, not zero."]))
 
     elif isinstance(params, PurchaseOrdersInput):
-        clauses = ["(CAST(:supplier AS text) IS NULL OR po.supplier_id=:supplier)", "(CAST(:sku AS text) IS NULL OR l.sku_id=:sku)",
-            "(CAST(:warehouse AS text) IS NULL OR l.warehouse_id=:warehouse)", "((CAST(:status AS text) IS NULL AND po.status IN ('OPEN','PARTIAL')) OR po.status=:status)",
+        clauses = ["(CAST(:po AS text) IS NULL OR po.po_id=:po)", "(CAST(:line AS text) IS NULL OR l.po_line_id=:line)",
+            "(CAST(:supplier AS text) IS NULL OR po.supplier_id=:supplier)", "(CAST(:sku AS text) IS NULL OR l.sku_id=:sku)",
+            "(CAST(:warehouse AS text) IS NULL OR l.warehouse_id=:warehouse)", "((CAST(:status AS text) IS NULL AND (CAST(:po AS text) IS NOT NULL OR po.status IN ('OPEN','PARTIAL'))) OR po.status=:status)",
             "(CAST(:start AS date) IS NULL OR po.order_date>=:start)", "(CAST(:end AS date) IS NULL OR po.order_date<=:end)"]
         rows = _rows(db, f"""SELECT po.po_id,po.supplier_id,s.name supplier_name,po.order_date,po.status,
             l.po_line_id,l.sku_id,p.name product_name,l.warehouse_id,l.ordered_qty,l.unit_price,
@@ -274,7 +275,7 @@ def execute_tool(db: Connection, tool_name: str, raw_parameters: dict, *, effect
             JOIN suppliers s USING(supplier_id) JOIN products p USING(sku_id)
             LEFT JOIN (SELECT po_line_id,sum(received_qty) received_qty FROM goods_receipts GROUP BY po_line_id) r USING(po_line_id)
             WHERE {' AND '.join(clauses)} ORDER BY po.order_date DESC,po.po_id,l.po_line_id LIMIT :limit""",
-            {"supplier": params.supplier_id, "sku": params.sku_id, "warehouse": params.warehouse_id,
+            {"po": params.po_id, "line": params.po_line_id, "supplier": params.supplier_id, "sku": params.sku_id, "warehouse": params.warehouse_id,
              "status": params.status, "start": params.start_date, "end": params.end_date, "limit": params.limit})
         items = rows
         for row in rows:

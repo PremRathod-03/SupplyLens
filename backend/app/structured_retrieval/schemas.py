@@ -45,6 +45,8 @@ class SupplierPerformanceInput(InputModel):
 
 
 class PurchaseOrdersInput(InputModel):
+    po_id: str | None = Field(default=None, max_length=80)
+    po_line_id: str | None = Field(default=None, max_length=80)
     supplier_id: str | None = Field(default=None, max_length=80)
     sku_id: str | None = Field(default=None, max_length=80)
     warehouse_id: str | None = Field(default=None, max_length=80)

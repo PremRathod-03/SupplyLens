@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+from app.adaptive_retrieval.api import router as adaptive_retrieval_router
 from app.api.business import router
 from app.api.documents import router as documents_router
 from app.api.intelligence import router as intelligence_router
@@ -41,6 +42,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(retrieval_router)
     app.include_router(structured_retrieval_router)
     app.include_router(graph_retrieval_router)
+    app.include_router(adaptive_retrieval_router)
     app.state.clock = BusinessClock(config.dataset_reference_date)
     app.add_middleware(
         CORSMiddleware,

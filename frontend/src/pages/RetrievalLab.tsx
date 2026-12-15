@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { GraphRelationshipView } from "../components/GraphRelationshipView";
+import { AdaptiveRetrieval } from "../components/AdaptiveRetrieval";
 
-type Method = "dense" | "sparse" | "rrf" | "reranked" | "structured" | "graph";
+type Method = "dense" | "sparse" | "rrf" | "reranked" | "structured" | "graph" | "adaptive";
 type StructuredToolDefinition = {
   name: string;
   description: string;
@@ -106,6 +107,7 @@ const methods: Array<{ id: Method; label: string }> = [
   { id: "reranked", label: "Hybrid · RRF + reranker" },
   { id: "structured", label: "Structured SQL tools" },
   { id: "graph", label: "Knowledge Graph" },
+  { id: "adaptive", label: "Adaptive Retrieval" },
 ];
 
 export function RetrievalLab() {
@@ -297,7 +299,7 @@ export function RetrievalLab() {
           {methods.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
         </select>
       </label>
-      {method !== "structured" && method !== "graph" && <>
+      {method !== "structured" && method !== "graph" && method !== "adaptive" && <>
       <label>Supplier filter<input value={supplierId} onChange={event => { setSupplierId(event.target.value); setData(null); }} /></label>
       <label>Document type
         <select value={documentType} onChange={event => { setDocumentType(event.target.value); setData(null); }}>
@@ -308,6 +310,7 @@ export function RetrievalLab() {
       <label>Document ID filter<input value={documentId} onChange={event => { setDocumentId(event.target.value); setData(null); }} /></label>
       <button onClick={run} disabled={loading || !query.trim()}>{loading ? "Searching…" : "Run retrieval"}</button>
       </>}
+      {method === "adaptive" && <AdaptiveRetrieval key={query} question={query} />}
       {method === "structured" && <div className="structured-retrieval">
         <h3>Structured business retrieval</h3>
         <p>Runs a predefined, typed tool against canonical business records. This interface does not generate SQL or natural-language answers.</p>
@@ -396,7 +399,7 @@ export function RetrievalLab() {
         </div>}
       </div>}
       {error && <p role="alert">{error}</p>}
-      {method !== "structured" && method !== "graph" && data && <>
+      {method !== "structured" && method !== "graph" && method !== "adaptive" && data && <>
         {data.degraded && <p role="alert">Degraded retrieval: {data.failures?.join("; ") || "a retrieval component was unavailable"}. Check component status below.</p>}
         <p>{data.method} · {data.latency_ms} ms total · {data.scores.length} evidence candidates</p>
         {data.components && <dl className="retrieval-components">

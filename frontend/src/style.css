@@ -235,3 +235,6 @@ th {font-size:.8rem} td {font-variant-numeric:tabular-nums}
 .graph-node:focus-visible circle, .graph-edge:focus-visible line { stroke: var(--teal); stroke-width: 3; }
 .graph-selection-hint { color: #475569; font-size: .8rem; }
 .graph-selection { max-height: 22rem; overflow: auto; }
+
+.adaptive-retrieval pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.adaptive-retrieval li { margin-bottom: 0.7rem; }
