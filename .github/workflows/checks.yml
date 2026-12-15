@@ -1,6 +1,12 @@
 name: Foundation checks
 on: [push, pull_request]
 jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t supplylens-api ./backend
+      - run: docker build -t supplylens-ui ./frontend
   backend:
     runs-on: ubuntu-latest
     steps:
