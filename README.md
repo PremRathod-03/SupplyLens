@@ -41,6 +41,12 @@ For a fresh installation, document retrieval additionally needs the corpus and p
 
 ## Demonstration
 
+### Access and deployment
+
+Local development defaults to unauthenticated access. To exercise roles, set `AUTH_ENABLED=true` and distinct `VIEWER_TOKEN`, `ANALYST_TOKEN`, `OPERATOR_TOKEN` values in your ignored `.env`. Enter a token at the workspace screen. Viewers can read and ask questions; operators can use enabled administrative routes. Production mode requires distinct tokens and disables development mutations. Scope is currently limited to the synthetic `LOCAL_DEMO` dataset. Rate limits are per process; use a private TLS gateway and shared controls before public use.
+
+Deployment preparation includes backend and frontend Dockerfiles, CI image builds and a private Azure Container Apps Bicep template. See `infra/deployment/README.md` for prerequisites, validation and rollback. Azure has not been deployed or verified. Local database volumes can be stopped with `docker compose stop`.
+
 Open **AI Copilot** and ask:
 
 - How much SKU023 inventory is available at WH001?
@@ -52,3 +58,7 @@ Expand a citation to inspect its source. Ask an underspecified inventory questio
 ## Verification and limits
 
 Phase 6B’s 54-case readiness regression matched 54 labels with zero false READY; labels were inspected during fixes and exact passage recall was unmeasured. Phase 6C passed 24 focused backend tests and 12 frontend tests; representative live SQL, document, graph and combined answers were checked. The browser verified SKU023/WH001 at 40 units and clarification. These are local results; broad final regression and deeper security verification remain deferred. Model variability, free quotas, basic follow-up, local authorization and non-atomic source snapshots limit production use. Azure deployment is deferred.
+
+## Portfolio summary
+
+Built a supply chain intelligence console with PostgreSQL, Neo4j and document retrieval, a grounded LLM Copilot, role controls and deployment templates. The local demo covers inventory, contract evidence and supplier dependencies. Phase 7 focused checks and a live contract response passed; cloud deployment, load testing and comprehensive security verification remain unverified.
